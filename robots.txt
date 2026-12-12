@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://transicao-energetica.github.io/sitemap.xml

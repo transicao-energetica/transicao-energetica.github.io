@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efeito estufa em ação</title><link rel="stylesheet" href="fonts.css">
+<style>
+:root{--ink:#12263A;--mut:#4E6577;--line:#D3E2E8;--sun:#F5A524;--ir:#FF5A36;--teal:#0E8F7E;--navy:#1D4F73;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(160deg,#E8F0F3 0%,#D9E7EC 100%);background-attachment:fixed;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#vp{position:relative;overflow:visible}
+#stage{position:absolute;left:0;top:0;width:1440px;transform-origin:0 0;padding:20px 24px 10px;display:flex;flex-direction:column;gap:14px}
+button{font-family:inherit}
+/* cabeçalho */
+#hd{display:flex;align-items:center;justify-content:space-between;height:60px;flex:none}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:50px;height:50px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#FFE08A,#F5A524 55%,#E0701B);box-shadow:0 8px 20px rgba(245,165,36,.35);display:grid;place-items:center}
+.brand h1{white-space:nowrap;margin:0;font-size:29px;line-height:1;font-weight:900;letter-spacing:-.3px}
+.brand p{white-space:nowrap;margin:5px 0 0;font-size:13.5px;font-weight:700;color:var(--mut)}
+.logos{height:52px;padding:0 14px;background:#fff;border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;gap:12px}
+.logos i{width:1px;height:30px;background:var(--line)}
+.logos img{display:block;width:auto}
+.hbtns{display:flex;gap:8px}
+.btn{white-space:nowrap;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(18,38,58,.12)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+/* principal */
+#main{display:flex;gap:16px;flex:1;min-height:0}
+#sceneCard{position:relative;flex:1;border-radius:26px;overflow:hidden;box-shadow:0 14px 34px rgba(18,38,58,.22);background:#0b1f33;min-width:0}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;cursor:crosshair}
+.glass{background:rgba(9,24,40,.62);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:16px}
+#legend{position:absolute;left:14px;top:14px;display:flex;gap:8px}
+.pill{display:flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;user-select:none;transition:opacity .2s,background .2s}
+.pill .dot{width:11px;height:11px;border-radius:50%}
+.pill.off{opacity:.42}
+#gauge{position:absolute;right:14px;top:14px;width:250px;padding:12px 14px}
+#gauge h4,.lab{margin:0;font-size:11.5px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+#gauge h4{color:#BFD8E6;margin-bottom:9px}
+.grow{margin-top:8px}
+.grow .t{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:4px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:99px;width:50%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:470px;padding:11px 16px 10px}
+#cap .n{font-size:11px;font-weight:900;letter-spacing:1.3px;color:#8FE3D3;margin-bottom:3px}
+#cap p{margin:0;font-size:14px;line-height:1.35;font-weight:700;min-height:38px}
+#dots{display:flex;gap:7px;margin-top:8px}
+#dots i{width:26px;height:5px;border-radius:9px;background:rgba(255,255,255,.22);cursor:pointer;overflow:hidden;position:relative}
+#dots i.on{background:rgba(255,255,255,.28)}
+#dots i.on:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:#8FE3D3}
+#tip{position:absolute;pointer-events:none;z-index:5;max-width:250px;padding:9px 12px;font-size:12.5px;line-height:1.35;font-weight:700;opacity:0;transition:opacity .15s;transform:translate(14px,14px)}
+#tip b{display:block;font-size:13px;margin-bottom:2px;color:#8FE3D3}
+/* coluna lateral */
+#side{width:410px;display:flex;flex-direction:column;gap:14px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 20px;box-shadow:0 6px 18px rgba(18,38,58,.06)}
+.lab{color:var(--mut)}
+#c1{flex:none}
+.big{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.big .v{font-size:54px;line-height:1;font-weight:900;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.big .u{font-size:20px;font-weight:800;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:800;background:#EEF3F6;color:var(--mut);margin-left:auto}
+#rng{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:99px;outline:none;margin:14px 0 0;background:linear-gradient(90deg,#3E9BD3 0%,#8FD0B7 25%,#F4C35A 55%,#F08A4B 78%,#E2512F 100%);cursor:pointer}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35);transition:transform .12s}
+#rng::-webkit-slider-thumb:hover{transform:scale(1.12)}
+#rng::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35)}
+.marks{position:relative;height:30px;font-size:11.5px;font-weight:800;color:var(--mut)}
+.marks span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.marks span:before{content:"";position:absolute;left:50%;top:-5px;width:2px;height:6px;background:#9FB4BF;transform:translateX(-50%)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.ch{height:32px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;transition:all .15s}
+.ch small{font-weight:700;color:var(--mut);margin-left:5px;font-size:11.5px}
+.ch:hover{border-color:#9FB4BF;transform:translateY(-1px)}
+.ch.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ch.on small{color:#B9CCD6}
+.acts{display:flex;gap:10px;margin-top:12px}
+.act{flex:1;height:46px;border-radius:15px;border:0;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;color:#fff;transition:transform .12s,box-shadow .12s;box-shadow:0 8px 18px rgba(18,38,58,.16)}
+.act:hover{transform:translateY(-2px)}.act:active{transform:scale(.97)}
+.act.em{background:linear-gradient(135deg,#5B6B78,#2C3A47)}
+.act.pl{background:linear-gradient(135deg,#2EAA6B,#13805A)}
+.act svg{width:22px;height:22px}
+#c2{flex:1;min-height:0;display:flex;gap:6px}
+#thermo{flex:none;width:118px;height:100%;min-height:150px}
+#tr{flex:1;display:flex;flex-direction:column}
+.tnum{font-size:46px;font-weight:900;letter-spacing:-1.5px;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+.tnum small{font-size:22px;font-weight:800;color:var(--mut);margin-left:3px}
+.delta{margin-top:6px;font-size:15px;font-weight:800}
+.status{margin-top:8px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-weight:800;font-size:13px;line-height:1.25;transition:background .4s,color .4s}
+.status i{width:10px;height:10px;border-radius:50%;flex:none}
+.fact{margin-top:auto;font-size:11.5px;line-height:1.35;font-weight:700;color:var(--mut)}
+/* faixa de impactos */
+#strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:none}
+.im{display:flex;gap:14px;align-items:center;padding:13px 18px}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.ico svg{width:30px;height:30px}
+.im .tx{flex:1;min-width:0}
+.im .nm{font-size:12.5px;font-weight:900;color:var(--mut);letter-spacing:.2px}
+.im .vl{font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.im .ds{font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.25;margin-top:1px}
+.im .bar{background:#E7EEF2;margin-top:7px;height:7px}
+#ft{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);flex:none;padding:0 4px}
+/* modal */
+#modal{position:absolute;inset:0;z-index:20;background:rgba(10,26,42,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
+#modal.show{display:flex}
+#mbox{width:900px;background:#fff;border-radius:28px;padding:30px 34px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#mbox h2{margin:0 0 4px;font-size:28px;font-weight:900}
+#mbox .sub{color:var(--mut);font-weight:700;margin-bottom:18px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.st{background:#F2F7F9;border-radius:20px;padding:18px}
+.st .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;margin-bottom:10px}
+.st h3{margin:0 0 6px;font-size:17px;font-weight:900}
+.st p{margin:0;font-size:14px;line-height:1.45;font-weight:600;color:#2C4558}
+.mnote{margin-top:16px;padding:14px 18px;border-radius:16px;background:#FFF5E3;color:#6B4510;font-size:14px;font-weight:700;line-height:1.45}
+.mx{display:flex;justify-content:flex-end;margin-top:18px}
+.brand h1{font-size:26px!important}
+.btn{padding:0 11px!important;font-size:13px!important;gap:6px!important}.hbtns{gap:6px!important}.logos{zoom:.82;padding:0 10px!important;gap:9px!important}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+
+<div id="hd">
+  <div class="brand">
+    <a href="index.html#praticas" title="Voltar ao início" style="text-decoration:none"><div class="mark"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="6" fill="#fff"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M15 2v4M15 24v4M2 15h4M24 15h4M5.8 5.8l2.8 2.8M21.4 21.4l2.8 2.8M5.8 24.2l2.8-2.8M21.4 8.6l2.8-2.8"/></g></svg></div></a>
+    <div><h1>Efeito estufa em ação</h1><p>Descarbonização e transição energética</p></div>
+  </div>
+  
+  <div class="hbtns"><a class="btn" href="index.html#praticas" title="Voltar ao menu" style="text-decoration:none"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Início</a>
+    <button class="btn" id="bPlay"><svg viewBox="0 0 20 20" fill="currentColor" id="icPlay"><rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/></svg><span id="tPlay">Pausar</span></button>
+    <button class="btn" id="bSpd"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6 5-6 5zM11 5l6 5-6 5z"/></svg><span id="tSpd">Vel. 1×</span></button>
+    <button class="btn" id="bRst"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v4h4"/></svg>Reiniciar</button>
+    <button class="btn dark" id="bHow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg>Como funciona</button>
+  </div>
+</div>
+
+<div id="main">
+  <div id="sceneCard">
+    <canvas id="cv"></canvas>
+    <div id="legend">
+      <div class="pill glass" data-l="sun"><span class="dot" style="background:#FFD54A"></span>Luz do Sol</div>
+      <div class="pill glass" data-l="ir"><span class="dot" style="background:#FF5A36"></span>Calor (infravermelho)</div>
+      <div class="pill glass" data-l="mol"><span class="dot" style="background:linear-gradient(90deg,#FF6B4A 33%,#2A333D 33% 66%,#FF6B4A 66%);border-radius:3px;width:20px"></span>Moléculas de CO₂</div>
+    </div>
+    <div id="gauge" class="glass">
+      <h4>Para onde vai o calor da Terra</h4>
+      <div class="grow"><div class="t"><span>Escapa para o espaço</span><span id="gEsc">–</span></div><div class="bar"><b id="bEsc" style="background:#5CD6F2"></b></div></div>
+      <div class="grow"><div class="t"><span>Volta para a Terra</span><span id="gRet">–</span></div><div class="bar"><b id="bRet" style="background:#FF7A4D"></b></div></div>
+    </div>
+    <div id="cap" class="glass"><div class="n" id="capN">1 DE 4</div><p id="capT"></p><div id="dots"><i></i><i></i><i></i><i></i></div></div>
+    <div id="tip" class="glass"></div>
+  </div>
+
+  <div id="side">
+    <div class="card" id="c1">
+      <div class="lab">CO₂ na atmosfera</div>
+      <div class="big"><span class="v" id="ppm">426</span><span class="u">ppm</span><span class="chip" id="ppmChip">+52 % vs. 1750</span></div>
+      <input type="range" id="rng" min="200" max="1400" step="1" value="426" aria-label="Concentração de CO2 em ppm">
+      <div class="marks" id="marks"></div>
+      <div class="chips" id="chips"></div>
+      <div class="acts">
+        <button class="act em" id="bEm"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21V10l6 3V9l6 3V4h4v8h4v9z"/></svg>Emitir +50 ppm</button>
+        <button class="act pl" id="bPl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-5.7 7.9A5 5 0 0 0 7 20h4v2h2v-2h4a5 5 0 0 0 .7-10.1A6 6 0 0 0 12 2z"/></svg>Plantar −50 ppm</button>
+      </div>
+    </div>
+    <div class="card" id="c2">
+      <svg id="thermo" viewBox="0 0 118 200" preserveAspectRatio="xMidYMid meet"></svg>
+      <div id="tr">
+        <div class="lab">Temperatura média global</div>
+        <div class="tnum"><span id="tv">15,2</span><small>°C</small></div>
+        <div class="delta" id="dl">+1,2 °C vs. pré-industrial</div>
+        <div class="status" id="stt"><i></i><span></span></div>
+        <div class="fact">Sem efeito estufa a Terra teria ≈ <b>−18 °C</b>. O natural é bom; o excesso é o problema.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="strip">
+  <div class="card im"><div class="ico" style="background:#FDE9DD"><svg viewBox="0 0 24 24" fill="none" stroke="#E2512F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></div><div class="tx"><div class="nm">Calor extremo (1 vez por década)</div><div class="vl" id="v1">2,8×</div><div class="ds">mais frequente que antes de 1850 · IPCC</div><div class="bar"><b id="b1" style="background:#E2512F"></b></div></div></div>
+  <div class="card im"><div class="ico" style="background:#DDF0FA"><svg viewBox="0 0 24 24" fill="none" stroke="#2A8BC4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 7l14.2 10M4.9 17L19.1 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></div><div class="tx"><div class="nm">Gelo marinho do Ártico (verão)</div><div class="vl" id="v2">64 %</div><div class="ds">do gelo pré-industrial · ilustrativo</div><div class="bar"><b id="b2" style="background:#2A8BC4"></b></div></div></div>
+  <div class="card im"><div class="ico" style="background:#FFE8EC"><svg viewBox="0 0 24 24" fill="none" stroke="#D8456B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-8M12 14c-4 0-4-6-8-6M12 14c4 0 4-6 8-6M12 18c-3 0-3-4-6-4M12 18c3 0 3-4 6-4M12 8V3"/></svg></div><div class="tx"><div class="nm">Recifes de coral perdidos</div><div class="vl" id="v3">65 %</div><div class="ds">perda projetada · IPCC SR1.5</div><div class="bar"><b id="b3" style="background:#D8456B"></b></div></div></div>
+  <div class="card im"><div class="ico" style="background:#E3EEFB"><svg viewBox="0 0 24 24" fill="none" stroke="#1D4F73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 21c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg></div><div class="tx"><div class="nm">Nível do mar (a longo prazo)</div><div class="vl" id="v4">+2,8 m</div><div class="ds">ao longo de séculos · ilustrativo</div><div class="bar"><b id="b4" style="background:#1D4F73"></b></div></div></div>
+</div>
+
+<div id="ft"><span><b style="color:#12263A">Criado por Angelo Gabriel dos Santos</b> · PPGM / UFBA · PEI0047 – Introdução à Transição Energética · Profa. Alana Almeida</span><span>Valores simplificados para fins didáticos (IPCC AR6 e SR1.5). Passe o mouse sobre a cena.</span></div>
+
+<div id="modal"><div id="mbox">
+  <h2>Como o efeito estufa funciona</h2>
+  <div class="sub">É o que mantém a Terra habitável, mas o excesso de CO₂ faz o planeta reter calor demais.</div>
+  <div class="steps">
+    <div class="st"><div class="num" style="background:#F5A524">1</div><h3>O Sol aquece a superfície</h3><p>A luz do Sol atravessa a atmosfera quase sem ser barrada. Parte é refletida (o gelo reflete muito), e o resto aquece o solo e o oceano.</p></div>
+    <div class="st"><div class="num" style="background:#FF5A36">2</div><h3>A Terra devolve calor</h3><p>O planeta aquecido emite calor em forma de infravermelho, uma luz invisível. Esse calor tenta sair de volta para o espaço.</p></div>
+    <div class="st"><div class="num" style="background:#2C3A47">3</div><h3>O CO₂ segura esse calor</h3><p>A molécula de CO₂ vibra ao absorver o infravermelho e o reemite em qualquer direção. Parte desce de novo. Mais CO₂ significa mais calor de volta.</p></div>
+  </div>
+  <div class="mnote">Como usar: arraste o controle de CO₂, escolha um momento da história, clique em <b>Emitir</b> ou <b>Plantar</b> e veja a temperatura reagir. Clique nas moléculas, no Sol e nos itens da cena para interagir.</div>
+  <div class="mx"><button class="btn dark" id="mClose">Entendi, vamos simular</button></div>
+</div></div>
+
+</div></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var vp=$('vp'),stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');
+var rand=Math.random,PI=Math.PI,sin=Math.sin,cos=Math.cos;
+var clamp=function(v,a,b){return v<a?a:v>b?b:v};
+var lerp=function(a,b,t){return a+(b-a)*t};
+var fmt=function(v,d){return v.toFixed(d==null?1:d).replace('.',',')};
+var mix=function(a,b,t){return [lerp(a[0],b[0],t)|0,lerp(a[1],b[1],t)|0,lerp(a[2],b[2],t)|0]};
+var rgb=function(c,a){return a==null?'rgb('+c[0]+','+c[1]+','+c[2]+')':'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'};
+
+/* ---------- escala: calculada uma vez, para o zoom do navegador ampliar tudo ---------- */
+var SD=1,H=800;
+function layout(){
+  var w=document.documentElement.clientWidth||innerWidth;
+  SD=clamp(w/1440,0.4,2.4);
+  H=Math.max(790,Math.round(innerHeight/SD));
+  stage.style.height=H+'px'; stage.style.transform='scale('+SD+')';
+  center();
+}
+function center(){
+  var w=document.documentElement.clientWidth||innerWidth, sw=1440*SD, sh=H*SD;
+  vp.style.width=Math.max(w,sw)+'px'; vp.style.height=Math.max(innerHeight,sh)+'px';
+  stage.style.left=Math.max(0,(w-sw)/2)+'px'; stage.style.top=Math.max(0,(innerHeight-sh)/2)+'px';
+}
+layout(); layout();
+
+/* ---------- modelo ---------- */
+var K_DOUBLING=2.0, PPM0=280;
+var temp=function(p){return 14+K_DOUBLING*Math.log(p/PPM0)/Math.LN2};
+var interp=function(pts,x){ if(x<=pts[0][0])return pts[0][1]; for(var i=1;i<pts.length;i++){ if(x<=pts[i][0]){var a=pts[i-1],b=pts[i];return lerp(a[1],b[1],(x-a[0])/(b[0]-a[0]));} } return pts[pts.length-1][1]; };
+var PRESETS=[[280,'Pré-industrial','1750'],[350,'Anos 1980',''],[426,'2025',''],[470,'Limite de 1,5 °C',''],[560,'Dobro de 1750',''],[800,'Cenário alto',''],[1200,'Extremo','']];
+var MINP=200,MAXP=1400,MOLK=4.5;
+
+var target=426, ppm=426, T=temp(426), speed=1, paused=false, tau=0.5, slowUntil=0, time=0;
+var emitBudget=0, plantBudget=0;
+var show={sun:true,ir:true,mol:true};
+
+/* ---------- geometria ---------- */
+var cw=0,ch=0,groundY=0,atmTop=0,sunX=0,sunY=0,SR=28,X1=0,X2=0,XI=0;
+var trees=[],chim=[],turb={x:0,y:0};
+function geo(){
+  groundY=ch-88; atmTop=Math.round(ch*0.25);
+  sunX=cw*0.125; sunY=Math.max(96,ch*0.2);
+  X1=cw*0.225; X2=cw*0.655; XI=cw*0.87;
+  trees=[0.745,0.775,0.805,0.835].map(function(f,i){return {x:cw*f,s:0.85+0.12*((i*7)%3),pulse:0,ph:i*1.3};});
+  chim=[{x:cw*0.075,h:78},{x:cw*0.118,h:58}];
+  turb={x:cw*0.693,y:groundY-92};
+}
+function sizeCanvas(){
+  cw=cv.clientWidth; ch=cv.clientHeight;
+  var k=SD*(window.devicePixelRatio||1);
+  cv.width=Math.round(cw*k); cv.height=Math.round(ch*k);
+  ctx.setTransform(k,0,0,k,0,0);
+  geo();
+}
+sizeCanvas();
+
+/* ---------- sprites ---------- */
+var RES=4, molS=document.createElement('canvas'); molS.width=170; molS.height=64;
+(function(){
+  var c=molS.getContext('2d'),cx=85,cy=32;
+  c.lineCap='round'; c.strokeStyle='#9DAEBA'; c.lineWidth=1.7*RES;
+  [-3.2,3.2].forEach(function(o){ c.beginPath(); c.moveTo(cx-14*RES,cy+o*RES); c.lineTo(cx+14*RES,cy+o*RES); c.stroke(); });
+  function atom(x,r,c0,c1,c2){ var g=c.createRadialGradient(x-r*.35,cy-r*.4,r*.1,x,cy,r); g.addColorStop(0,c0); g.addColorStop(.55,c1); g.addColorStop(1,c2); c.fillStyle=g; c.beginPath(); c.arc(x,cy,r,0,PI*2); c.fill(); }
+  atom(cx-14*RES,6*RES,'#FFB29B','#F2553A','#A91E0C');
+  atom(cx+14*RES,6*RES,'#FFB29B','#F2553A','#A91E0C');
+  atom(cx,7.2*RES,'#8794A1','#38434E','#12181F');
+})();
+var cloudS=document.createElement('canvas'); cloudS.width=360; cloudS.height=110;
+(function(){
+  var c=cloudS.getContext('2d');
+  [[70,70,42],[130,52,50],[200,60,56],[262,66,44],[170,76,50],[110,78,36],[236,78,36]].forEach(function(b){
+    var g=c.createRadialGradient(b[0],b[1],2,b[0],b[1],b[2]); g.addColorStop(0,'rgba(255,255,255,.95)'); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=g; c.beginPath(); c.arc(b[0],b[1],b[2],0,PI*2); c.fill(); });
+})();
+
+/* ---------- partículas ---------- */
+var S=[],I=[],M=[],G=[],SP=[],PF=[],DR=[],PEND=[],OUT=[],stars=[],clouds=[];
+var sAcc=0,smokeT=0,heat=0.3,frac=0.6,fracDisp=0.6;
+for(var i=0;i<90;i++) stars.push({x:rand(),y:rand(),r:0.4+rand()*1.1,p:rand()*6.28,s:0.6+rand()*1.6});
+for(i=0;i<4;i++) clouds.push({x:rand()*1200-100,y:0.1+rand()*0.5,s:0.55+rand()*0.6,v:3+rand()*5});
+
+function bandY(){ return atmTop+16+rand()*(groundY-70-atmTop-16); }
+function newMol(mode){
+  var m={x:60+rand()*(cw-120),y:bandY(),vx:(rand()-.5)*14,vy:(rand()-.5)*10,rot:rand()*PI*2,rv:(rand()-.5)*1.1,exc:0,a:1,st:'ok',sc:1,ph:rand()*6};
+  if(mode==='fade'){m.a=0;m.st='in';}
+  if(mode==='smoke'){ var c=chim[rand()<.5?0:1]; m.x=c.x; m.y=groundY-c.h-8; m.tx=80+rand()*(cw-160); m.ty=bandY(); m.st='smoke'; m.sc=.5; m.vx=0;m.vy=-60; }
+  return m;
+}
+for(i=0;i<Math.round(426/MOLK);i++) M.push(newMol());
+
+function spawnSun(){
+  var gx=cw*0.04+rand()*cw*0.92, a=Math.atan2(groundY-sunY,gx-sunX), sp=330;
+  S.push({x:sunX+cos(a)*SR,y:sunY+sin(a)*SR,vx:cos(sp*0+a)*sp,vy:sin(a)*sp,r:0});
+}
+function surfaceAlbedo(x){ if(x>XI+ (cw-XI)*(1-iceF())) return 0.78; if(x>X1&&x<X2) return 0.07; return 0.2; }
+function pendIR(t,x,y,a){ PEND.push({t:t,x:x,y:y,a:a}); }
+function emitIR(x,y,a,src){ if(I.length>480) return; var sp=165; I.push({x:x,y:y,vx:cos(a)*sp,vy:sin(a)*sp,ph:rand()*6,src:src||null,age:0}); }
+function outcome(v){ OUT.push(v); if(OUT.length>110) OUT.shift(); var s=0; for(var i=0;i<OUT.length;i++)s+=OUT[i]; if(OUT.length>6) frac=s/OUT.length; }
+function iceF(){ return clamp((100-30*(T-14))/100,0.06,1); }
+
+function update(dt){
+  time+=dt;
+  /* CO2 */
+  var tt=(time<slowUntil)?2.4:0.45;
+  ppm+= (target-ppm)*(1-Math.exp(-dt/tt));
+  T += (temp(ppm)-T)*(1-Math.exp(-dt/1.4));
+  heat += (clamp((T-14+1)/6,0,1)-heat)*(1-Math.exp(-dt/1.5));
+  /* sol */
+  sAcc+=dt*10; while(sAcc>=1){sAcc--;spawnSun();}
+  for(var i=S.length-1;i>=0;i--){
+    var p=S[i]; p.x+=p.vx*dt; p.y+=p.vy*dt;
+    if(p.r===0){
+      if(p.y>=groundY){
+        var alb=surfaceAlbedo(p.x);
+        if(rand()<alb){ p.r=1; p.vy=-Math.abs(p.vy); p.y=groundY-1; G.push({x:p.x,l:.35,s:26,c:'255,255,255'}); }
+        else{ G.push({x:p.x,l:.9,s:46,c:'255,170,60'}); pendIR(.15+rand()*.45,p.x,groundY,null); S.splice(i,1); }
+      }
+    } else if(p.y<-20||p.x<-20||p.x>cw+20) S.splice(i,1);
+  }
+  /* pendentes de emissão */
+  for(i=PEND.length-1;i>=0;i--){ var e=PEND[i]; e.t-=dt; if(e.t<=0){ emitIR(e.x,e.y,e.a==null?(-PI/2+(rand()-.5)*PI*.92):e.a); PEND.splice(i,1);} }
+  /* infravermelho */
+  var R2=13*13;
+  for(i=I.length-1;i>=0;i--){
+    var q=I[i]; q.age+=dt; q.x+=q.vx*dt; q.y+=q.vy*dt;
+    if(q.x<0)q.x+=cw; else if(q.x>cw)q.x-=cw;
+    if(q.y<=0){ outcome(0); SP.push({x:q.x,y:6,l:.7}); I.splice(i,1); continue; }
+    if(q.vy>0&&q.y>=groundY){ outcome(1); G.push({x:q.x,l:.8,s:36,c:'255,110,60'}); pendIR(.3+rand()*.6,q.x,groundY,null); I.splice(i,1); continue; }
+    for(var j=0;j<M.length;j++){ var m=M[j]; if(m.st!=='ok'||m.exc>0||(m===q.src&&q.age<.35)) continue; var dx=m.x-q.x,dy=m.y-q.y; if(dx*dx+dy*dy<R2){ m.exc=.55; m.pend=true; I.splice(i,1); break; } }
+  }
+  /* moléculas: reconciliar contagem */
+  var N=Math.round(ppm/MOLK),act=0; for(i=0;i<M.length;i++){ var s=M[i].st; if(s==='ok'||s==='in'||s==='smoke') act++; }
+  smokeT-=dt;
+  var guard=0;
+  while(act<N&&guard++<4){ if(emitBudget>0){ if(smokeT>0)break; smokeT=.13; emitBudget--; M.push(newMol('smoke')); } else M.push(newMol('fade')); act++; }
+  guard=0;
+  while(act>N&&guard++<4){ var cand=[]; for(i=0;i<M.length;i++) if(M[i].st==='ok') cand.push(M[i]); if(!cand.length)break; var pick=cand[(rand()*cand.length)|0];
+    if(plantBudget>0){ plantBudget--; pick.st='sink'; var bt=trees[(rand()*trees.length)|0]; pick.tx=bt.x; pick.ty=groundY-60*bt.s; pick.tree=bt; pick.vx=0; pick.vy=0; } else pick.st='out';
+    act--; }
+  for(i=M.length-1;i>=0;i--){
+    var m2=M[i];
+    if(m2.exc>0){ m2.exc-=dt; if(m2.exc<=0&&m2.pend){ m2.pend=false; emitIR(m2.x,m2.y,rand()*PI*2,m2); } }
+    if(m2.st==='ok'||m2.st==='in'||m2.st==='out'){
+      m2.vx+=(rand()-.5)*60*dt; m2.vy+=(rand()-.5)*40*dt; var sp2=Math.hypot(m2.vx,m2.vy); if(sp2>20){m2.vx*=20/sp2;m2.vy*=20/sp2;}
+      m2.x+=m2.vx*dt; m2.y+=m2.vy*dt; m2.rot+=m2.rv*dt;
+      if(m2.x<30){m2.x=30;m2.vx=Math.abs(m2.vx);} if(m2.x>cw-30){m2.x=cw-30;m2.vx=-Math.abs(m2.vx);}
+      var yt=atmTop+14,yb=groundY-66; if(m2.y<yt){m2.y=yt;m2.vy=Math.abs(m2.vy);} if(m2.y>yb){m2.y=yb;m2.vy=-Math.abs(m2.vy);}
+      if(m2.st==='in'){ m2.a+=dt*1.8; if(m2.a>=1){m2.a=1;m2.st='ok';} }
+      if(m2.st==='out'){ m2.a-=dt*2.4; if(m2.a<=0) M.splice(i,1); }
+    } else if(m2.st==='smoke'){
+      m2.x+=(m2.tx-m2.x)*Math.min(1,dt*1.1)+m2.vx*dt; m2.y+=(m2.ty-m2.y)*Math.min(1,dt*1.1)+m2.vy*dt; m2.vy*=Math.pow(.2,dt); m2.sc=Math.min(1,m2.sc+dt*.9); m2.rot+=m2.rv*dt;
+      if(Math.hypot(m2.tx-m2.x,m2.ty-m2.y)<14){ m2.st='ok'; m2.sc=1; m2.vx=0; m2.vy=0; }
+    } else if(m2.st==='sink'){
+      var dx2=m2.tx-m2.x,dy2=m2.ty-m2.y,d=Math.hypot(dx2,dy2)||1; m2.vx+=dx2/d*380*dt; m2.vy+=dy2/d*380*dt; var s3=Math.hypot(m2.vx,m2.vy); if(s3>210){m2.vx*=210/s3;m2.vy*=210/s3;}
+      m2.x+=m2.vx*dt; m2.y+=m2.vy*dt; m2.rot+=3*dt; m2.sc=Math.max(.35,d/260+.3);
+      if(d<14){ m2.tree.pulse=1; M.splice(i,1); }
+    }
+  }
+  /* fumaça, brilhos, faíscas, gotas */
+  var sm=(emitBudget>0||time<slowUntil&&target>ppm)?9:1.6;
+  if(rand()<dt*sm){ var cc=chim[(rand()*2)|0]; PF.push({x:cc.x+(rand()-.5)*4,y:groundY-cc.h-10,r:4,l:1,vx:6+rand()*6}); }
+  for(i=PF.length-1;i>=0;i--){ var pf=PF[i]; pf.l-=dt*.35; pf.y-=dt*18; pf.x+=pf.vx*dt; pf.r+=dt*7; if(pf.l<=0)PF.splice(i,1); }
+  for(i=G.length-1;i>=0;i--){ G[i].l-=dt*1.6; if(G[i].l<=0)G.splice(i,1); }
+  for(i=SP.length-1;i>=0;i--){ SP[i].l-=dt*1.4; if(SP[i].l<=0)SP.splice(i,1); }
+  var f=iceF(); if(f<.95&&rand()<dt*(1-f)*6){ DR.push({x:cw-(cw-XI)*f*rand()*.9-4,y:groundY-6,v:0}); }
+  for(i=DR.length-1;i>=0;i--){ var dr=DR[i]; dr.v+=300*dt; dr.y+=dr.v*dt; if(dr.y>groundY+20)DR.splice(i,1); }
+  for(i=0;i<trees.length;i++) trees[i].pulse=Math.max(0,trees[i].pulse-dt*1.4);
+  for(i=0;i<clouds.length;i++){ clouds[i].x+=clouds[i].v*dt; if(clouds[i].x>cw+120)clouds[i].x=-380*clouds[i].s; }
+  fracDisp+=(frac-fracDisp)*(1-Math.exp(-dt/.8));
+}
+
+/* ---------- desenho ---------- */
+function draw(){
+  var t=time, dT=T-14, tint=clamp(dT/5.5,0,1);
+  ctx.clearRect(0,0,cw,ch);
+  /* espaço */
+  var g=ctx.createLinearGradient(0,0,0,atmTop); g.addColorStop(0,'#030A18'); g.addColorStop(1,'#0A1D3B'); ctx.fillStyle=g; ctx.fillRect(0,0,cw,atmTop+1);
+  /* atmosfera */
+  var top=mix([18,62,108],[96,48,52],tint), mid=mix([40,110,160],[196,106,70],tint), hor=mix([112,184,214],[240,164,96],tint);
+  g=ctx.createLinearGradient(0,atmTop,0,groundY); g.addColorStop(0,rgb(top)); g.addColorStop(.55,rgb(mid)); g.addColorStop(1,rgb(hor)); ctx.fillStyle=g; ctx.fillRect(0,atmTop,cw,groundY-atmTop+2);
+  /* estrelas */
+  for(var i=0;i<stars.length;i++){ var s=stars[i],sy=s.y*atmTop; ctx.globalAlpha=.35+.55*(0.5+0.5*sin(t*s.s+s.p)); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(s.x*cw,sy,s.r,0,PI*2); ctx.fill(); }
+  ctx.globalAlpha=1;
+  /* sol */
+  var pulse=1+.05*sin(t*1.6);
+  g=ctx.createRadialGradient(sunX,sunY,SR*.6,sunX,sunY,SR*5.2*pulse); g.addColorStop(0,'rgba(255,196,70,.55)'); g.addColorStop(1,'rgba(255,196,70,0)'); ctx.fillStyle=g; ctx.fillRect(sunX-SR*6,sunY-SR*6,SR*12,SR*12);
+  ctx.save(); ctx.translate(sunX,sunY); ctx.rotate(t*.12); ctx.strokeStyle='rgba(255,214,100,.75)'; ctx.lineWidth=3; ctx.lineCap='round';
+  for(i=0;i<16;i++){ var ang=i/16*PI*2, l1=SR+7, l2=SR+13+5*sin(t*2+i); ctx.beginPath(); ctx.moveTo(cos(ang)*l1,sin(ang)*l1); ctx.lineTo(cos(ang)*l2,sin(ang)*l2); ctx.stroke(); }
+  ctx.restore();
+  g=ctx.createRadialGradient(sunX-8,sunY-8,2,sunX,sunY,SR); g.addColorStop(0,'#FFF6CF'); g.addColorStop(.6,'#FFC93C'); g.addColorStop(1,'#F29A1B'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(sunX,sunY,SR,0,PI*2); ctx.fill();
+  /* limite da atmosfera */
+  ctx.save(); ctx.setLineDash([7,7]); ctx.strokeStyle='rgba(255,255,255,.28)'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(0,atmTop); ctx.lineTo(cw,atmTop); ctx.stroke(); ctx.restore();
+  ctx.font='800 11px Nunito,system-ui,sans-serif'; ctx.fillStyle='rgba(255,255,255,.55)';
+  ctx.textAlign='right'; ctx.fillText('E S P A Ç O',cw-16,atmTop-10); ctx.fillText('A T M O S F E R A',cw-16,atmTop+20); ctx.textAlign='left';
+  /* nuvens */
+  for(i=0;i<clouds.length;i++){ var c=clouds[i]; ctx.globalAlpha=.3; ctx.drawImage(cloudS,c.x,atmTop+30+c.y*(groundY-atmTop-170),360*c.s,110*c.s); }
+  ctx.globalAlpha=1;
+  /* montanhas ao fundo */
+  ctx.fillStyle=rgb(mix([40,86,120],[110,64,60],tint),.55); ctx.beginPath(); ctx.moveTo(0,groundY);
+  for(i=0;i<=40;i++){ var mx=i/40*cw; ctx.lineTo(mx,groundY-26-22*sin(i*.55+1)-14*sin(i*1.3)); } ctx.lineTo(cw,groundY); ctx.fill();
+  /* mar */
+  var rise=clamp(2.3*Math.max(dT,0)*4.2,0,20), seaY=groundY+12-rise, fl=rise*2.6;
+  g=ctx.createLinearGradient(0,seaY,0,ch); g.addColorStop(0,'#2A86BE'); g.addColorStop(1,'#0A3558'); ctx.fillStyle=g;
+  ctx.beginPath(); ctx.moveTo(X1-24-fl,seaY); for(var x=X1-24-fl;x<=X2+24+fl;x+=8) ctx.lineTo(x,seaY+2.2*sin(x*.05+t*1.8)+1.4*sin(x*.11-t*1.2)); ctx.lineTo(X2+24+fl,ch); ctx.lineTo(X1-24-fl,ch); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=1.4; ctx.beginPath(); for(x=X1-24-fl;x<=X2+24+fl;x+=8){ var wy=seaY+2.2*sin(x*.05+t*1.8)+1.4*sin(x*.11-t*1.2); if(x===X1-24-fl)ctx.moveTo(x,wy); else ctx.lineTo(x,wy);} ctx.stroke();
+  /* terra */
+  g=ctx.createLinearGradient(0,groundY,0,ch); g.addColorStop(0,rgb(mix([56,142,88],[150,138,70],tint*.7))); g.addColorStop(.16,rgb(mix([40,110,76],[120,100,56],tint*.7))); g.addColorStop(1,'#15382E'); ctx.fillStyle=g;
+  ctx.beginPath(); ctx.moveTo(0,groundY); ctx.lineTo(X1-24,groundY); ctx.quadraticCurveTo(X1+6,groundY+2,X1+34,groundY+32); ctx.lineTo(X2-34,groundY+32); ctx.quadraticCurveTo(X2-6,groundY+2,X2+24,groundY); ctx.lineTo(cw,groundY); ctx.lineTo(cw,ch); ctx.lineTo(0,ch); ctx.fill();
+  /* gelo */
+  var f=iceF(), wI=(cw-XI)*f+10, hI=36*f+4;
+  g=ctx.createLinearGradient(0,groundY-hI,0,groundY); g.addColorStop(0,'#FFFFFF'); g.addColorStop(1,'#BFE3F5'); ctx.fillStyle=g;
+  ctx.beginPath(); ctx.moveTo(cw-wI,groundY+1); ctx.quadraticCurveTo(cw-wI*.55,groundY-hI*1.5,cw,groundY-hI); ctx.lineTo(cw,groundY+1); ctx.fill();
+  ctx.fillStyle='rgba(120,190,230,.35)'; ctx.beginPath(); ctx.moveTo(cw-wI*.5,groundY); ctx.quadraticCurveTo(cw-wI*.3,groundY-hI*.8,cw,groundY-hI*.55); ctx.lineTo(cw,groundY); ctx.fill();
+  ctx.fillStyle='#8FD1F2'; for(i=0;i<DR.length;i++){ ctx.beginPath(); ctx.arc(DR[i].x,DR[i].y,2.2,0,PI*2); ctx.fill(); }
+  /* fábrica */
+  var fx=cw*0.032, fw=cw*0.17;
+  ctx.fillStyle='#34414E'; ctx.fillRect(fx,groundY-44,fw,46); ctx.fillStyle='#3E4D5C'; ctx.fillRect(fx+fw*.12,groundY-58,fw*.3,16);
+  for(i=0;i<chim.length;i++){ var cm=chim[i]; ctx.fillStyle='#2A3540'; ctx.fillRect(cm.x-7,groundY-cm.h,14,cm.h); ctx.fillStyle='#C94C3A'; ctx.fillRect(cm.x-7,groundY-cm.h,14,5); }
+  ctx.fillStyle='#F7D26A'; for(i=0;i<7;i++){ ctx.globalAlpha=.55+.4*sin(t*.7+i*2); ctx.fillRect(fx+10+i*((fw-28)/7),groundY-32,9,9); } ctx.globalAlpha=1;
+  for(i=0;i<PF.length;i++){ var pf=PF[i]; ctx.fillStyle='rgba(185,195,205,'+(pf.l*.42)+')'; ctx.beginPath(); ctx.arc(pf.x,pf.y,pf.r,0,PI*2); ctx.fill(); }
+  /* turbina */
+  ctx.strokeStyle='#EDF4F8'; ctx.lineWidth=4; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(turb.x,groundY); ctx.lineTo(turb.x,turb.y); ctx.stroke();
+  ctx.save(); ctx.translate(turb.x,turb.y); ctx.rotate(t*1.3); ctx.lineWidth=3.4;
+  for(i=0;i<3;i++){ ctx.rotate(PI*2/3); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-34); ctx.stroke(); } ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,0,4.4,0,PI*2); ctx.fill(); ctx.restore();
+  /* árvores */
+  for(i=0;i<trees.length;i++){ var tr=trees[i], sw=sin(t*1.1+tr.ph)*1.6, sc=tr.s*(1+tr.pulse*.18);
+    ctx.fillStyle='#5B3A24'; ctx.fillRect(tr.x-3*sc,groundY-26*sc,6*sc,28*sc);
+    var gcol=mix([36,150,84],[96,190,110],tr.pulse);
+    ctx.fillStyle=rgb(gcol); ctx.beginPath(); ctx.arc(tr.x+sw,groundY-40*sc,17*sc,0,PI*2); ctx.arc(tr.x-11*sc+sw,groundY-30*sc,12*sc,0,PI*2); ctx.arc(tr.x+11*sc+sw,groundY-30*sc,12*sc,0,PI*2); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,'+(.16+.3*tr.pulse)+')'; ctx.beginPath(); ctx.arc(tr.x-5*sc+sw,groundY-45*sc,7*sc,0,PI*2); ctx.fill(); }
+  /* brilho de calor na superfície */
+  var hg=ctx.createLinearGradient(0,groundY-70,0,groundY); hg.addColorStop(0,'rgba(255,90,40,0)'); hg.addColorStop(1,'rgba(255,110,50,'+(0.08+0.34*heat)+')'); ctx.fillStyle=hg; ctx.fillRect(0,groundY-70,cw,70);
+  for(i=0;i<G.length;i++){ var gl=G[i]; var rg=ctx.createRadialGradient(gl.x,groundY,1,gl.x,groundY,gl.s); rg.addColorStop(0,'rgba('+gl.c+','+(gl.l*.85)+')'); rg.addColorStop(1,'rgba('+gl.c+',0)'); ctx.fillStyle=rg; ctx.fillRect(gl.x-gl.s,groundY-gl.s,gl.s*2,gl.s); }
+  /* fótons do sol */
+  if(show.sun){ ctx.lineCap='round';
+    for(i=0;i<S.length;i++){ var p=S[i], L=20, sp=Math.hypot(p.vx,p.vy), ux=p.vx/sp, uy=p.vy/sp;
+      ctx.strokeStyle=p.r?'rgba(255,255,255,.22)':'rgba(255,200,60,.28)'; ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(p.x-ux*L,p.y-uy*L); ctx.lineTo(p.x,p.y); ctx.stroke();
+      ctx.strokeStyle=p.r?'rgba(255,255,255,.85)':'rgba(255,238,160,.98)'; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(p.x-ux*L,p.y-uy*L); ctx.lineTo(p.x,p.y); ctx.stroke(); } }
+  /* moléculas */
+  if(show.mol){
+    for(i=0;i<M.length;i++){ var m=M[i];
+      if(m.exc>0){ var ga=Math.min(1,m.exc/.3); var rg2=ctx.createRadialGradient(m.x,m.y,2,m.x,m.y,30); rg2.addColorStop(0,'rgba(255,150,70,'+(.8*ga)+')'); rg2.addColorStop(1,'rgba(255,150,70,0)'); ctx.fillStyle=rg2; ctx.beginPath(); ctx.arc(m.x,m.y,30,0,PI*2); ctx.fill(); }
+      ctx.save(); ctx.translate(m.x,m.y); ctx.rotate(m.rot); var vib=m.exc>0?1+.16*sin(t*60):1; ctx.scale(m.sc*vib,m.sc*(m.exc>0?1-.1*sin(t*60):1)); ctx.globalAlpha=m.a;
+      ctx.drawImage(molS,-molS.width/2/RES,-molS.height/2/RES,molS.width/RES,molS.height/RES); ctx.restore(); }
+    ctx.globalAlpha=1; }
+  /* infravermelho */
+  if(show.ir){ ctx.lineCap='round'; ctx.lineJoin='round';
+    for(i=0;i<I.length;i++){ var q=I[i], sp2=Math.hypot(q.vx,q.vy), ux2=q.vx/sp2, uy2=q.vy/sp2, nx=-uy2, ny=ux2, L2=30;
+      for(var pass=0;pass<2;pass++){
+        ctx.strokeStyle=pass?'rgba(255,92,50,1)':'rgba(255,92,50,.24)'; ctx.lineWidth=pass?2.3:6.5; ctx.beginPath();
+        for(var k=0;k<=12;k++){ var d=k/12*L2, off=sin(d*.55-t*16+q.ph)*3.4*(1-k/16); var px=q.x-ux2*d+nx*off, py=q.y-uy2*d+ny*off; if(k===0)ctx.moveTo(px,py); else ctx.lineTo(px,py); }
+        ctx.stroke(); } } }
+  /* faíscas no espaço */
+  for(i=0;i<SP.length;i++){ var sk=SP[i]; ctx.strokeStyle='rgba(120,230,255,'+sk.l+')'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(sk.x,sk.y,(1-sk.l)*14+2,0,PI*2); ctx.stroke(); }
+  /* tinta quente geral */
+  if(heat>.45){ ctx.fillStyle='rgba(255,70,30,'+((heat-.45)*.12)+')'; ctx.fillRect(0,atmTop,cw,groundY-atmTop); }
+}
+
+/* ---------- interface ---------- */
+var CAPS=[['1 DE 4','A luz do Sol atravessa a atmosfera e aquece o solo e o oceano. O gelo reflete a maior parte dela.'],['2 DE 4','A superfície aquecida devolve esse calor como infravermelho, uma luz invisível que sobe em direção ao espaço.'],['3 DE 4','Ao encontrar uma molécula de CO₂, o calor é absorvido, a molécula vibra e o reemite em uma direção qualquer.'],['4 DE 4','Quanto mais CO₂, mais calor desce de volta e fica preso: o planeta esquenta. Experimente mudar o controle.']];
+var capI=0,capT=0,CAPDUR=7.5,dots=document.querySelectorAll('#dots i');
+function setCap(i){ capI=i; capT=0; $('capN').textContent=CAPS[i][0]; $('capT').textContent=CAPS[i][1]; for(var k=0;k<4;k++) dots[k].className=k===i?'on':''; }
+Array.prototype.forEach.call(dots,function(d,k){ d.onclick=function(){ setCap(k); }; });
+setCap(0);
+
+var rng=$('rng'),chips=$('chips'),marks=$('marks');
+PRESETS.forEach(function(p){ var b=document.createElement('button'); b.className='ch'; b.dataset.v=p[0]; b.innerHTML=p[1]+'<small>'+p[0]+'</small>'; b.onclick=function(){ setTarget(p[0]); }; chips.appendChild(b); });
+[[280,'280'],[426,'426'],[800,'800'],[1200,'1200']].forEach(function(m){ var s=document.createElement('span'); s.style.left=((m[0]-MINP)/(MAXP-MINP)*100)+'%'; s.textContent=m[1]; marks.appendChild(s); });
+function setTarget(v){ target=clamp(v,MINP,MAXP); emitBudget=0; plantBudget=0; slowUntil=0; rng.value=target; }
+rng.addEventListener('input',function(){ setTarget(+rng.value); });
+$('bEm').onclick=function(){ var nt=clamp(target+50,MINP,MAXP); emitBudget+=Math.round((nt-target)/MOLK); target=nt; rng.value=target; slowUntil=time+3.2; };
+$('bPl').onclick=function(){ var nt=clamp(target-50,MINP,MAXP); plantBudget+=Math.round((target-nt)/MOLK); target=nt; rng.value=target; slowUntil=time+3.2; };
+$('bPlay').onclick=function(){ paused=!paused; $('tPlay').textContent=paused?'Retomar':'Pausar'; $('icPlay').innerHTML=paused?'<path d="M5 3l12 7-12 7z"/>':'<rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/>'; };
+$('bSpd').onclick=function(){ speed=speed===1?2:speed===2?3:1; $('tSpd').textContent='Vel. '+speed+'×'; };
+$('bRst').onclick=function(){ setTarget(426); speed=1; $('tSpd').textContent='Vel. 1×'; M.length=0; for(var i=0;i<Math.round(426/MOLK);i++) M.push(newMol()); ppm=426; T=temp(426); };
+$('bHow').onclick=function(){ $('modal').className='show'; };
+$('mClose').onclick=function(){ $('modal').className=''; };
+$('modal').onclick=function(e){ if(e.target===this) this.className=''; };
+Array.prototype.forEach.call(document.querySelectorAll('.pill'),function(p){ p.onclick=function(){ var k=p.dataset.l; show[k]=!show[k]; p.classList.toggle('off',!show[k]); }; });
+
+/* termômetro */
+var th=$('thermo'),TMIN=12,TMAX=20,TY0=24,TY1=150;
+var ty=function(v){ return TY1-(clamp(v,TMIN,TMAX)-TMIN)/(TMAX-TMIN)*(TY1-TY0); };
+(function(){
+  var s='<defs><linearGradient id="mg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3E9BD3"/><stop offset=".5" stop-color="#F4B13E"/><stop offset="1" stop-color="#E2512F"/></linearGradient><clipPath id="tc"><rect x="26" y="'+(TY0-8)+'" width="24" height="'+(TY1-TY0+30)+'" rx="12"/></clipPath></defs>';
+  s+='<rect x="26" y="'+(TY0-8)+'" width="24" height="'+(TY1-TY0+30)+'" rx="12" fill="#EEF4F7" stroke="#CBDAE1" stroke-width="2"/>';
+  s+='<circle cx="38" cy="172" r="21" fill="#EEF4F7" stroke="#CBDAE1" stroke-width="2"/>';
+  s+='<circle cx="38" cy="172" r="15" id="bulb" fill="#E2512F"/>';
+  s+='<rect id="merc" x="32" width="12" rx="6" fill="url(#mg)"/>';
+  [[14,'Pré-ind.','#4E6577'],[15.5,'+1,5 °C','#E8890C'],[17,'+3 °C','#E2512F'],[19,'+5 °C','#B52A12']].forEach(function(m){ var y=ty(m[0]); s+='<line x1="54" x2="64" y1="'+y+'" y2="'+y+'" stroke="'+m[2]+'" stroke-width="2.4" stroke-linecap="round"/><text x="68" y="'+(y+4)+'" font-size="11.5" font-weight="800" fill="'+m[2]+'" font-family="Nunito,system-ui,sans-serif">'+m[1]+'</text>'; });
+  th.innerHTML=s;
+})();
+var merc=$('merc'),bulb=$('bulb');
+function setMerc(v){ var y=ty(v); merc.setAttribute('y',y); merc.setAttribute('height',172-y); }
+
+/* números suaves */
+var disp={v1:2.8,v2:64,v3:65,v4:2.8};
+function status(d){
+  if(d<=.3) return ['#E3F4EE','#0E6A57','#14A583','Clima parecido com o pré-industrial'];
+  if(d<=1.5) return ['#FFF3D6','#8A5A00','#F5A524','Aquecido, mas ainda abaixo do limite de Paris (1,5 °C)'];
+  if(d<=2) return ['#FDE6D6','#8F3A0C','#E8742B','Acima de 1,5 °C: limite de Paris ultrapassado'];
+  if(d<=3) return ['#FBDDD8','#8A1F12','#E2512F','Acima de 2 °C: riscos graves para pessoas e ecossistemas'];
+  return ['#F6D0D4','#6E0F22','#B52A12','Mais de 3 °C: um planeta bem diferente do atual'];
+}
+var uiT=0;
+function ui(dt){
+  uiT-=dt; if(uiT>0) return; uiT=.06;
+  var d=T-14, p=Math.round(ppm);
+  $('ppm').textContent=p.toLocaleString('pt-BR');
+  var pct=Math.round((ppm/PPM0-1)*100); $('ppmChip').textContent=(pct>=0?'+':'−')+Math.abs(pct)+' % vs. 1750';
+  $('tv').textContent=fmt(T,1); $('dl').textContent=(d>=0?'+':'−')+fmt(Math.abs(d),1)+' °C vs. pré-industrial';
+  $('dl').style.color=d>2?'#B52A12':d>1.5?'#C75A12':d>0.3?'#9A6A0A':'#0E6A57';
+  var st=status(d), el=$('stt'); el.style.background=st[0]; el.style.color=st[1]; el.firstChild.style.background=st[2]; el.lastChild.textContent=st[3];
+  setMerc(T); bulb.setAttribute('fill',d>2?'#E2512F':d>1?'#F08A3A':'#3E9BD3');
+  for(var i=0;i<PRESETS.length;i++){} Array.prototype.forEach.call(chips.children,function(c){ c.classList.toggle('on',Math.abs(+c.dataset.v-target)<4); });
+  var ret=Math.round(fracDisp*100); $('gRet').textContent=ret+' %'; $('gEsc').textContent=(100-ret)+' %'; $('bRet').style.width=ret+'%'; $('bEsc').style.width=(100-ret)+'%';
+  var tg={v1:interp([[-1,.8],[0,1],[1,2.8],[1.5,4.1],[2,5.6],[4,9.4],[6,14]],d), v2:clamp(100-30*d,3,100), v3:d<=0?0:interp([[0,0],[1.5,80],[2,99],[3,100]],d), v4:2.3*Math.max(d,0)};
+  for(var k in tg){ disp[k]+=(tg[k]-disp[k])*.25; }
+  $('v1').textContent=fmt(disp.v1,1)+'×'; $('b1').style.width=clamp(disp.v1/14*100,2,100)+'%';
+  $('v2').textContent=Math.round(disp.v2)+' %'; $('b2').style.width=disp.v2+'%';
+  $('v3').textContent=Math.round(disp.v3)+' %'; $('b3').style.width=disp.v3+'%';
+  $('v4').textContent='+'+fmt(disp.v4,1)+' m'; $('b4').style.width=clamp(disp.v4/9*100,1,100)+'%';
+  dots[capI].style.setProperty('--p',(capT/CAPDUR*100)+'%');
+}
+
+/* dicas ao passar o mouse */
+var tip=$('tip'),tipLock=0;
+function hit(x,y){
+  var best=null,bd=1e9;
+  for(var i=0;i<M.length;i++){ var m=M[i]; if(m.st==='sink')continue; var d=Math.hypot(m.x-x,m.y-y); if(d<18&&d<bd){bd=d;best=m;} }
+  if(best&&show.mol) return {t:'Molécula de CO₂',d:'Um carbono ligado a dois oxigênios. É linear e vibra ao absorver calor infravermelho. Clique para excitá-la.',m:best};
+  if(Math.hypot(x-sunX,y-sunY)<SR+14) return {t:'Sol',d:'Emite energia em luz visível, que atravessa a atmosfera. Clique para mandar uma rajada de luz.',sun:1};
+  if(x>cw*.032&&x<cw*.2&&y>groundY-84&&y<groundY+4) return {t:'Fábrica',d:'Queimar combustíveis fósseis libera CO₂. Use "Emitir +50 ppm" para ver a fumaça virar CO₂ na atmosfera.'};
+  if(x>cw*.72&&x<cw*.86&&y>groundY-70&&y<groundY) return {t:'Floresta',d:'Plantas absorvem CO₂ na fotossíntese. Use "Plantar −50 ppm" para tirar CO₂ do ar.'};
+  if(Math.abs(x-turb.x)<40&&y>turb.y-40&&y<groundY) return {t:'Energia eólica',d:'Gera eletricidade sem emitir CO₂ durante a operação. Trocar fontes fósseis por renováveis é o centro da transição energética.'};
+  if(x>XI-20&&y>groundY-50&&y<groundY+4) return {t:'Gelo polar',d:'Reflete cerca de 80 % da luz do Sol. Quando derrete, o mar escuro absorve mais calor e o aquecimento acelera.'};
+  if(x>X1&&x<X2&&y>groundY-4) return {t:'Oceano',d:'Absorve calor e CO₂. Com o aquecimento, a água se expande e o gelo derrete, e o nível do mar sobe.'};
+  return null;
+}
+function pos(e){ var r=cv.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*cw,(e.clientY-r.top)/r.height*ch]; }
+cv.addEventListener('pointermove',function(e){ var p=pos(e),h=hit(p[0],p[1]);
+  if(h){ tip.innerHTML='<b>'+h.t+'</b>'+h.d; tip.style.left=Math.min(p[0],cw-270)+'px'; tip.style.top=Math.min(p[1],ch-120)+'px'; tip.style.opacity=1; cv.style.cursor='pointer'; } else { tip.style.opacity=0; cv.style.cursor='crosshair'; } });
+cv.addEventListener('pointerleave',function(){ tip.style.opacity=0; });
+cv.addEventListener('click',function(e){ var p=pos(e),h=hit(p[0],p[1]); if(!h)return;
+  if(h.m){ h.m.exc=.9; h.m.pend=false; for(var i=0;i<4;i++) emitIR(h.m.x,h.m.y,i/4*PI*2+rand()); }
+  if(h.sun){ for(var j=0;j<24;j++) spawnSun(); } });
+$('sceneCard').addEventListener('pointerdown',function(){ },{passive:true});
+window.addEventListener('resize',function(){ center(); sizeCanvas(); });
+
+/* ---------- laço ---------- */
+for(var w=0;w<150;w++) update(.05);
+var last=performance.now();
+function frame(now){
+  var dt=Math.min(.05,(now-last)/1000); last=now;
+  if(!paused){ var d2=dt*speed, n=Math.ceil(d2/.034), h2=d2/n; for(var s=0;s<n;s++) update(h2); capT+=dt; if(capT>=CAPDUR) setCap((capI+1)%4); }
+  draw(); ui(dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__ef={set:setTarget,get:function(){return {o1:OUT.filter(function(x){return x}).length,out:OUT.length,pend:PEND.length,ppm:ppm,T:T,frac:frac,n:M.length,I:I.length,S:S.length};},step:function(n){for(var i=0;i<n;i++)update(.05);}};
+})();
+</script>
+</body>
+</html>

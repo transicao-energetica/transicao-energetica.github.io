@@ -1,0 +1,260 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quiz da transição</title><link rel="stylesheet" href="fonts.css"><style>
+:root{--ink:#12263A;--mut:#4E6577;--line:#D3E2E8;--sun:#F5A524;--ir:#FF5A36;--teal:#0E8F7E;--navy:#1D4F73;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(160deg,#E8F0F3 0%,#D9E7EC 100%);background-attachment:fixed;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#vp{position:relative;overflow:visible}
+#stage{position:absolute;left:0;top:0;width:1440px;transform-origin:0 0;padding:20px 24px 10px;display:flex;flex-direction:column;gap:14px}
+button{font-family:inherit}
+/* cabeçalho */
+#hd{display:flex;align-items:center;justify-content:space-between;height:60px;flex:none}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:50px;height:50px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#FFE08A,#F5A524 55%,#E0701B);box-shadow:0 8px 20px rgba(245,165,36,.35);display:grid;place-items:center}
+.brand h1{white-space:nowrap;margin:0;font-size:29px;line-height:1;font-weight:900;letter-spacing:-.3px}
+.brand p{white-space:nowrap;margin:5px 0 0;font-size:13.5px;font-weight:700;color:var(--mut)}
+.logos{height:52px;padding:0 14px;background:#fff;border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;gap:12px}
+.logos i{width:1px;height:30px;background:var(--line)}
+.logos img{display:block;width:auto}
+.hbtns{display:flex;gap:8px}
+.btn{white-space:nowrap;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(18,38,58,.12)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+/* principal */
+#main{display:flex;gap:16px;flex:1;min-height:0}
+#sceneCard{position:relative;flex:1;border-radius:26px;overflow:hidden;box-shadow:0 14px 34px rgba(18,38,58,.22);background:#0b1f33;min-width:0}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;cursor:crosshair}
+.glass{background:rgba(9,24,40,.62);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:16px}
+#legend{position:absolute;left:14px;top:14px;display:flex;gap:8px}
+.pill{display:flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;user-select:none;transition:opacity .2s,background .2s}
+.pill .dot{width:11px;height:11px;border-radius:50%}
+.pill.off{opacity:.42}
+#gauge{position:absolute;right:14px;top:14px;width:250px;padding:12px 14px}
+#gauge h4,.lab{margin:0;font-size:11.5px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+#gauge h4{color:#BFD8E6;margin-bottom:9px}
+.grow{margin-top:8px}
+.grow .t{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:4px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:99px;width:50%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:470px;padding:11px 16px 10px}
+#cap .n{font-size:11px;font-weight:900;letter-spacing:1.3px;color:#8FE3D3;margin-bottom:3px}
+#cap p{margin:0;font-size:14px;line-height:1.35;font-weight:700;min-height:38px}
+#dots{display:flex;gap:7px;margin-top:8px}
+#dots i{width:26px;height:5px;border-radius:9px;background:rgba(255,255,255,.22);cursor:pointer;overflow:hidden;position:relative}
+#dots i.on{background:rgba(255,255,255,.28)}
+#dots i.on:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:#8FE3D3}
+#tip{position:absolute;pointer-events:none;z-index:5;max-width:250px;padding:9px 12px;font-size:12.5px;line-height:1.35;font-weight:700;opacity:0;transition:opacity .15s;transform:translate(14px,14px)}
+#tip b{display:block;font-size:13px;margin-bottom:2px;color:#8FE3D3}
+/* coluna lateral */
+#side{width:410px;display:flex;flex-direction:column;gap:14px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 20px;box-shadow:0 6px 18px rgba(18,38,58,.06)}
+.lab{color:var(--mut)}
+#c1{flex:none}
+.big{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.big .v{font-size:54px;line-height:1;font-weight:900;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.big .u{font-size:20px;font-weight:800;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:800;background:#EEF3F6;color:var(--mut);margin-left:auto}
+#rng{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:99px;outline:none;margin:14px 0 0;background:linear-gradient(90deg,#3E9BD3 0%,#8FD0B7 25%,#F4C35A 55%,#F08A4B 78%,#E2512F 100%);cursor:pointer}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35);transition:transform .12s}
+#rng::-webkit-slider-thumb:hover{transform:scale(1.12)}
+#rng::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35)}
+.marks{position:relative;height:30px;font-size:11.5px;font-weight:800;color:var(--mut)}
+.marks span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.marks span:before{content:"";position:absolute;left:50%;top:-5px;width:2px;height:6px;background:#9FB4BF;transform:translateX(-50%)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.ch{height:32px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;transition:all .15s}
+.ch small{font-weight:700;color:var(--mut);margin-left:5px;font-size:11.5px}
+.ch:hover{border-color:#9FB4BF;transform:translateY(-1px)}
+.ch.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ch.on small{color:#B9CCD6}
+.acts{display:flex;gap:10px;margin-top:12px}
+.act{flex:1;height:46px;border-radius:15px;border:0;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;color:#fff;transition:transform .12s,box-shadow .12s;box-shadow:0 8px 18px rgba(18,38,58,.16)}
+.act:hover{transform:translateY(-2px)}.act:active{transform:scale(.97)}
+.act.em{background:linear-gradient(135deg,#5B6B78,#2C3A47)}
+.act.pl{background:linear-gradient(135deg,#2EAA6B,#13805A)}
+.act svg{width:22px;height:22px}
+#c2{flex:1;min-height:0;display:flex;gap:6px}
+#thermo{flex:none;width:118px;height:100%;min-height:150px}
+#tr{flex:1;display:flex;flex-direction:column}
+.tnum{font-size:46px;font-weight:900;letter-spacing:-1.5px;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+.tnum small{font-size:22px;font-weight:800;color:var(--mut);margin-left:3px}
+.delta{margin-top:6px;font-size:15px;font-weight:800}
+.status{margin-top:8px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-weight:800;font-size:13px;line-height:1.25;transition:background .4s,color .4s}
+.status i{width:10px;height:10px;border-radius:50%;flex:none}
+.fact{margin-top:auto;font-size:11.5px;line-height:1.35;font-weight:700;color:var(--mut)}
+/* faixa de impactos */
+#strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:none}
+.im{display:flex;gap:14px;align-items:center;padding:13px 18px}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.ico svg{width:30px;height:30px}
+.im .tx{flex:1;min-width:0}
+.im .nm{font-size:12.5px;font-weight:900;color:var(--mut);letter-spacing:.2px}
+.im .vl{font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.im .ds{font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.25;margin-top:1px}
+.im .bar{background:#E7EEF2;margin-top:7px;height:7px}
+#ft{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);flex:none;padding:0 4px}
+/* modal */
+#modal{position:absolute;inset:0;z-index:20;background:rgba(10,26,42,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
+#modal.show{display:flex}
+#mbox{width:900px;background:#fff;border-radius:28px;padding:30px 34px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#mbox h2{margin:0 0 4px;font-size:28px;font-weight:900}
+#mbox .sub{color:var(--mut);font-weight:700;margin-bottom:18px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.st{background:#F2F7F9;border-radius:20px;padding:18px}
+.st .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;margin-bottom:10px}
+.st h3{margin:0 0 6px;font-size:17px;font-weight:900}
+.st p{margin:0;font-size:14px;line-height:1.45;font-weight:600;color:#2C4558}
+.mnote{margin-top:16px;padding:14px 18px;border-radius:16px;background:#FFF5E3;color:#6B4510;font-size:14px;font-weight:700;line-height:1.45}
+.mx{display:flex;justify-content:flex-end;margin-top:18px}
+.brand h1{font-size:26px!important}
+.btn{padding:0 11px!important;font-size:13px!important;gap:6px!important}.hbtns{gap:6px!important}.logos{zoom:.82;padding:0 10px!important;gap:9px!important}
+
+.card.pad0{padding:0}
+.sl{margin-top:12px}.sl .t{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:4px}.sl .t b{font-variant-numeric:tabular-nums}
+input[type=range].r{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;outline:none;background:#DCE8ED;cursor:pointer;display:block}
+input[type=range].r::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 3px 10px rgba(18,38,58,.3)}
+input[type=range].r::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--ink)}
+.seg{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sg{height:34px;padding:0 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;cursor:pointer;color:var(--ink);transition:all .15s}
+.sg:hover{border-color:#9FB4BF;transform:translateY(-1px)}.sg.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.h3{margin:0;font-size:15px;font-weight:900}
+.mut{color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.4}
+.ov{position:absolute;z-index:3}
+.kpi{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px;font-weight:800}
+.kpi:last-child{border-bottom:0}.kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.brand h1{font-size:26px!important}
+.btn{padding:0 11px!important;font-size:13px!important;gap:6px!important}.hbtns{gap:6px!important}.logos{zoom:.82;padding:0 10px!important;gap:9px!important}
+.tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:900;background:#EEF3F6;color:var(--mut)}
+#side{overflow:visible}
+.scroll{overflow:auto}
+#side{width:520px}</style></head><body>
+<div id="vp"><div id="stage">
+<div id="hd"><div class="brand"><a href="index.html#praticas" title="Voltar ao início" style="text-decoration:none"><div class="mark" style="background:radial-gradient(circle at 35% 30%,#C9B2FF,#8E5BD0 55%,#4B2E8F)"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="6" fill="#fff"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M15 2v4M15 24v4M2 15h4M24 15h4M5.8 5.8l2.8 2.8M21.4 21.4l2.8 2.8M5.8 24.2l2.8-2.8M21.4 8.6l2.8-2.8"/></g></svg></div></a><div><h1>Quiz da transição</h1><p>Teste o que você sabe e salve o planeta</p></div></div>
+
+<div class="hbtns"><a class="btn" href="index.html#praticas" title="Voltar ao menu" style="text-decoration:none"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Início</a><button class="btn" id="bPlay"><svg viewBox="0 0 20 20" fill="currentColor" id="icPlay"><rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/></svg><span id="tPlay">Pausar</span></button><button class="btn" id="bSpd"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6 5-6 5zM11 5l6 5-6 5z"/></svg><span id="tSpd">Vel. 1×</span></button><button class="btn" id="bRst"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v4h4"/></svg>Reiniciar</button><button class="btn dark" id="bHow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg>Como funciona</button></div></div>
+<div id="main"><div id="sceneCard"><canvas id="cv"></canvas><div class="ov glass" style="left:14px;top:14px;padding:10px 16px"><span class="lab" style="color:#BFD8E6">Saúde do planeta</span><div style="width:240px;height:14px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden"><div id="hb" style="height:100%;width:50%;border-radius:99px;background:linear-gradient(90deg,#E2512F,#F5A524,#14A06A);transition:width .6s"></div></div></div>
+<div class="ov glass" id="fb" style="left:50%;bottom:16px;transform:translateX(-50%);padding:10px 18px;font-weight:900;font-size:15px;display:none"></div><div id="tip" class="glass"></div></div><div id="side"><div class="card" style="flex:1;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab" id="qn">Pergunta 1 de 10</span><span class="tag" id="qt">Tempo 20</span></div>
+<div style="height:6px;border-radius:99px;background:#E7EEF2;margin:8px 0 12px;overflow:hidden"><div id="tm" style="height:100%;width:100%;background:#14A06A;border-radius:99px"></div></div>
+<div id="q" style="font-size:19px;font-weight:900;line-height:1.3;min-height:76px"></div><div id="opts" style="margin-top:10px;display:flex;flex-direction:column;gap:8px"></div>
+<div id="exp" style="margin-top:12px;padding:11px 14px;border-radius:14px;background:#EEF4F7;font-size:13.5px;font-weight:700;line-height:1.4;display:none"></div>
+<div style="margin-top:auto;padding-top:10px"><button class="btn dark" id="nx" style="width:100%;justify-content:center;display:none">Próxima pergunta →</button></div></div></div></div>
+<div id="strip"><div class="card im"><div class="ico" style="background:#DDF3E8"><svg viewBox="0 0 24 24" fill="none" stroke="#14A06A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><div class="tx"><div class="nm">Acertos</div><div class="vl" id="v1">–</div><div class="ds">respostas certas</div><div class="bar"><b id="b1" style="background:#14A06A"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#FFF1D6"><svg viewBox="0 0 24 24" fill="none" stroke="#C98A0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-6 1-9z"/></svg></div><div class="tx"><div class="nm">Sequência</div><div class="vl" id="v2">–</div><div class="ds">acertos seguidos</div><div class="bar"><b id="b2" style="background:#C98A0B"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#E3EEFB"><svg viewBox="0 0 24 24" fill="none" stroke="#1D4F73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg></div><div class="tx"><div class="nm">Pontos</div><div class="vl" id="v3">–</div><div class="ds">10 por acerto + bônus de tempo</div><div class="bar"><b id="b3" style="background:#1D4F73"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#FDE9DD"><svg viewBox="0 0 24 24" fill="none" stroke="#E2512F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20V8"/></svg></div><div class="tx"><div class="nm">Nível</div><div class="vl" id="v4">–</div><div class="ds">de líder climático</div><div class="bar"><b id="b4" style="background:#E2512F"></b></div></div></div>
+</div>
+<div id="ft"><span><b style="color:#12263A">Criado por Angelo Gabriel dos Santos</b> · PPGM / UFBA · PEI0047 – Introdução à Transição Energética · Profa. Alana Almeida</span><span>Perguntas educativas baseadas em IPCC, IEA e EPE. Valores arredondados.</span></div>
+<div id="modal"><div id="mbox"><h2>Quiz da transição energética</h2><div class="sub">Dez perguntas sorteadas sobre clima, energia e descarbonização. Cada acerto melhora a saúde do planeta.</div><div class="steps"><div class="st"><div class="num" style="background:#2A8BC4">1</div><h3>Leia e responda</h3><p>Cada pergunta tem 20 segundos e quatro alternativas. Quanto mais rápido você acerta, mais pontos ganha.</p></div><div class="st"><div class="num" style="background:#14A06A">2</div><h3>Aprenda</h3><p>Depois de responder, uma explicação curta mostra por que a resposta está certa, mesmo quando você erra.</p></div><div class="st"><div class="num" style="background:#C98A0B">3</div><h3>Cuide do planeta</h3><p>Acertos limpam o ar e deixam a Terra mais verde. Erros deixam a atmosfera carregada. Faça sequências para ganhar bônus.</p></div></div><div class="mnote">Como usar: clique numa alternativa (ou use as teclas 1 a 4). Depois clique em "Próxima pergunta". No fim, veja seu nível e jogue de novo para sortear outras questões.</div><div class="mx"><button class="btn dark" id="mClose">Entendi, vamos explorar</button></div></div></div>
+</div></div>
+<script>window.__WARM=0;
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var vp=$('vp'),stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');
+var rand=Math.random,PI=Math.PI,sin=Math.sin,cos=Math.cos,TAU=PI*2;
+var clamp=function(v,a,b){return v<a?a:v>b?b:v};
+var lerp=function(a,b,t){return a+(b-a)*t};
+var fmt=function(v,d){return (+v).toFixed(d==null?1:d).replace('.',',')};
+var fmtI=function(v){return Math.round(v).toLocaleString('pt-BR')};
+var mix=function(a,b,t){return [lerp(a[0],b[0],t)|0,lerp(a[1],b[1],t)|0,lerp(a[2],b[2],t)|0]};
+var rgb=function(c,a){return a==null?'rgb('+c[0]+','+c[1]+','+c[2]+')':'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'};
+var ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+var SD=1,H=800,cw=0,ch=0,time=0,speed=1,paused=false;
+function layout(){var w=document.documentElement.clientWidth||innerWidth;SD=clamp(w/1440,0.4,2.4);H=Math.max(790,Math.round(innerHeight/SD));stage.style.height=H+'px';stage.style.transform='scale('+SD+')';center();}
+function center(){var w=document.documentElement.clientWidth||innerWidth,sw=1440*SD,sh=H*SD;vp.style.width=Math.max(w,sw)+'px';vp.style.height=Math.max(innerHeight,sh)+'px';stage.style.left=Math.max(0,(w-sw)/2)+'px';stage.style.top=Math.max(0,(innerHeight-sh)/2)+'px';}
+layout();layout();
+function sizeCanvas(){cw=cv.clientWidth;ch=cv.clientHeight;var k=SD*(window.devicePixelRatio||1);cv.width=Math.round(cw*k);cv.height=Math.round(ch*k);ctx.setTransform(k,0,0,k,0,0);if(typeof iResize==='function')iResize();}
+function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*cw,(e.clientY-r.top)/r.height*ch];}
+var tip=$('tip');
+function showTip(t,d,x,y){tip.innerHTML='<b>'+t+'</b>'+d;tip.style.left=Math.min(x,cw-270)+'px';tip.style.top=Math.min(y,ch-110)+'px';tip.style.opacity=1;}
+function hideTip(){tip.style.opacity=0;}
+function setStrip(i,txt,pct){$('v'+i).textContent=txt;$('b'+i).style.width=clamp(pct,0,100)+'%';}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function bindSeg(id,cb){var el=$(id);Array.prototype.forEach.call(el.children,function(b){b.onclick=function(){Array.prototype.forEach.call(el.children,function(x){x.classList.remove('on')});b.classList.add('on');cb(b.dataset.v);};});}
+function bindRange(id,lab,f,cb){var el=$(id);function up(){var v=+el.value;if(lab)$(lab).textContent=f(v);cb(v);}el.addEventListener('input',up);up();return el;}
+
+
+var QS=[['Qual gás é o principal responsável pelo aquecimento global causado pelas atividades humanas?',['Oxigênio (O₂)','Dióxido de carbono (CO₂)','Nitrogênio (N₂)','Hélio (He)'],1,'O CO₂ liberado pela queima de combustíveis fósseis é o principal gás de efeito estufa de origem humana.'],
+['Aproximadamente quantas partes por milhão (ppm) de CO₂ há na atmosfera em 2025?',['42 ppm','426 ppm','4.260 ppm','42.600 ppm'],1,'Cerca de 426 ppm, contra 280 ppm antes da Revolução Industrial.'],
+['Qual fonte lidera a geração de eletricidade no Brasil?',['Carvão','Gás natural','Hidrelétrica','Nuclear'],2,'As hidrelétricas respondem por cerca de metade da eletricidade do país.'],
+['O que acontece em um painel solar fotovoltaico?',['Calor vira vapor','Luz vira eletricidade','Vento vira calor','Água vira hidrogênio'],1,'As células fotovoltaicas convertem diretamente a luz do Sol em corrente elétrica.'],
+['O hidrogênio é chamado de "verde" quando:',['Tem cor verde','É feito por eletrólise com energia renovável','Vem do carvão','É queimado em florestas'],1,'No hidrogênio verde, a eletrólise da água usa eletricidade renovável, sem emitir CO₂.'],
+['Qual limite de aquecimento o Acordo de Paris busca evitar ultrapassar?',['0,5 °C','1,5 °C (esforço) e bem abaixo de 2 °C','5 °C','10 °C'],1,'O acordo busca limitar o aquecimento bem abaixo de 2 °C, com esforços para 1,5 °C.'],
+['O que faz uma bateria em uma microrrede?',['Gera energia do nada','Guarda o excedente e devolve quando falta','Aumenta o CO₂','Troca o clima'],1,'Armazena energia quando sobra geração renovável e a devolve nos picos ou à noite.'],
+['Qual destes combustíveis emite mais CO₂ por kWh no ciclo de vida?',['Eólica','Solar','Carvão','Hidrelétrica'],2,'O carvão emite cerca de 820 g de CO₂ por kWh, bem mais que as renováveis.'],
+['O que é captura direta do ar (DAC)?',['Plantar árvores','Remover CO₂ da atmosfera com máquinas','Queimar gás','Represar rios'],1,'Máquinas puxam o ar e prendem o CO₂ com sorventes, para armazenar ou usar.'],
+['Dobrar a velocidade do vento aumenta a potência de uma turbina em cerca de:',['2 vezes','4 vezes','8 vezes','16 vezes'],2,'A potência do vento cresce com o cubo da velocidade: 2³ = 8.'],
+['Qual desses é um exemplo de eletrificação do transporte?',['Carro movido a gasolina','Ônibus elétrico','Motor a diesel','Caminhão a carvão'],1,'Veículos elétricos trocam combustível fóssil por eletricidade, que pode ser renovável.'],
+['O efeito estufa natural é:',['Sempre prejudicial','Necessário: sem ele a Terra seria cerca de −18 °C','Inexistente','Causado só por vulcões'],1,'Sem gases de efeito estufa, a média global seria ~−18 °C. O problema é o excesso.'],
+['O que significa "net zero" (emissões líquidas zero)?',['Nunca usar energia','Emissões iguais ao que é removido da atmosfera','Emitir o dobro','Parar a indústria'],1,'Net zero é equilibrar o CO₂ emitido com o CO₂ removido da atmosfera.'],
+['Cada árvore absorve em média, por ano, cerca de:',['22 kg de CO₂','22 toneladas de CO₂','2,2 g de CO₂','220 toneladas de CO₂'],0,'Cerca de 22 kg por ano, por isso reduzir emissões vem antes de compensar.'],
+['A sigla ppm significa:',['Pessoas por milhão','Partes por milhão','Potência por metro','Pressão por minuto'],1,'Partes por milhão: quantas moléculas de CO₂ existem em cada milhão de moléculas de ar.'],
+['O etanol de cana tem emissão menor porque:',['Não queima','A cana absorve CO₂ enquanto cresce','Vem de petróleo','É elétrico'],1,'O CO₂ emitido na queima foi capturado pela cana durante o crescimento.'],
+['Qual fonte NÃO emite CO₂ ao gerar eletricidade?',['Térmica a carvão','Térmica a gás','Turbina eólica','Diesel'],2,'Eólica e solar não queimam combustível ao gerar. Há emissões só na fabricação.'],
+['Qual o principal efeito do derretimento do gelo polar sobre o calor?',['Reflete mais luz','Mar escuro absorve mais calor e acelera o aquecimento','Esfria o planeta','Nenhum'],1,'O gelo reflete a luz; a água escura a absorve, o que amplifica o aquecimento.']];
+var deck=[],qi=0,score=0,streak=0,best=0,correct=0,locked=false,tl=20,done=false,health=.5,hdisp=.5,conf=[],tick=[];
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=(rand()*(i+1))|0,t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function start(){var idx=shuf(QS.map(function(q,i){return i})).slice(0,10);deck=idx.map(function(i){var q=QS[i],o=q[1].map(function(t,k){return [t,k===q[2]]});shuf(o);return {q:q[0],o:o,e:q[3]}});qi=0;score=0;streak=0;best=0;correct=0;health=.5;done=false;show();}
+function show(){locked=false;tl=20;var d=deck[qi];$('qn').textContent='Pergunta '+(qi+1)+' de 10';$('q').textContent=d.q;$('exp').style.display='none';$('nx').style.display='none';$('fb').style.display='none';
+ var h='';d.o.forEach(function(o,k){h+='<button class="sg opt" data-k="'+k+'" style="height:auto;min-height:46px;padding:10px 14px;text-align:left;font-size:14.5px;line-height:1.25;width:100%;display:flex;gap:10px;align-items:center"><span style="width:26px;height:26px;border-radius:8px;background:#EEF3F6;display:grid;place-items:center;font-weight:900;flex:none">'+(k+1)+'</span><span>'+o[0]+'</span></button>';});$('opts').innerHTML=h;Array.prototype.forEach.call($('opts').children,function(b){b.onclick=function(){pick(+b.dataset.k)};});}
+function pick(k){if(locked||done)return;locked=true;var d=deck[qi],ok=d.o[k][1];Array.prototype.forEach.call($('opts').children,function(b,i){b.style.cursor='default';if(d.o[i][1]){b.style.background='#DDF3E8';b.style.borderColor='#14A06A';}else if(i===k){b.style.background='#FBDDD8';b.style.borderColor='#E2512F';}else b.style.opacity='.55';});
+ if(ok){correct++;streak++;best=Math.max(best,streak);score+=10+Math.round(tl/2)+(streak>=3?5:0);health=Math.min(1,health+.1);burst(true);}else{streak=0;health=Math.max(0,health-.08);burst(false);}
+ $('exp').innerHTML=(ok?'<b style="color:#0E8F7E">Certo!</b> ':'<b style="color:#B52A12">Quase.</b> ')+d.e;$('exp').style.display='block';$('nx').style.display='flex';$('nx').textContent=qi<9?'Próxima pergunta →':'Ver resultado →';
+ $('fb').style.display='block';$('fb').textContent=ok?(streak>=3?'Sequência de '+streak+'! Bônus +5':'Acertou! O planeta agradece'):'Errou: mais poluição na atmosfera';$('fb').style.background=ok?'rgba(14,143,126,.88)':'rgba(181,42,18,.88)';}
+$('nx').onclick=function(){if(qi<9){qi++;show();}else finish();};
+document.addEventListener('keydown',function(e){if(e.key>='1'&&e.key<='4')pick(+e.key-1);if((e.key==='Enter'||e.key==='ArrowRight')&&locked&&!done)$('nx').click();});
+function lvl(){return correct>=9?'Líder climático':correct>=7?'Especialista':correct>=5?'Engajado':correct>=3?'Aprendiz':'Iniciante';}
+function finish(){done=true;locked=true;$('qn').textContent='Fim do quiz';$('q').textContent=lvl()+'! Você acertou '+correct+' de 10 e fez '+score+' pontos.';$('opts').innerHTML='<div class="mut" style="font-size:14px">Melhor sequência: <b>'+best+'</b> acertos seguidos.<br><br>'+(correct>=7?'Ótimo conhecimento sobre a transição energética!':'Jogue de novo: as perguntas são sorteadas e as explicações ajudam a fixar.')+'</div>';$('exp').style.display='none';$('nx').style.display='flex';$('nx').textContent='Jogar de novo ↻';$('nx').onclick=function(){$('nx').onclick=function(){if(qi<9){qi++;show();}else finish();};start();};$('fb').style.display='none';for(var i=0;i<140;i++)conf.push({x:rand()*cw,y:-rand()*ch*.5,v:80+rand()*160,c:['#F5A524','#14A06A','#2A8BC4','#E2512F','#8E5BD0'][i%5],r:rand()*6,w:rand()*3});}
+function iReset(){start();}
+function iInit(){start();}
+function burst(ok){for(var i=0;i<(ok?60:30);i++){conf.push({x:cw*.5,y:ch*.45,vx:(rand()-.5)*400,v:-rand()*300-60,c:ok?['#F5A524','#14A06A','#7FE9B5','#FFE08A'][i%4]:['#8A8A92','#5A5A62'][i%2],r:2+rand()*4,w:0,g:1});}}
+var smoke=[],stars=[];for(var i=0;i<60;i++)stars.push([rand(),rand()*.7,rand()*1.5+.3,rand()*6]);
+function iUpdate(dt){hdisp+=(health-hdisp)*(1-Math.exp(-dt*2));if(!locked&&!done){tl-=dt;if(tl<=0){tl=0;pickTimeout();}}
+ for(var i=conf.length-1;i>=0;i--){var c=conf[i];if(c.g){c.vx*=.98;c.v+=500*dt;c.x+=c.vx*dt;c.y+=c.v*dt;}else{c.y+=c.v*dt;c.x+=Math.sin(time*3+c.w)*30*dt;}if(c.y>ch+20)conf.splice(i,1);}
+ if(rand()<dt*6*(1-hdisp)){smoke.push({x:rand()*cw,y:ch*.62,l:1,r:6});}for(i=smoke.length-1;i>=0;i--){var s=smoke[i];s.l-=dt*.3;s.y-=dt*30;s.r+=dt*8;if(s.l<=0)smoke.splice(i,1);}}
+function pickTimeout(){locked=true;streak=0;health=Math.max(0,health-.05);var d=deck[qi];Array.prototype.forEach.call($('opts').children,function(b,i){if(d.o[i][1]){b.style.background='#DDF3E8';b.style.borderColor='#14A06A';}else b.style.opacity='.55';});$('exp').innerHTML='<b style="color:#B52A12">Tempo esgotado.</b> '+d.e;$('exp').style.display='block';$('nx').style.display='flex';$('nx').textContent=qi<9?'Próxima pergunta →':'Ver resultado →';}
+function iDraw(){var w=cw,h=ch,t=hdisp;var top=mix([90,60,70],[20,70,130],t),bot=mix([200,140,100],[150,215,240],t);var g=ctx.createLinearGradient(0,0,0,h*.7);g.addColorStop(0,rgb(top));g.addColorStop(1,rgb(bot));ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='rgba(255,255,255,'+(.5*t)+')';for(var i=0;i<stars.length;i++){var s=stars[i];ctx.globalAlpha=(.3+.4*sin(time*s[2]+s[3]))*(1-t*.5);ctx.fillRect(s[0]*w,s[1]*h*.4,s[2],s[2]);}ctx.globalAlpha=1;
+ // sol
+ var sx=w*.82,sy=h*.2;var sg=ctx.createRadialGradient(sx,sy,6,sx,sy,100);sg.addColorStop(0,'rgba(255,220,100,'+(.35+.4*t)+')');sg.addColorStop(1,'rgba(255,220,100,0)');ctx.fillStyle=sg;ctx.fillRect(sx-110,sy-110,220,220);ctx.fillStyle='#FFD24A';ctx.beginPath();ctx.arc(sx,sy,24,0,TAU);ctx.fill();
+ // planeta
+ var cx=w*.5,cy=h*1.28,R=h*.82;var pg=ctx.createRadialGradient(cx,cy-R*.6,R*.1,cx,cy,R);pg.addColorStop(0,rgb(mix([120,110,80],[60,170,110],t)));pg.addColorStop(1,rgb(mix([60,50,40],[20,90,70],t)));
+ // atmosfera brilhante
+ var ag=ctx.createRadialGradient(cx,cy,R*.98,cx,cy,R*1.07);ag.addColorStop(0,'rgba(120,200,255,'+(.2+.5*t)+')');ag.addColorStop(1,'rgba(120,200,255,0)');ctx.fillStyle=ag;ctx.beginPath();ctx.arc(cx,cy,R*1.07,0,TAU);ctx.fill();
+ ctx.fillStyle=pg;ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.fill();
+ // oceano e continentes
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.clip();ctx.fillStyle=rgb(mix([80,100,110],[40,130,200],t),.7);ctx.fillRect(0,h*.55,w,h);var rot=time*.05;for(i=0;i<6;i++){var a=-PI/2+(i-2.5)*.28+Math.sin(rot+i)*.02;var x=cx+Math.cos(a)*R*.97,y=cy+Math.sin(a)*R*.97;ctx.fillStyle=rgb(mix([110,100,70],[70,170,90],t),.9);ctx.beginPath();ctx.ellipse(x,y+20,60+i%3*26,26,a+PI/2,0,TAU);ctx.fill();}ctx.restore();
+ // fumaca e nuvens
+ for(i=0;i<smoke.length;i++){var s=smoke[i];ctx.fillStyle='rgba(60,55,60,'+(s.l*.35)+')';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.fill();}
+ // cidade / arvores em cima do planeta
+ var n=Math.round(4+t*18);for(i=0;i<n;i++){var a2=-PI/2+(i-n/2)*.055;var px=cx+Math.cos(a2)*R,py=cy+Math.sin(a2)*R;ctx.save();ctx.translate(px,py);ctx.rotate(a2+PI/2);ctx.fillStyle='#5B3A24';ctx.fillRect(-1.5,-14,3,14);ctx.fillStyle=t>.5?'#2EAA6B':'#8C8A50';ctx.beginPath();ctx.arc(0,-20,9,0,TAU);ctx.fill();ctx.restore();}
+ // turbinas
+ var nt=Math.round(t*4);for(i=0;i<nt;i++){var a3=-PI/2+(i-1.5)*.34+.02;var px2=cx+Math.cos(a3)*R,py2=cy+Math.sin(a3)*R;ctx.save();ctx.translate(px2,py2);ctx.rotate(a3+PI/2);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-46);ctx.stroke();ctx.translate(0,-46);ctx.rotate(time*2+i);for(var k=0;k<3;k++){ctx.rotate(TAU/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-22);ctx.stroke();}ctx.restore();}
+ // confete
+ for(i=0;i<conf.length;i++){var c=conf[i];ctx.fillStyle=c.c;ctx.fillRect(c.x,c.y,c.r+2,c.r+2);}
+ // timer circular
+ }
+function iUi(){var t=tl/20;$('tm').style.width=(done||locked?0:t*100)+'%';$('tm').style.background=tl<6?'#E2512F':tl<12?'#F5A524':'#14A06A';$('qt').textContent=done?'Fim':locked?'—':'Tempo '+Math.ceil(tl);$('hb').style.width=(hdisp*100)+'%';
+ setStrip(1,correct+' de '+Math.min(10,qi+(locked?1:0)),correct*10);setStrip(2,streak+' seguidos',streak*20);setStrip(3,score+' pts',Math.min(100,score/2));setStrip(4,correct?lvl():'Iniciante',correct*10);}
+
+
+sizeCanvas();
+if(typeof iInit==='function')iInit();
+$('bPlay').onclick=function(){paused=!paused;$('tPlay').textContent=paused?'Retomar':'Pausar';$('icPlay').innerHTML=paused?'<path d="M5 3l12 7-12 7z"/>':'<rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/>';};
+$('bSpd').onclick=function(){speed=speed===1?2:speed===2?4:1;$('tSpd').textContent='Vel. '+speed+'×';};
+$('bRst').onclick=function(){speed=1;$('tSpd').textContent='Vel. 1×';if(typeof iReset==='function')iReset();};
+$('bHow').onclick=function(){$('modal').className='show';};
+$('mClose').onclick=function(){$('modal').className='';};
+$('modal').onclick=function(e){if(e.target===this)this.className='';};
+window.addEventListener('resize',function(){center();sizeCanvas();});
+var last=performance.now(),uiT=0;
+if(typeof iUpdate==='function'){for(var w0=0;w0<(window.__WARM||0);w0++)iUpdate(.05);}
+function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!paused){var d2=dt*speed,n=Math.ceil(d2/.034),h2=d2/n;for(var s=0;s<n;s++){time+=h2;if(typeof iUpdate==='function')iUpdate(h2);}}
+ if(typeof iDraw==='function')iDraw();
+ uiT-=dt;if(uiT<=0){uiT=.05;if(typeof iUi==='function')iUi(dt);}
+ requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+window.__dbg=window.__dbg||{};window.__step=function(n){for(var i=0;i<n;i++){time+=.05;if(typeof iUpdate==='function')iUpdate(.05);}};
+})();
+</script></body></html>

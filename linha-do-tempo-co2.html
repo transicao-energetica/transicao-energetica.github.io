@@ -1,0 +1,275 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linha do tempo do CO₂</title><link rel="stylesheet" href="fonts.css"><style>
+:root{--ink:#12263A;--mut:#4E6577;--line:#D3E2E8;--sun:#F5A524;--ir:#FF5A36;--teal:#0E8F7E;--navy:#1D4F73;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(160deg,#E8F0F3 0%,#D9E7EC 100%);background-attachment:fixed;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#vp{position:relative;overflow:visible}
+#stage{position:absolute;left:0;top:0;width:1440px;transform-origin:0 0;padding:20px 24px 10px;display:flex;flex-direction:column;gap:14px}
+button{font-family:inherit}
+/* cabeçalho */
+#hd{display:flex;align-items:center;justify-content:space-between;height:60px;flex:none}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:50px;height:50px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#FFE08A,#F5A524 55%,#E0701B);box-shadow:0 8px 20px rgba(245,165,36,.35);display:grid;place-items:center}
+.brand h1{white-space:nowrap;margin:0;font-size:29px;line-height:1;font-weight:900;letter-spacing:-.3px}
+.brand p{white-space:nowrap;margin:5px 0 0;font-size:13.5px;font-weight:700;color:var(--mut)}
+.logos{height:52px;padding:0 14px;background:#fff;border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;gap:12px}
+.logos i{width:1px;height:30px;background:var(--line)}
+.logos img{display:block;width:auto}
+.hbtns{display:flex;gap:8px}
+.btn{white-space:nowrap;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(18,38,58,.12)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+/* principal */
+#main{display:flex;gap:16px;flex:1;min-height:0}
+#sceneCard{position:relative;flex:1;border-radius:26px;overflow:hidden;box-shadow:0 14px 34px rgba(18,38,58,.22);background:#0b1f33;min-width:0}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;cursor:crosshair}
+.glass{background:rgba(9,24,40,.62);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:16px}
+#legend{position:absolute;left:14px;top:14px;display:flex;gap:8px}
+.pill{display:flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;user-select:none;transition:opacity .2s,background .2s}
+.pill .dot{width:11px;height:11px;border-radius:50%}
+.pill.off{opacity:.42}
+#gauge{position:absolute;right:14px;top:14px;width:250px;padding:12px 14px}
+#gauge h4,.lab{margin:0;font-size:11.5px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+#gauge h4{color:#BFD8E6;margin-bottom:9px}
+.grow{margin-top:8px}
+.grow .t{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:4px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:99px;width:50%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:470px;padding:11px 16px 10px}
+#cap .n{font-size:11px;font-weight:900;letter-spacing:1.3px;color:#8FE3D3;margin-bottom:3px}
+#cap p{margin:0;font-size:14px;line-height:1.35;font-weight:700;min-height:38px}
+#dots{display:flex;gap:7px;margin-top:8px}
+#dots i{width:26px;height:5px;border-radius:9px;background:rgba(255,255,255,.22);cursor:pointer;overflow:hidden;position:relative}
+#dots i.on{background:rgba(255,255,255,.28)}
+#dots i.on:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:#8FE3D3}
+#tip{position:absolute;pointer-events:none;z-index:5;max-width:250px;padding:9px 12px;font-size:12.5px;line-height:1.35;font-weight:700;opacity:0;transition:opacity .15s;transform:translate(14px,14px)}
+#tip b{display:block;font-size:13px;margin-bottom:2px;color:#8FE3D3}
+/* coluna lateral */
+#side{width:410px;display:flex;flex-direction:column;gap:14px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 20px;box-shadow:0 6px 18px rgba(18,38,58,.06)}
+.lab{color:var(--mut)}
+#c1{flex:none}
+.big{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.big .v{font-size:54px;line-height:1;font-weight:900;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.big .u{font-size:20px;font-weight:800;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:800;background:#EEF3F6;color:var(--mut);margin-left:auto}
+#rng{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:99px;outline:none;margin:14px 0 0;background:linear-gradient(90deg,#3E9BD3 0%,#8FD0B7 25%,#F4C35A 55%,#F08A4B 78%,#E2512F 100%);cursor:pointer}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35);transition:transform .12s}
+#rng::-webkit-slider-thumb:hover{transform:scale(1.12)}
+#rng::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35)}
+.marks{position:relative;height:30px;font-size:11.5px;font-weight:800;color:var(--mut)}
+.marks span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.marks span:before{content:"";position:absolute;left:50%;top:-5px;width:2px;height:6px;background:#9FB4BF;transform:translateX(-50%)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.ch{height:32px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;transition:all .15s}
+.ch small{font-weight:700;color:var(--mut);margin-left:5px;font-size:11.5px}
+.ch:hover{border-color:#9FB4BF;transform:translateY(-1px)}
+.ch.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ch.on small{color:#B9CCD6}
+.acts{display:flex;gap:10px;margin-top:12px}
+.act{flex:1;height:46px;border-radius:15px;border:0;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;color:#fff;transition:transform .12s,box-shadow .12s;box-shadow:0 8px 18px rgba(18,38,58,.16)}
+.act:hover{transform:translateY(-2px)}.act:active{transform:scale(.97)}
+.act.em{background:linear-gradient(135deg,#5B6B78,#2C3A47)}
+.act.pl{background:linear-gradient(135deg,#2EAA6B,#13805A)}
+.act svg{width:22px;height:22px}
+#c2{flex:1;min-height:0;display:flex;gap:6px}
+#thermo{flex:none;width:118px;height:100%;min-height:150px}
+#tr{flex:1;display:flex;flex-direction:column}
+.tnum{font-size:46px;font-weight:900;letter-spacing:-1.5px;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+.tnum small{font-size:22px;font-weight:800;color:var(--mut);margin-left:3px}
+.delta{margin-top:6px;font-size:15px;font-weight:800}
+.status{margin-top:8px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-weight:800;font-size:13px;line-height:1.25;transition:background .4s,color .4s}
+.status i{width:10px;height:10px;border-radius:50%;flex:none}
+.fact{margin-top:auto;font-size:11.5px;line-height:1.35;font-weight:700;color:var(--mut)}
+/* faixa de impactos */
+#strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:none}
+.im{display:flex;gap:14px;align-items:center;padding:13px 18px}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.ico svg{width:30px;height:30px}
+.im .tx{flex:1;min-width:0}
+.im .nm{font-size:12.5px;font-weight:900;color:var(--mut);letter-spacing:.2px}
+.im .vl{font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.im .ds{font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.25;margin-top:1px}
+.im .bar{background:#E7EEF2;margin-top:7px;height:7px}
+#ft{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);flex:none;padding:0 4px}
+/* modal */
+#modal{position:absolute;inset:0;z-index:20;background:rgba(10,26,42,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
+#modal.show{display:flex}
+#mbox{width:900px;background:#fff;border-radius:28px;padding:30px 34px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#mbox h2{margin:0 0 4px;font-size:28px;font-weight:900}
+#mbox .sub{color:var(--mut);font-weight:700;margin-bottom:18px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.st{background:#F2F7F9;border-radius:20px;padding:18px}
+.st .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;margin-bottom:10px}
+.st h3{margin:0 0 6px;font-size:17px;font-weight:900}
+.st p{margin:0;font-size:14px;line-height:1.45;font-weight:600;color:#2C4558}
+.mnote{margin-top:16px;padding:14px 18px;border-radius:16px;background:#FFF5E3;color:#6B4510;font-size:14px;font-weight:700;line-height:1.45}
+.mx{display:flex;justify-content:flex-end;margin-top:18px}
+.brand h1{font-size:26px!important}
+.btn{padding:0 11px!important;font-size:13px!important;gap:6px!important}.hbtns{gap:6px!important}.logos{zoom:.82;padding:0 10px!important;gap:9px!important}
+
+.card.pad0{padding:0}
+.sl{margin-top:12px}.sl .t{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:4px}.sl .t b{font-variant-numeric:tabular-nums}
+input[type=range].r{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;outline:none;background:#DCE8ED;cursor:pointer;display:block}
+input[type=range].r::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 3px 10px rgba(18,38,58,.3)}
+input[type=range].r::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--ink)}
+.seg{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sg{height:34px;padding:0 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;cursor:pointer;color:var(--ink);transition:all .15s}
+.sg:hover{border-color:#9FB4BF;transform:translateY(-1px)}.sg.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.h3{margin:0;font-size:15px;font-weight:900}
+.mut{color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.4}
+.ov{position:absolute;z-index:3}
+.kpi{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px;font-weight:800}
+.kpi:last-child{border-bottom:0}.kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.brand h1{font-size:26px!important}
+.btn{padding:0 11px!important;font-size:13px!important;gap:6px!important}.hbtns{gap:6px!important}.logos{zoom:.82;padding:0 10px!important;gap:9px!important}
+.tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:900;background:#EEF3F6;color:var(--mut)}
+#side{overflow:visible}
+.scroll{overflow:auto}
+#side{width:410px}</style></head><body>
+<div id="vp"><div id="stage">
+<div id="hd"><div class="brand"><a href="index.html#praticas" title="Voltar ao início" style="text-decoration:none"><div class="mark" style="background:radial-gradient(circle at 35% 30%,#9FD3F5,#2A8BC4 55%,#1D4F73)"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="6" fill="#fff"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M15 2v4M15 24v4M2 15h4M24 15h4M5.8 5.8l2.8 2.8M21.4 21.4l2.8 2.8M5.8 24.2l2.8-2.8M21.4 8.6l2.8-2.8"/></g></svg></div></a><div><h1>Linha do tempo do CO₂</h1><p>800 mil anos de atmosfera em um gráfico</p></div></div>
+
+<div class="hbtns"><a class="btn" href="index.html#praticas" title="Voltar ao menu" style="text-decoration:none"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Início</a><button class="btn" id="bPlay"><svg viewBox="0 0 20 20" fill="currentColor" id="icPlay"><rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/></svg><span id="tPlay">Pausar</span></button><button class="btn" id="bSpd"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6 5-6 5zM11 5l6 5-6 5z"/></svg><span id="tSpd">Vel. 1×</span></button><button class="btn" id="bRst"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v4h4"/></svg>Reiniciar</button><button class="btn dark" id="bHow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg>Como funciona</button></div></div>
+<div id="main"><div id="sceneCard"><canvas id="cv"></canvas><div class="ov glass" style="left:14px;top:14px;padding:9px 16px"><span class="lab" style="color:#BFD8E6" id="vLab">Ano</span><div id="yr" style="font-size:34px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums">2025</div></div>
+<div class="ov glass" id="evc" style="left:50%;transform:translateX(-50%);bottom:14px;width:640px;padding:12px 18px"><div class="lab" style="color:#8FE3D3" id="evY">ANO</div><div id="evT" style="font-size:15px;font-weight:800;line-height:1.35;margin-top:3px">–</div></div><div id="tip" class="glass"></div></div><div id="side"><div class="card"><div class="lab">Escolha o período</div><div class="seg" id="mode" style="flex-direction:column"><button class="sg on" data-v="a" style="text-align:left">800 mil anos de história (gelo antártico)</button><button class="sg" data-v="b" style="text-align:left">1750 a 2025 (era industrial)</button><button class="sg" data-v="c" style="text-align:left">Futuro até 2100 (cenários)</button></div></div>
+<div class="card" id="cs" style="display:none"><div class="lab">Cenário (SSP) para 2100</div><div class="seg" id="scn"><button class="sg" data-v="0" style="border-color:#14A06A">Baixo</button><button class="sg on" data-v="1" style="border-color:#F5A524">Médio</button><button class="sg" data-v="2" style="border-color:#E8742B">Alto</button><button class="sg" data-v="3" style="border-color:#B52A12">Muito alto</button></div><div class="mut" id="scd" style="margin-top:8px"></div></div>
+<div class="card" style="flex:1"><div class="lab">Viaje no tempo</div><div class="sl"><input type="range" class="r" id="tl" min="0" max="1000" value="0"></div><div class="seg"><button class="sg" id="bGo" style="flex:1">Reproduzir do início</button></div>
+<div style="margin-top:12px"><div class="kpi"><span>Ponto escolhido</span><b id="kY">–</b></div><div class="kpi"><span>CO₂</span><b id="kP">–</b></div><div class="kpi"><span>Aquecimento equivalente</span><b id="kT">–</b></div></div>
+<div class="mut" style="margin-top:8px">Arraste a linha do tempo ou passe o mouse sobre o gráfico para ver qualquer momento.</div></div></div></div>
+<div id="strip"><div class="card im"><div class="ico" style="background:#E9EEF2"><svg viewBox="0 0 24 24" fill="none" stroke="#4E6577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1A4.5 4.5 0 0 1 17 18z"/></svg></div><div class="tx"><div class="nm">CO₂ no ponto escolhido</div><div class="vl" id="v1">–</div><div class="ds">partes por milhão (ppm)</div><div class="bar"><b id="b1" style="background:#4E6577"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#FDE9DD"><svg viewBox="0 0 24 24" fill="none" stroke="#E2512F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></div><div class="tx"><div class="nm">Aumento vs. 280 ppm</div><div class="vl" id="v2">–</div><div class="ds">em relação à era pré-industrial</div><div class="bar"><b id="b2" style="background:#E2512F"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#FFF1D6"><svg viewBox="0 0 24 24" fill="none" stroke="#C98A0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></div><div class="tx"><div class="nm">Aquecimento equivalente</div><div class="vl" id="v3">–</div><div class="ds">°C · estimativa simplificada</div><div class="bar"><b id="b3" style="background:#C98A0B"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#E3EEFB"><svg viewBox="0 0 24 24" fill="none" stroke="#1D4F73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="tx"><div class="nm">Ritmo de variação</div><div class="vl" id="v4">–</div><div class="ds">ppm por década no ponto</div><div class="bar"><b id="b4" style="background:#1D4F73"></b></div></div></div>
+</div>
+<div id="ft"><span><b style="color:#12263A">Criado por Angelo Gabriel dos Santos</b> · PPGM / UFBA · PEI0047 – Introdução à Transição Energética · Profa. Alana Almeida</span><span>Dados aproximados (EPICA, NOAA, IPCC AR6). 2 °C por dobra de CO₂.</span></div>
+<div id="modal"><div id="mbox"><h2>Como ler a linha do tempo do CO₂</h2><div class="sub">O gelo da Antártida guarda bolhas de ar antigo. Elas mostram o CO₂ de 800 mil anos atrás até 2025.</div><div class="steps"><div class="st"><div class="num" style="background:#2A8BC4">1</div><h3>Ciclos naturais lentos</h3><p>Durante 800 mil anos, o CO₂ oscilou entre cerca de 180 e 300 ppm, em ciclos de 100 mil anos ligados às eras do gelo.</p></div><div class="st"><div class="num" style="background:#E8742B">2</div><h3>Salto recente</h3><p>Em pouco mais de 250 anos, a queima de combustíveis fósseis levou o CO₂ para 426 ppm, nível inédito na história humana.</p></div><div class="st"><div class="num" style="background:#14A06A">3</div><h3>O futuro é escolha</h3><p>Os cenários SSP mostram o que acontece em 2100 conforme as políticas climáticas adotadas nas próximas décadas.</p></div></div><div class="mnote">Como usar: troque o período, aperte "Reproduzir" ou arraste a linha do tempo. Passe o mouse no gráfico para ler os valores. Os dados dos 800 mil anos são esquemáticos, baseados em registros de gelo (EPICA/Antártida).</div><div class="mx"><button class="btn dark" id="mClose">Entendi, vamos explorar</button></div></div></div>
+</div></div>
+<script>window.__WARM=0;
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var vp=$('vp'),stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');
+var rand=Math.random,PI=Math.PI,sin=Math.sin,cos=Math.cos,TAU=PI*2;
+var clamp=function(v,a,b){return v<a?a:v>b?b:v};
+var lerp=function(a,b,t){return a+(b-a)*t};
+var fmt=function(v,d){return (+v).toFixed(d==null?1:d).replace('.',',')};
+var fmtI=function(v){return Math.round(v).toLocaleString('pt-BR')};
+var mix=function(a,b,t){return [lerp(a[0],b[0],t)|0,lerp(a[1],b[1],t)|0,lerp(a[2],b[2],t)|0]};
+var rgb=function(c,a){return a==null?'rgb('+c[0]+','+c[1]+','+c[2]+')':'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'};
+var ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+var SD=1,H=800,cw=0,ch=0,time=0,speed=1,paused=false;
+function layout(){var w=document.documentElement.clientWidth||innerWidth;SD=clamp(w/1440,0.4,2.4);H=Math.max(790,Math.round(innerHeight/SD));stage.style.height=H+'px';stage.style.transform='scale('+SD+')';center();}
+function center(){var w=document.documentElement.clientWidth||innerWidth,sw=1440*SD,sh=H*SD;vp.style.width=Math.max(w,sw)+'px';vp.style.height=Math.max(innerHeight,sh)+'px';stage.style.left=Math.max(0,(w-sw)/2)+'px';stage.style.top=Math.max(0,(innerHeight-sh)/2)+'px';}
+layout();layout();
+function sizeCanvas(){cw=cv.clientWidth;ch=cv.clientHeight;var k=SD*(window.devicePixelRatio||1);cv.width=Math.round(cw*k);cv.height=Math.round(ch*k);ctx.setTransform(k,0,0,k,0,0);if(typeof iResize==='function')iResize();}
+function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*cw,(e.clientY-r.top)/r.height*ch];}
+var tip=$('tip');
+function showTip(t,d,x,y){tip.innerHTML='<b>'+t+'</b>'+d;tip.style.left=Math.min(x,cw-270)+'px';tip.style.top=Math.min(y,ch-110)+'px';tip.style.opacity=1;}
+function hideTip(){tip.style.opacity=0;}
+function setStrip(i,txt,pct){$('v'+i).textContent=txt;$('b'+i).style.width=clamp(pct,0,100)+'%';}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function bindSeg(id,cb){var el=$(id);Array.prototype.forEach.call(el.children,function(b){b.onclick=function(){Array.prototype.forEach.call(el.children,function(x){x.classList.remove('on')});b.classList.add('on');cb(b.dataset.v);};});}
+function bindRange(id,lab,f,cb){var el=$(id);function up(){var v=+el.value;if(lab)$(lab).textContent=f(v);cb(v);}el.addEventListener('input',up);up();return el;}
+
+
+var mode='a',scn=1,prog=0,auto=true,hoverX=null;
+var PA_=[[800,205],[785,245],[760,215],[740,195],[690,230],[670,240],[640,200],[610,255],[560,205],[530,250],[500,215],[470,195],[430,285],[410,285],[380,200],[350,185],[335,290],[325,275],[290,200],[260,185],[245,285],[235,280],[200,190],[160,182],[130,280],[118,270],[90,225],[60,200],[25,182],[18,185],[11,265],[8,260],[0.25,280]];
+var PB=[[1750,278],[1800,283],[1850,285],[1900,296],[1950,311],[1958,315],[1970,326],[1980,339],[1990,354],[2000,369],[2010,389],[2013,397],[2020,414],[2025,426]];
+var SC=[{n:'SSP1-2.6',c:'#14A06A',t:'Emissões caem rápido a zero líquido por volta de 2050. O CO₂ chega ao pico e depois recua.',T:'≈ 1,8 °C em 2100',p:[[2025,426],[2045,445],[2070,435],[2100,425]]},
+{n:'SSP2-4.5',c:'#F5A524',t:'Caminho intermediário: o mundo segue as políticas atuais com melhorias moderadas.',T:'≈ 2,7 °C em 2100',p:[[2025,426],[2050,495],[2075,550],[2100,600]]},
+{n:'SSP3-7.0',c:'#E8742B',t:'Pouca cooperação climática e uso crescente de combustíveis fósseis.',T:'≈ 3,6 °C em 2100',p:[[2025,426],[2050,520],[2075,650],[2100,850]]},
+{n:'SSP5-8.5',c:'#B52A12',t:'Economia baseada em fósseis sem freio. Cenário de emissões muito altas.',T:'≈ 4,4 °C em 2100',p:[[2025,426],[2050,550],[2075,800],[2100,1135]]}];
+var EV={a:[[-800000,'Começam os registros do gelo antártico (EPICA): CO₂ de ~200 ppm.'],[-430000,'Um período quente interglacial chega a ~285 ppm.'],[-125000,'Último interglacial: ~280 ppm. Os mares estavam alguns metros acima do nível de 2025.'],[-20000,'Último máximo glacial: ~182 ppm. Gelo cobre grande parte do norte do planeta.'],[-10000,'Fim da era do gelo: o CO₂ sobe a ~265 ppm e a agricultura nasce.'],[1750,'Antes da indústria: 280 ppm, no topo da faixa natural.'],[2025,'2025: 426 ppm, 40% acima de qualquer valor em 800 mil anos.']],
+b:[[1750,'1750: 278 ppm. Carvão começa a alimentar as primeiras fábricas.'],[1850,'1850: ferrovias, navios a vapor e siderurgia espalham o uso de carvão.'],[1958,'1958: Charles Keeling começa a medir CO₂ em Mauna Loa (Havaí): 315 ppm.'],[1988,'1988: criado o IPCC, painel científico da ONU para o clima.'],[1997,'1997: Protocolo de Quioto define as primeiras metas de redução.'],[2013,'2013: o CO₂ ultrapassa 400 ppm pela primeira vez em medições contínuas.'],[2015,'2015: Acordo de Paris busca limitar o aquecimento a 1,5–2 °C.'],[2025,'2025: ~426 ppm, o maior nível em pelo menos 2 milhões de anos.']],c:[]};
+function interp(p,x){if(x<=p[0][0])return p[0][1];for(var i=1;i<p.length;i++){if(x<=p[i][0]){var a=p[i-1],b=p[i],t=(x-a[0])/(b[0]-a[0]);t=t*t*(3-2*t);return lerp(a[1],b[1],t);}}return p[p.length-1][1];}
+function valAt(x,sc){if(mode==='a'){if(x>-1)return interp(PB,x);return interp(PA_.map(function(q){return [-q[0]*1000,q[1]]}),x);}
+ if(mode==='b')return interp(PB,x);var s=SC[sc==null?scn:sc];return x<=2025?interp(PB,x):interp(s.p,x);}
+var VW={a:{x0:-800000,x1:2025,y0:140,y1:480},b:{x0:1750,x1:2025,y0:260,y1:440},c:{x0:2000,x1:2100,y0:350,y1:1200}};
+var M={l:78,r:34,t:56,b:104};
+function X(x){var v=VW[mode];return M.l+(x-v.x0)/(v.x1-v.x0)*(cw-M.l-M.r);}
+function Y(y){var v=VW[mode];return ch-M.b-(y-v.y0)/(v.y1-v.y0)*(ch-M.t-M.b);}
+function xAt(p){var v=VW[mode];if(mode==='a'){return v.x0+(v.x1-v.x0)*p;}return v.x0+(v.x1-v.x0)*p;}
+function curX(){var v=VW[mode];if(mode==='c')return lerp(2025,2100,prog);return lerp(v.x0,v.x1,prog);}
+function setMode(m){mode=m;prog=0;auto=true;$('tl').value=0;$('cs').style.display=m==='c'?'block':'none';updScn();}
+function updScn(){var s=SC[scn];$('scd').innerHTML='<b style="color:'+s.c+'">'+s.n+'</b> · '+s.t+' <b>'+s.T+'</b>';}
+bindSeg('mode',setMode);bindSeg('scn',function(v){scn=+v;updScn();});
+$('tl').addEventListener('input',function(){auto=false;prog=+$('tl').value/1000;});
+$('bGo').onclick=function(){prog=0;auto=true;};
+function iReset(){setMode(mode);}
+function iUpdate(dt){if(auto&&prog<1){prog=Math.min(1,prog+dt*(mode==='a'?.06:mode==='b'?.08:.07));}}
+function colorFor(p){var t=clamp((p-180)/320,0,1);var c=mix([42,139,196],[226,81,47],t);return rgb(c);}
+function iDraw(){
+ var v=VW[mode],w=cw,h=ch;ctx.clearRect(0,0,w,h);
+ var g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0E2A45');g.addColorStop(1,'#0A1D33');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.font='700 12px Nunito,system-ui,sans-serif';ctx.lineWidth=1;
+ // grade Y
+ var step=mode==='c'?200:mode==='b'?40:100;for(var yy=Math.ceil(v.y0/step)*step;yy<=v.y1;yy+=step){ctx.strokeStyle='rgba(255,255,255,.09)';ctx.beginPath();ctx.moveTo(M.l,Y(yy));ctx.lineTo(w-M.r,Y(yy));ctx.stroke();ctx.fillStyle='rgba(255,255,255,.6)';ctx.textAlign='right';ctx.fillText(yy,M.l-10,Y(yy)+4);}
+ ctx.textAlign='left';ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillText('CO₂ (ppm)',14,34);
+ // grade X
+ ctx.textAlign='center';if(mode==='a'){for(var k=0;k<=4;k++){var xx=-800000+k*200000;ctx.fillText(k===4?'2025':(800-k*200)+' mil anos atrás',X(xx),h-M.b+24);ctx.strokeStyle='rgba(255,255,255,.07)';ctx.beginPath();ctx.moveTo(X(xx),M.t);ctx.lineTo(X(xx),h-M.b);ctx.stroke();}}
+ else{var sx=mode==='b'?25:10;for(var x=Math.ceil(v.x0/sx)*sx;x<=v.x1;x+=sx){ctx.fillText(x,X(x),h-M.b+24);ctx.strokeStyle='rgba(255,255,255,.07)';ctx.beginPath();ctx.moveTo(X(x),M.t);ctx.lineTo(X(x),h-M.b);ctx.stroke();}}
+ ctx.textAlign='left';
+ // faixa natural
+ if(mode==='a'||mode==='b'){var yt=Y(Math.min(300,v.y1)),yb=Y(Math.max(180,v.y0));ctx.fillStyle='rgba(92,214,160,.1)';ctx.fillRect(M.l,yt,w-M.l-M.r,yb-yt);if(mode==='a'){ctx.fillStyle='rgba(143,227,211,.85)';ctx.font='800 12px Nunito,system-ui,sans-serif';ctx.fillText('FAIXA NATURAL (180 a 300 ppm)',M.l+12,yt+18);}}
+ if(mode==='b'||mode==='c'){ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(143,227,211,.5)';ctx.beginPath();ctx.moveTo(M.l,Y(280));ctx.lineTo(w-M.r,Y(280));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(143,227,211,.8)';ctx.font='800 11.5px Nunito,system-ui,sans-serif';ctx.fillText('280 ppm · pré-industrial',M.l+8,Y(280)-6);}
+ var cx=curX(),N=mode==='a'?520:200;
+ function path(fn,x0,x1){ctx.beginPath();for(var i=0;i<=N;i++){var x=x0+(x1-x0)*i/N,y=fn(x);if(i)ctx.lineTo(X(x),Y(y));else ctx.moveTo(X(x),Y(y));}}
+ if(mode==='c'){
+   for(var si=0;si<4;si++){var s=SC[si],on=si===scn;ctx.globalAlpha=on?1:.35;
+    path(function(x){return valAt(x,si)},2000,Math.min(cx,2100));ctx.strokeStyle=s.c;ctx.lineWidth=on?5:3;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();
+    var ex=Math.min(cx,2100);ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(X(ex),Y(valAt(ex,si)),on?7:4.5,0,TAU);ctx.fill();
+    if(cx>2098){ctx.font='800 12px Nunito,system-ui,sans-serif';ctx.fillText(s.n+' · '+fmtI(valAt(2100,si)),X(2100)-110,Y(valAt(2100,si))-10);}ctx.globalAlpha=1;}
+ } else {
+   var x1=Math.min(cx,v.x1);var fn=function(x){return valAt(x)};
+   // area
+   path(fn,v.x0,x1);ctx.lineTo(X(x1),Y(v.y0));ctx.lineTo(X(v.x0),Y(v.y0));ctx.closePath();var ag=ctx.createLinearGradient(0,Y(v.y1),0,Y(v.y0));ag.addColorStop(0,'rgba(255,110,60,.32)');ag.addColorStop(1,'rgba(42,139,196,.02)');ctx.fillStyle=ag;ctx.fill();
+   // linha colorida por segmentos
+   ctx.lineWidth=4;ctx.lineJoin='round';ctx.lineCap='round';var px,py,pc;for(var i=0;i<=N;i++){var x=v.x0+(x1-v.x0)*i/N,y=fn(x),qx=X(x),qy=Y(y);if(i){ctx.strokeStyle=colorFor(y);ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(qx,qy);ctx.stroke();}px=qx;py=qy;}
+ }
+ // eventos
+ var evs=EV[mode];for(var e=0;e<evs.length;e++){var ex=evs[e][0];if(ex>cx)continue;var ey=valAt(ex);ctx.fillStyle='#fff';ctx.strokeStyle='#0E2A45';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(X(ex),Y(ey),5.5,0,TAU);ctx.fill();ctx.stroke();}
+ // cursor
+ var cy=valAt(cx),pxC=X(cx),pyC=Y(cy);ctx.setLineDash([4,5]);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pxC,pyC);ctx.lineTo(pxC,h-M.b);ctx.stroke();ctx.setLineDash([]);
+ var pu=1+.25*sin(time*5);ctx.fillStyle='rgba(255,170,90,.28)';ctx.beginPath();ctx.arc(pxC,pyC,16*pu,0,TAU);ctx.fill();ctx.fillStyle='#FFB05A';ctx.beginPath();ctx.arc(pxC,pyC,7.5,0,TAU);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+ var lab=fmtI(cy)+' ppm';ctx.font='900 15px Nunito,system-ui,sans-serif';var tw=ctx.measureText(lab).width+18;var lx=clamp(pxC-tw/2,M.l,w-M.r-tw),ly=pyC-44<M.t?pyC+16:pyC-44;ctx.fillStyle='rgba(8,22,38,.85)';rr(ctx,lx,ly,tw,28,10);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(lab,lx+9,ly+19);
+ // hover
+ if(hoverX!=null){var hx=clamp(hoverX,M.l,w-M.r),vx=v.x0+(hx-M.l)/(w-M.l-M.r)*(v.x1-v.x0);if(mode==='c')vx=clamp(vx,2000,2100);if(vx<=cx){var hy=valAt(vx);ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(X(vx),M.t);ctx.lineTo(X(vx),h-M.b);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(X(vx),Y(hy),5,0,TAU);ctx.fill();}}
+}
+function yearLabel(x){if(mode==='a')return x>=1700?String(Math.round(x)):x>-1000?'agora':fmtI(-x)+' anos atrás';return String(Math.round(x));}
+function iUi(){
+ var cx=curX(),cy=valAt(cx);$('yr').textContent=mode==='a'?(cx>1700?Math.round(cx):cx<-1000?fmtI(-cx)+' a.a.':'2025'):Math.round(cx);$('vLab').textContent=mode==='a'?'Anos atrás / ano':'Ano';
+ $('kY').textContent=yearLabel(cx);$('kP').textContent=fmtI(cy)+' ppm';var dT=2*Math.log(cy/280)/Math.LN2;$('kT').textContent=(dT>=0?'+':'−')+fmt(Math.abs(dT),1)+' °C';
+ if(auto)$('tl').value=Math.round(prog*1000);
+ var rate=(valAt(cx+(mode==='a'?2000:1))-valAt(cx-(mode==='a'?2000:1)))/(mode==='a'?4000:2)*10;
+ setStrip(1,fmtI(cy)+' ppm',(cy-140)/10);setStrip(2,(cy>=280?'+':'−')+fmtI(Math.abs(cy/280-1)*100)+' %',Math.abs(cy/280-1)*100/3);setStrip(3,(dT>=0?'+':'−')+fmt(Math.abs(dT),1)+' °C',Math.abs(dT)/4.5*100);setStrip(4,(rate>=0?'+':'−')+fmt(Math.abs(rate),rate>20?0:1)+' ppm',Math.abs(rate)/30*100);
+ var evs=EV[mode],t=null;for(var i=0;i<evs.length;i++)if(evs[i][0]<=cx)t=evs[i];
+ if(mode==='c'){$('evY').textContent=SC[scn].n+' · '+SC[scn].T.toUpperCase();$('evT').textContent=SC[scn].t;}else if(t){$('evY').textContent=mode==='a'?(t[0]>1700?String(t[0]):fmtI(-t[0])+' ANOS ATRÁS'):String(t[0]);$('evT').textContent=t[1];}
+}
+cv.addEventListener('pointermove',function(e){var p=pos(e);hoverX=p[0];var v=VW[mode],vx=v.x0+(clamp(p[0],M.l,cw-M.r)-M.l)/(cw-M.l-M.r)*(v.x1-v.x0);if(mode==='c')vx=clamp(vx,2000,2100);if(vx<=curX()){var y=valAt(vx);showTip(yearLabel(vx),fmtI(y)+' ppm · '+(2*Math.log(y/280)/Math.LN2>=0?'+':'−')+fmt(Math.abs(2*Math.log(y/280)/Math.LN2),1)+' °C equivalente',p[0],p[1]);}else hideTip();});
+cv.addEventListener('pointerleave',function(){hoverX=null;hideTip();});
+cv.addEventListener('click',function(e){var p=pos(e),v=VW[mode],vx=v.x0+(clamp(p[0],M.l,cw-M.r)-M.l)/(cw-M.l-M.r)*(v.x1-v.x0);auto=false;prog=mode==='c'?clamp((vx-2025)/75,0,1):clamp((vx-v.x0)/(v.x1-v.x0),0,1);$('tl').value=prog*1000;});
+function iInit(){updScn();}
+
+
+sizeCanvas();
+if(typeof iInit==='function')iInit();
+$('bPlay').onclick=function(){paused=!paused;$('tPlay').textContent=paused?'Retomar':'Pausar';$('icPlay').innerHTML=paused?'<path d="M5 3l12 7-12 7z"/>':'<rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/>';};
+$('bSpd').onclick=function(){speed=speed===1?2:speed===2?4:1;$('tSpd').textContent='Vel. '+speed+'×';};
+$('bRst').onclick=function(){speed=1;$('tSpd').textContent='Vel. 1×';if(typeof iReset==='function')iReset();};
+$('bHow').onclick=function(){$('modal').className='show';};
+$('mClose').onclick=function(){$('modal').className='';};
+$('modal').onclick=function(e){if(e.target===this)this.className='';};
+window.addEventListener('resize',function(){center();sizeCanvas();});
+var last=performance.now(),uiT=0;
+if(typeof iUpdate==='function'){for(var w0=0;w0<(window.__WARM||0);w0++)iUpdate(.05);}
+function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!paused){var d2=dt*speed,n=Math.ceil(d2/.034),h2=d2/n;for(var s=0;s<n;s++){time+=h2;if(typeof iUpdate==='function')iUpdate(h2);}}
+ if(typeof iDraw==='function')iDraw();
+ uiT-=dt;if(uiT<=0){uiT=.05;if(typeof iUi==='function')iUi(dt);}
+ requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+window.__dbg=window.__dbg||{};window.__step=function(n){for(var i=0;i<n;i++){time+=.05;if(typeof iUpdate==='function')iUpdate(.05);}};
+})();
+</script></body></html>

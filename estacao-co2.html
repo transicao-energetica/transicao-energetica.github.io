@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Estação de captura de CO₂</title><link rel="stylesheet" href="fonts.css"><link rel="icon" href="data:,">
+<style>
+html,body{background:#E8F0F3}
+#deskIn,#phoneIn{transform-origin:0 0}
+#desk,#phone{overflow:hidden}
+body{margin:0}
+*{box-sizing:border-box}
+button{font-family:inherit}
+@keyframes flow{0%{offset-distance:0%;opacity:0}5%{opacity:1}93%{opacity:1}100%{offset-distance:100%;opacity:0}}
+#desk .p{position:absolute;left:0;top:0;width:24px;height:12px;display:flex;align-items:center;justify-content:center;offset-rotate:0deg;offset-anchor:50% 50%;animation-name:flow;animation-timing-function:linear;animation-iteration-count:infinite;pointer-events:none}
+#desk .pA{offset-path:path('M150 404 L150 128 Q150 110 168 110 L394 110 Q412 110 412 128 L412 444')}
+#desk .pB{offset-path:path('M448 214 L448 156 Q448 132 472 132 L673 132 Q697 132 697 156 L697 462')}
+#desk .pC{offset-path:path('M733 214 L733 60 Q733 36 709 36 L134 36 Q110 36 110 60 L110 332')}
+#desk .co2{display:flex;align-items:center}
+#desk .p .co2,#desk .w .co2{transform:scale(1.5)}
+#desk .co2 i{display:block;width:8px;height:8px;border-radius:50%;background:#E2552B}
+#desk .co2 b{display:block;width:9px;height:9px;border-radius:50%;background:#3A2B27;margin:0 -1px}
+#desk .air{width:6px;height:6px;border-radius:50%;background:#3E9BD0;opacity:.9}
+@keyframes wob{0%{transform:translate(0,0)}25%{transform:translate(7px,-5px)}50%{transform:translate(-4px,6px)}75%{transform:translate(-8px,-3px)}100%{transform:translate(0,0)}}
+#desk .w{position:absolute;animation-name:wob;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+@keyframes rise{0%{transform:translate(0,0) scale(.55);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate(0,-96px) scale(1.15);opacity:0}}
+@keyframes rise2{0%{transform:translate(0,0) scale(.55);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate(11px,-96px) scale(1.15);opacity:0}}
+@keyframes fadeo{0%{opacity:1}70%{opacity:.15}100%{opacity:0}}
+#desk .bub{position:absolute;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.95);background:rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;animation-name:rise;animation-duration:2.8s;animation-timing-function:ease-in;animation-iteration-count:infinite}
+#desk .bub.r2{animation-name:rise2}
+#desk .bub i{display:block;width:6px;height:6px;border-radius:50%;background:#E2552B;animation-name:fadeo;animation-duration:2.8s;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes sink{0%{opacity:0;transform:translateY(0) rotate(45deg)}15%{opacity:.95}85%{opacity:.8}100%{opacity:0;transform:translateY(92px) rotate(225deg)}}
+#desk .cr{position:absolute;width:7px;height:7px;border-radius:1px;background:#7C5CCB;opacity:0;animation-name:sink;animation-duration:5s;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes vib{0%,100%{transform:translateX(0)}50%{transform:translateX(1.2px)}}
+#desk .vib{animation:vib .12s linear infinite}
+@keyframes wave{to{transform:translateX(-106px)}}
+#desk .wave{animation:wave 3.2s linear infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
+#desk .ring{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;border:2px solid currentColor;animation:pulse 1.8s ease-out infinite}
+@keyframes sring{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.4,1.55);opacity:0}}
+#desk .sring{transform-box:fill-box;transform-origin:center;animation:sring 1.8s ease-out infinite}
+@keyframes blink{50%{opacity:.25}}
+#desk .blink{animation:blink 1s steps(2,start) infinite}
+@keyframes dring{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.8);opacity:0}}
+#desk .dring{transform-box:fill-box;transform-origin:center;animation:dring 1.6s ease-out infinite}
+#desk .chip{position:absolute;display:flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;background:#FFFFFF;border:1px solid #D3E2E8;font-size:12.5px;font-weight:800;color:#12263A;white-space:nowrap}
+#desk .chip u{display:block;width:8px;height:8px;border-radius:50%;text-decoration:none}
+@keyframes flowM{0%{offset-distance:0%;opacity:0}5%{opacity:1}93%{opacity:1}100%{offset-distance:100%;opacity:0}}
+#phone .p{position:absolute;left:0;top:0;width:24px;height:12px;display:flex;align-items:center;justify-content:center;offset-rotate:0deg;offset-anchor:50% 50%;animation-name:flowM;animation-timing-function:linear;animation-iteration-count:infinite;pointer-events:none}
+#phone .pA{offset-path:path('M125 108 L125 36 Q125 26 135 26 L282 26 Q292 26 292 36 L292 158 Q292 168 282 168 L135 168 Q125 168 125 178 L125 272')}
+#phone .pB{offset-path:path('M111 196 L111 168 Q111 158 101 158 L40 158 Q30 158 30 168 L30 304 Q30 314 40 314 L101 314 Q111 314 111 324 L111 410')}
+#phone .pC{offset-path:path('M125 340 L125 312 Q125 302 135 302 L330 302 Q340 302 340 292 L340 24 Q340 14 330 14 L121 14 Q111 14 111 24 L111 92 Q111 102 101 102 L98 102 Q88 102 88 112 L88 120')}
+#phone .co2{display:flex;align-items:center;transform:scale(.85)}
+#phone .p .co2,#phone .w .co2{transform:scale(1.4)}
+#phone .co2 i{display:block;width:8px;height:8px;border-radius:50%;background:#E2552B}
+#phone .co2 b{display:block;width:9px;height:9px;border-radius:50%;background:#3A2B27;margin:0 -1px}
+#phone .air{width:5px;height:5px;border-radius:50%;background:#3E9BD0;opacity:.9}
+@keyframes wobM{0%{transform:translate(0,0)}25%{transform:translate(5px,-4px)}50%{transform:translate(-3px,4px)}75%{transform:translate(-5px,-2px)}100%{transform:translate(0,0)}}
+#phone .w{position:absolute;animation-name:wobM;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+@keyframes riseM{0%{transform:translate(0,0) scale(.55);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate(0,-44px) scale(1.1);opacity:0}}
+@keyframes rise2M{0%{transform:translate(0,0) scale(.55);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate(7px,-44px) scale(1.1);opacity:0}}
+@keyframes fadeoM{0%{opacity:1}70%{opacity:.15}100%{opacity:0}}
+#phone .bub{position:absolute;width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.95);background:rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;animation-name:riseM;animation-duration:2.4s;animation-timing-function:ease-in;animation-iteration-count:infinite}
+#phone .bub.r2{animation-name:rise2M}
+#phone .bub i{display:block;width:5px;height:5px;border-radius:50%;background:#E2552B;animation-name:fadeoM;animation-duration:2.4s;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes sinkM{0%{opacity:0;transform:translateY(0) rotate(45deg)}15%{opacity:.95}85%{opacity:.8}100%{opacity:0;transform:translateY(30px) rotate(225deg)}}
+#phone .cr{position:absolute;width:6px;height:6px;border-radius:1px;background:#7C5CCB;opacity:0;animation-name:sinkM;animation-duration:4s;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes vibM{0%,100%{transform:translateX(0)}50%{transform:translateX(1px)}}
+#phone .vib{animation:vibM .12s linear infinite}
+@keyframes waveM{to{transform:translateX(-40px)}}
+#phone .wave{animation:waveM 2.4s linear infinite}
+@keyframes pulseM{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
+#phone .ring{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;border:2px solid currentColor;animation:pulseM 1.8s ease-out infinite}
+@keyframes sringM{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.4,1.55);opacity:0}}
+#phone .sring{transform-box:fill-box;transform-origin:center;animation:sringM 1.8s ease-out infinite}
+@keyframes blinkM{50%{opacity:.25}}
+#phone .blink{animation:blinkM 1s steps(2,start) infinite}
+@keyframes dringM{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.8);opacity:0}}
+#phone .dring{transform-box:fill-box;transform-origin:center;animation:dringM 1.6s ease-out infinite}
+</style></head>
+<body>
+<div id="desk"><div id="deskIn" style="width:1560px">
+
+<div style="width:1560px;height:1730px;background:#E8F0F3;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:#12263A;padding:32px;display:flex;flex-direction:column;gap:16px">
+
+  <!-- Faixa institucional: logos + créditos -->
+  <div style="height:88px;padding:0 28px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:24px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <div style="display:flex;align-items:center;gap:22px"><a href="index.html#estacao" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#12263A"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#12263A"/><path d="M12 24c0-8 6-13 20-14-1 14-6 20-14 20-2 0-4-1-6-3" fill="none" stroke="#7FE3B5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 34c4-8 9-12 15-15" stroke="#7FE3B5" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><span style="display:block"><span style="display:block;font-size:15px;font-weight:900;line-height:1.15">Laboratório de Transição Energética</span><span style="display:block;font-size:12.5px;font-weight:800;color:#1D6A99;margin-top:2px">← Voltar ao laboratório</span></span></a></div>
+    <div style="text-align:right;font-size:13.5px;line-height:1.4;font-weight:700;color:#4E6577">
+      <div><span style="font-weight:900;color:#12263A">Criado por Angelo Gabriel dos Santos</span> · PPGM / UFBA</div>
+      <div>Tópicos Especiais em Engenharia I – PEI0047: Introdução à Transição Energética</div>
+      <div>Profa. Alana Almeida</div>
+    </div>
+  </div>
+
+  <!-- Título e controles -->
+  <div style="height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <svg width="48" height="48" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#0B7A6C"/><circle cx="11" cy="22" r="5" fill="#FFB199"/><circle cx="22" cy="22" r="6.5" fill="#FFFFFF"/><circle cx="33" cy="22" r="5" fill="#FFB199"/></svg>
+      <div>
+        <h1 style="margin:0;font-size:28px;line-height:1.1;font-weight:900;letter-spacing:-.01em">Estação de captura de CO₂</h1>
+        <div style="margin-top:3px;font-size:14px;font-weight:700;color:#4E6577">Kit didático de descarbonização · medição em tempo real</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="height:40px;padding:0 16px;border-radius:20px;background:{{pumpPillBg}};color:{{pumpPillFg}};display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800">
+        <span style="position:relative;display:block;width:10px;height:10px;border-radius:50%;background:{{pumpPillFg}}"><span class="ring"></span></span>
+        {{pumpLabel}}
+      </div>
+      <div style="height:40px;padding:0 14px;border-radius:20px;background:#FFFFFF;border:1px solid #D3E2E8;color:#4E6577;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4E6577" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="#4E6577"/></svg>
+        {{wifiText}}
+      </div>
+      <button style="height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #B9CDD6;background:#FFFFFF;color:#12263A;font-size:14px;font-weight:800;cursor:pointer">Limpar gráfico</button>
+      <button style="height:44px;padding:0 20px;border-radius:22px;border:0;background:#12263A;color:#FFFFFF;font-size:14px;font-weight:800;cursor:pointer">Ligar / desligar bomba</button>
+    </div>
+  </div>
+
+  <!-- Escala de CO₂ em destaque, acima do sistema -->
+  <div style="height:206px;padding:18px 28px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:28px;display:flex;gap:32px">
+    <div style="width:300px;flex:none;display:flex;flex-direction:column">
+      <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#4E6577">CO₂ NA CÂMARA · AGORA</div>
+      <div style="margin-top:2px;display:flex;align-items:baseline;gap:8px">
+        <span style="font-size:80px;line-height:1.05;font-weight:900;letter-spacing:-.02em">{{ppmText}}</span>
+        <span style="font-size:24px;font-weight:800;color:#4E6577">ppm</span>
+      </div>
+      <div style="margin-top:2px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800">
+        <span style="padding:3px 10px;border-radius:12px;background:#ECE9E1">{{errText}}</span>
+        <span style="font-weight:700;color:#4E6577">erro do sensor</span>
+      </div>
+      <div style="margin-top:4px;font-size:13px;font-weight:700;color:#4E6577">{{rangeText}}</div>
+    </div>
+    <div style="width:1px;flex:none;background:#E1ECF0"></div>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px">
+        <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#4E6577">ESCALA AMPLIADA · DE 0 A 500 ppm OCUPA METADE DA RÉGUA</div>
+        <div style="font-size:12.5px;font-weight:700;color:#4E6577">traço = leitura · faixa escura = erro do sensor</div>
+      </div>
+      <div style="position:relative;margin-top:8px;height:140px">
+        <div style="position:absolute;left:28%;top:14px;width:2px;height:44px;background:#4E6577"></div>
+        <div style="position:absolute;right:72%;top:0;margin-right:8px;white-space:nowrap;font-size:13px;font-weight:800;color:#4E6577">280 · pré-industrial (≈1750)</div>
+        <div style="position:absolute;left:42.6%;top:14px;width:2px;height:44px;background:#1D4F73"></div>
+        <div style="position:absolute;left:42.6%;top:0;margin-left:8px;white-space:nowrap;font-size:13px;font-weight:800;color:#1D4F73">426 · ar livre (NOAA, set/2026)</div>
+        <div style="position:absolute;left:0;top:38px;width:100%;height:18px;font-size:13px;font-weight:800;color:#4E6577">
+          <span style="position:absolute;left:0">0</span>
+          <span style="position:absolute;left:10%;transform:translateX(-50%)">100</span>
+          <span style="position:absolute;left:20%;transform:translateX(-50%)">200</span>
+          <span style="position:absolute;left:30%;transform:translateX(-50%)">300</span>
+          <span style="position:absolute;left:40%;transform:translateX(-50%)">400</span>
+          <span style="position:absolute;left:50%;transform:translateX(-50%)">500</span>
+          <span style="position:absolute;left:64%;transform:translateX(-50%)">1&nbsp;000</span>
+          <span style="position:absolute;left:82%;transform:translateX(-50%)">2&nbsp;000</span>
+          <span style="position:absolute;right:0">5&nbsp;000</span>
+        </div>
+        <div style="position:absolute;left:0;top:60px;width:100%;height:44px;border-radius:22px;overflow:hidden;display:flex">
+          <div style="width:42.6%;background:#17789F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800">abaixo do ar livre</div>
+          <div style="width:21.4%;background:#8FD0C0;color:#0B3B33;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800">ar normal</div>
+          <div style="width:18%;background:#F3C25B;color:#4A3100;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800">abafado</div>
+          <div style="width:18%;background:#E9693F;color:#2E0E03;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800">muito CO₂</div>
+        </div>
+        <div style="position:absolute;left:10%;top:60px;width:1px;height:44px;background:rgba(255,255,255,.55)"></div>
+        <div style="position:absolute;left:20%;top:60px;width:1px;height:44px;background:rgba(255,255,255,.55)"></div>
+        <div style="position:absolute;left:30%;top:60px;width:1px;height:44px;background:rgba(255,255,255,.55)"></div>
+        <div style="position:absolute;left:40%;top:60px;width:1px;height:44px;background:rgba(255,255,255,.55)"></div>
+        <div style="position:absolute;left:50%;top:60px;width:1px;height:44px;background:rgba(255,255,255,.55)"></div>
+        <div style="position:absolute;top:54px;left:{{errL}}%;width:{{errW}}%;min-width:10px;height:56px;border:3px solid #12263A;border-radius:10px;background:rgba(18,38,58,.16)"></div>
+        <div style="position:absolute;top:50px;left:{{pct}}%;width:6px;height:64px;margin-left:-3px;border-radius:3px;background:#12263A;box-shadow:0 0 0 2px #FFFFFF"></div>
+        <div style="position:absolute;top:114px;left:{{pct}}%;transform:{{pillTf}};white-space:nowrap;padding:3px 14px;border-radius:14px;background:#12263A;color:#FFFFFF;font-size:15px;font-weight:900">{{pillText}}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Linha 1: sistema (largo) + referências -->
+  <div style="height:880px;display:flex;gap:16px">
+
+    <!-- Cena + equação -->
+    <div style="position:relative;width:1156px;height:880px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:28px;overflow:hidden">
+
+      <div style="position:relative;width:1154px;height:675px;background-color:#F6FAFB;background-image:radial-gradient(#D5E4EA 1px, transparent 1.3px);background-size:22px 22px;overflow:hidden">
+        <div style="position:absolute;left:40px;top:0;width:860px;height:540px;transform:scale(1.25);transform-origin:0 0">
+
+        <svg width="860" height="540" viewBox="0 0 860 540" style="position:absolute;left:0;top:0;font-family:Nunito,system-ui,sans-serif" role="img" aria-label="Esquema do circuito de ar em ciclo fechado: bomba e sensor, borbulhador de KOH e filtro de perlon">
+          <defs>
+            <clipPath id="c1"><path d="M95 180 L95 238 Q40 252 40 305 L40 450 Q40 484 74 484 L186 484 Q220 484 220 450 L220 305 Q220 252 165 238 L165 180 Z"/></clipPath>
+            <clipPath id="c2"><path d="M400 196 L400 260 C345 282 325 332 325 390 C325 448 370 484 430 484 C490 484 535 448 535 390 C535 332 515 282 460 260 L460 196 Z"/></clipPath>
+            <clipPath id="c3"><path d="M685 196 L685 260 C630 282 610 332 610 390 C610 448 655 484 715 484 C775 484 820 448 820 390 C820 332 800 282 745 260 L745 196 Z"/></clipPath>
+          </defs>
+
+          <rect x="16" y="486" width="828" height="22" rx="8" fill="#E3CFA9" stroke="#C9B185" stroke-width="1.5"/>
+
+          <!-- 1: câmara do sensor + bomba -->
+          <path d="M95 180 L95 238 Q40 252 40 305 L40 450 Q40 484 74 484 L186 484 Q220 484 220 450 L220 305 Q220 252 165 238 L165 180 Z" fill="#FFFFFF" fill-opacity=".6"/>
+          <rect x="40" y="180" width="180" height="304" fill="#E2552B" opacity="{{tint}}" clip-path="url(#c1)"/>
+          <g class="{{pumpCls}}">
+            <rect x="146" y="404" width="56" height="76" rx="10" fill="#F4F6F7" stroke="#B8C4CC" stroke-width="2"/>
+            <path d="M146 440 H202" stroke="#1E2A33" stroke-width="3"/>
+            <text x="174" y="462" text-anchor="middle" font-size="11" font-weight="800" fill="#4E6577">bomba</text>
+          </g>
+          <rect x="58" y="330" width="66" height="40" rx="6" fill="#1E2A33"/>
+          <text x="91" y="348" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">CO₂</text>
+          <text x="91" y="362" text-anchor="middle" font-size="8.5" font-weight="700" fill="#BFD0DA">MH-Z16</text>
+          <circle class="blink" cx="116" cy="337" r="2.5" fill="#3DDC97"/>
+          <rect class="sring" x="58" y="330" width="66" height="40" rx="6" fill="none" stroke="#0B7A6C" stroke-width="2"/>
+          <path d="M40 305 Q40 252 95 238 L95 180 L165 180 L165 238 Q220 252 220 305 L220 450 Q220 484 186 484 L74 484 Q40 484 40 450 Z" fill="none" stroke="#9FB8C6" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M52 300 L52 440" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
+          <rect x="88" y="162" width="84" height="26" rx="6" fill="#C9A06A" stroke="#A97F4B" stroke-width="1.5"/>
+
+          <!-- 2: borbulhador de KOH -->
+          <path d="M400 196 L400 260 C345 282 325 332 325 390 C325 448 370 484 430 484 C490 484 535 448 535 390 C535 332 515 282 460 260 L460 196 Z" fill="#FFFFFF" fill-opacity=".6"/>
+          <g clip-path="url(#c2)">
+            <g class="{{waveCls}}">
+              <path d="M219 345 Q245.5 335 272 345 T325 345 T378 345 T431 345 T484 345 T537 345 T590 345 T643 345 L643 500 L219 500 Z" fill="#1B9C8C" fill-opacity=".3" stroke="#12806F" stroke-width="2.5"/>
+            </g>
+            <ellipse cx="412" cy="462" rx="24" ry="12" fill="#3D6FD1" stroke="#2B4FA0" stroke-width="2"/>
+            <ellipse cx="404" cy="458" rx="8" ry="3.5" fill="#FFFFFF" fill-opacity=".45"/>
+          </g>
+          <path d="M400 196 L400 260 C345 282 325 332 325 390 C325 448 370 484 430 484 C490 484 535 448 535 390 C535 332 515 282 460 260 L460 196 Z" fill="none" stroke="#9FB8C6" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M345 350 C338 370 336 392 340 414" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="4" stroke-linecap="round"/>
+          <rect x="394" y="178" width="72" height="26" rx="6" fill="#C9A06A" stroke="#A97F4B" stroke-width="1.5"/>
+
+          <!-- 3: filtro de perlon -->
+          <path d="M685 196 L685 260 C630 282 610 332 610 390 C610 448 655 484 715 484 C775 484 820 448 820 390 C820 332 800 282 745 260 L745 196 Z" fill="#FFFFFF" fill-opacity=".6"/>
+          <g clip-path="url(#c3)" fill="#FFFFFF" stroke="#CFDCE3" stroke-width="2">
+            <circle cx="715" cy="436" r="46"/>
+            <circle cx="676" cy="430" r="34"/>
+            <circle cx="756" cy="432" r="36"/>
+            <circle cx="698" cy="392" r="38"/>
+            <circle cx="740" cy="394" r="38"/>
+            <circle cx="716" cy="362" r="32"/>
+            <circle cx="670" cy="388" r="26"/>
+            <circle cx="766" cy="392" r="24"/>
+            <circle cx="715" cy="410" r="40" stroke="none"/>
+            <path d="M668 372 q14 -12 28 0 t28 0 M690 420 q16 -14 32 0 t30 0 M700 452 q14 -10 28 0 M730 372 q12 -10 24 0 t22 0 M650 410 q10 -8 20 0 M742 414 q14 -12 28 0 M676 446 q10 -8 20 0" fill="none" stroke="#C3D2DA" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+          <path d="M685 196 L685 260 C630 282 610 332 610 390 C610 448 655 484 715 484 C775 484 820 448 820 390 C820 332 800 282 745 260 L745 196 Z" fill="none" stroke="#9FB8C6" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="679" y="178" width="72" height="26" rx="6" fill="#C9A06A" stroke="#A97F4B" stroke-width="1.5"/>
+
+          <!-- tubos -->
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M150 404 L150 128 Q150 110 168 110 L394 110 Q412 110 412 128 L412 444" stroke="#9DB6C4" stroke-width="10"/>
+            <path d="M448 214 L448 156 Q448 132 472 132 L673 132 Q697 132 697 156 L697 462" stroke="#9DB6C4" stroke-width="10"/>
+            <path d="M733 214 L733 60 Q733 36 709 36 L134 36 Q110 36 110 60 L110 332" stroke="#9DB6C4" stroke-width="10"/>
+            <path d="M150 404 L150 128 Q150 110 168 110 L394 110 Q412 110 412 128 L412 444" stroke="#EEF6F9" stroke-width="6"/>
+            <path d="M448 214 L448 156 Q448 132 472 132 L673 132 Q697 132 697 156 L697 462" stroke="#EEF6F9" stroke-width="6"/>
+            <path d="M733 214 L733 60 Q733 36 709 36 L134 36 Q110 36 110 60 L110 332" stroke="#EEF6F9" stroke-width="6"/>
+          </g>
+          <polygon points="272,110 262,104.5 262,115.5" fill="#6C8798"/>
+          <polygon points="580,132 570,126.5 570,137.5" fill="#6C8798"/>
+          <polygon points="420,36 430,30.5 430,41.5" fill="#6C8798"/>
+        </svg>
+
+        <!-- partículas nos tubos: posições e tempos fixos; só muda quem é CO₂ e quem é ar limpo -->
+        <div data-for="partList" data-as="p" style="display:contents">
+          <div class="p {{p.cls}}" style="animation-duration: {{p.dur}}s; animation-delay: {{p.delay}}s"><div class="co2" style="display: {{p.od}}"><i></i><b></b><i></i></div><div class="air" style="display: {{p.ad}}"></div></div>
+        </div>
+
+        <div data-for="chamberCo2" data-as="w" style="display:contents">
+          <div class="w" style="left: {{w.x}}px; top: {{w.y}}px; animation-duration: {{w.dur}}s; animation-delay: {{w.delay}}s"><div class="co2"><i></i><b></b><i></i></div></div>
+        </div>
+        <div data-for="chamberAir" data-as="w" style="display:contents">
+          <div class="w" style="left: {{w.x}}px; top: {{w.y}}px; animation-duration: {{w.dur}}s; animation-delay: {{w.delay}}s"><div class="air"></div></div>
+        </div>
+
+        <div data-for="bubbles" data-as="b" style="display:contents">
+          <div class="bub {{b.cls}}" style="left: {{b.x}}px; top: 438px; animation-delay: {{b.delay}}s"><i style="animation-delay: {{b.delay}}s"></i></div>
+        </div>
+        <div data-for="crystals" data-as="c" style="display:contents">
+          <div class="cr" style="left: {{c.x}}px; top: {{c.y}}px; animation-delay: {{c.delay}}s"></div>
+        </div>
+
+        <div data-if="pumpOn" style="display:contents">
+          <div class="chip" style="left:196px;top:78px"><u style="background:#E2552B"></u>Ar com CO₂</div>
+          <div class="chip" style="left:498px;top:142px"><u style="background:#E89A3C"></u>Com menos CO₂</div>
+          <div class="chip" style="left:394px;top:6px"><u style="background:#3E9BD0"></u>Ar limpo volta ao sensor</div>
+        </div>
+
+        <div style="position:absolute;left:117px;top:483px;width:26px;height:26px;border-radius:50%;background:#12263A;border:3px solid #FFFFFF;color:#FFFFFF;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center">1</div>
+        <div style="position:absolute;left:417px;top:483px;width:26px;height:26px;border-radius:50%;background:#12263A;border:3px solid #FFFFFF;color:#FFFFFF;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center">2</div>
+        <div style="position:absolute;left:702px;top:483px;width:26px;height:26px;border-radius:50%;background:#12263A;border:3px solid #FFFFFF;color:#FFFFFF;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center">3</div>
+
+        <div style="position:absolute;left:20px;top:514px;display:flex;align-items:center;gap:18px;font-size:12.5px;font-weight:800;color:#4E6577">
+          <span style="display:flex;align-items:center;gap:6px"><span class="co2"><i></i><b></b><i></i></span>CO₂</span>
+          <span style="display:flex;align-items:center;gap:6px"><span class="air"></span>ar limpo</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="display:block;width:7px;height:7px;border-radius:1px;background:#7C5CCB;transform:rotate(45deg)"></span>carbonato (sal)</span>
+        </div>
+        </div>
+      </div>
+
+      <!-- legendas -->
+      <div style="height:90px;padding:12px 40px 0;display:flex;gap:28px;border-top:1px solid #E1ECF0">
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900"><span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#12263A;color:#FFFFFF;font-size:12px">1</span>Bomba e sensor</div>
+          <div style="margin-top:3px;font-size:13px;line-height:1.35;font-weight:600;color:#4E6577">A bomba puxa o ar da câmara e o empurra pelo circuito. O sensor mede o CO₂ por luz infravermelha.</div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900"><span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#12263A;color:#FFFFFF;font-size:12px">2</span>Borbulhador de KOH</div>
+          <div style="margin-top:3px;font-size:13px;line-height:1.35;font-weight:600;color:#4E6577">O ar sobe em bolhas pela pedra porosa. O CO₂ reage com o KOH e vira carbonato, um sal que fica dissolvido na água.</div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900"><span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#12263A;color:#FFFFFF;font-size:12px">3</span>Filtro de perlon</div>
+          <div style="margin-top:3px;font-size:13px;line-height:1.35;font-weight:600;color:#4E6577">A manta de aquário segura gotículas da solução. O ar volta à câmara sem as gotículas, fechando o ciclo.</div>
+        </div>
+      </div>
+
+      <!-- equação em destaque -->
+      <div style="height:114px;padding:10px 24px 0;border-top:1px solid #E1ECF0;background:#F6FAFB">
+        <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#4E6577">A REAÇÃO QUE ACONTECE NO POTE 2</div>
+        <div style="margin-top:6px;display:flex;align-items:flex-start;justify-content:center;gap:26px">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+            <div style="height:44px;padding:0 16px;border-radius:14px;background:#FDE6DD;color:#8A2D10;font-size:26px;font-weight:900;display:flex;align-items:center">CO₂</div>
+            <div style="font-size:11.5px;font-weight:700;color:#4E6577">gás carbônico</div>
+          </div>
+          <div style="height:44px;display:flex;align-items:center;font-size:26px;font-weight:900;color:#4E6577">+</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+            <div style="height:44px;padding:0 16px;border-radius:14px;background:#D6F1EC;color:#0B5F53;font-size:26px;font-weight:900;display:flex;align-items:center">2 KOH</div>
+            <div style="font-size:11.5px;font-weight:700;color:#4E6577">hidróxido de potássio</div>
+          </div>
+          <div style="height:44px;display:flex;align-items:center;font-size:30px;font-weight:900;color:#12263A">→</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+            <div style="height:44px;padding:0 16px;border-radius:14px;background:#E8E0F8;color:#4B2E96;font-size:26px;font-weight:900;display:flex;align-items:center">K₂CO₃</div>
+            <div style="font-size:11.5px;font-weight:700;color:#4E6577">carbonato de potássio (sal)</div>
+          </div>
+          <div style="height:44px;display:flex;align-items:center;font-size:26px;font-weight:900;color:#4E6577">+</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+            <div style="height:44px;padding:0 16px;border-radius:14px;background:#DCEBF6;color:#1D4F73;font-size:26px;font-weight:900;display:flex;align-items:center">H₂O</div>
+            <div style="font-size:11.5px;font-weight:700;color:#4E6577">água</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coluna direita: referências + zona -->
+    <div style="width:324px;height:880px;display:flex;flex-direction:column;gap:16px">
+
+      <div style="height:684px;padding:18px 16px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:24px;display:flex;flex-direction:column">
+        <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#4E6577">REFERÊNCIAS DE CO₂ (ppm)</div>
+
+        <div style="margin-top:10px;padding:8px 12px;border-radius:14px;background:#12263A;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:900">
+          <span>Seu kit agora</span><span>{{ppmText}}</span>
+        </div>
+
+        <div style="margin-top:12px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#1D6A99">ATMOSFERA (AR LIVRE)</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EAF1F4;font-size:13px;font-weight:700"><span>Antes da industrialização (≈1750)</span><span style="font-weight:900">≈ 280</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EAF1F4;font-size:13px;font-weight:700"><span>Início das medições (1958)</span><span style="font-weight:900">≈ 315</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EAF1F4;font-size:13px;font-weight:700"><span>Set/2026 (Mauna Loa)</span><span style="font-weight:900">426</span></div>
+
+        <div style="margin-top:12px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#0B6A5D">LUGARES (AR LIVRE)</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EAF1F4;font-size:13px;font-weight:700"><span>Floresta Amazônica (dia e noite)</span><span style="font-weight:900;white-space:nowrap">≈ 400–480*</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EAF1F4;font-size:13px;font-weight:700"><span>Cidades grandes, perto do trânsito</span><span style="font-weight:900;white-space:nowrap">≈ 450–550*</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EAF1F4;font-size:13px;font-weight:700"><span>Salvador (sem estação oficial)</span><span style="font-weight:900;white-space:nowrap">meça!</span></div>
+
+        <div style="margin-top:12px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#8A5A00">AMBIENTES FECHADOS</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EAF1F4;font-size:13px;font-weight:700"><span>Sala de aula bem ventilada</span><span style="font-weight:900;white-space:nowrap">≈ 600–1&nbsp;000*</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EAF1F4;font-size:13px;font-weight:700"><span>Sala lotada e fechada</span><span style="font-weight:900;white-space:nowrap">&gt; 1&nbsp;500*</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EAF1F4;font-size:13px;font-weight:700"><span>Limite de exposição (8 h, OSHA)</span><span style="font-weight:900">5&nbsp;000</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EAF1F4;font-size:13px;font-weight:700"><span>Ar que você expira</span><span style="font-weight:900;white-space:nowrap">≈ 40&nbsp;000</span></div>
+
+        <div style="margin-top:12px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#4B2E96">ESTE KIT</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #EAF1F4;font-size:13px;font-weight:700"><span>Teto do sensor (satura)</span><span style="font-weight:900">5&nbsp;000</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13px;font-weight:700"><span>Meta: abaixo do ar livre</span><span style="font-weight:900">&lt; 426</span></div>
+
+        <div style="margin-top:auto;font-size:11.5px;line-height:1.35;font-weight:600;color:#4E6577">* Valores aproximados, só como ordem de grandeza. Atmosfera: NOAA GML, Mauna Loa.</div>
+      </div>
+
+      <div style="height:180px;padding:16px 18px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:24px">
+        <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#4E6577">ONDE ESTÁ A LEITURA</div>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:10px">
+          <span style="display:block;width:16px;height:16px;border-radius:50%;background:{{zoneColor}}"></span>
+          <span style="font-size:19px;font-weight:900">{{zoneName}}</span>
+        </div>
+        <div style="margin-top:8px;font-size:13px;line-height:1.4;font-weight:600;color:#4E6577">{{zoneText}}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Linha 2: gráfico dinâmico + números -->
+  <div style="height:360px;display:flex;gap:16px">
+    <div style="width:1156px;height:360px;padding:18px 24px 14px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:28px;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:24px">
+        <div>
+          <div style="font-size:18px;font-weight:900">Evolução em tempo real</div>
+          <div style="font-size:13px;font-weight:600;color:#4E6577">Cada medição entra assim que chega. O eixo do tempo se ajusta à sessão inteira.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;font-size:12.5px;font-weight:800;color:#4E6577;white-space:nowrap">
+          <span style="display:flex;align-items:center;gap:6px"><span style="display:block;width:22px;height:4px;border-radius:2px;background:#0B7A6C"></span>leitura</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="display:block;width:22px;height:12px;border-radius:3px;background:#C9D2D8"></span>erro do sensor</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="display:block;width:22px;height:0;border-top:2px dashed #1D6A99"></span>ar livre (426)</span>
+        </div>
+      </div>
+
+      <div style="position:relative;margin-top:6px;width:1108px;height:290px">
+        <svg width="1108" height="270" viewBox="0 0 1108 270" style="position:absolute;left:0;top:0;font-family:Nunito,system-ui,sans-serif" role="img" aria-label="Gráfico em tempo real da concentração de CO₂ com a faixa de erro do sensor">
+          <rect x="64" y="142.3" width="1020" height="93.7" fill="#DCEFF8" fill-opacity=".7"/>
+          <rect x="64" y="126" width="1020" height="110" fill="none" stroke="#A9CBDD" stroke-width="1"/>
+          <g stroke="#E1ECF0" stroke-width="1">
+            <line x1="64" y1="16" x2="1084" y2="16"/>
+            <line x1="64" y1="55.6" x2="1084" y2="55.6"/>
+            <line x1="64" y1="95.2" x2="1084" y2="95.2"/>
+          </g>
+          <g stroke="#C5DAE6" stroke-width="1">
+            <line x1="64" y1="126" x2="1084" y2="126"/>
+            <line x1="64" y1="148" x2="1084" y2="148"/>
+            <line x1="64" y1="170" x2="1084" y2="170"/>
+            <line x1="64" y1="192" x2="1084" y2="192"/>
+            <line x1="64" y1="214" x2="1084" y2="214"/>
+            <line x1="64" y1="236" x2="1084" y2="236"/>
+          </g>
+          <g font-size="11.5" font-weight="800" fill="#4E6577" text-anchor="end">
+            <text x="56" y="20">5 000</text>
+            <text x="56" y="59.6">2 000</text>
+            <text x="56" y="99.2">1 000</text>
+            <text x="56" y="130">500</text>
+            <text x="56" y="152">400</text>
+            <text x="56" y="174">300</text>
+            <text x="56" y="196">200</text>
+            <text x="56" y="218">100</text>
+            <text x="56" y="240">0</text>
+          </g>
+          <text x="72" y="118" font-size="11.5" font-weight="800" fill="#4E6577">acima de 500 ppm a escala fica mais comprimida</text>
+          <text x="72" y="228" font-size="11.5" font-weight="800" fill="#1D6A99">abaixo do ar livre (426)</text>
+          <line x1="64" y1="142.3" x2="1084" y2="142.3" stroke="#1D6A99" stroke-width="1.8" stroke-dasharray="7 6"/>
+          <line data-b-x1="{{pumpX}}" y1="8" data-b-x2="{{pumpX}}" y2="236" stroke="#0B7A6C" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <text data-b-x="{{pumpTextX}}" y="26" font-size="12" font-weight="800" fill="#0B6A5D">{{pumpMark}}</text>
+          <path data-b-d="{{ribbon}}" fill="#8FA1AD" fill-opacity=".38"/>
+          <path data-b-d="{{line}}" fill="none" stroke="#0B7A6C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle class="dring" data-b-cx="{{nowX}}" data-b-cy="{{nowY}}" r="6" fill="#0B7A6C" fill-opacity=".5"/>
+          <circle data-b-cx="{{nowX}}" data-b-cy="{{nowY}}" r="6.5" fill="#FFFFFF" stroke="#0B7A6C" stroke-width="3.5"/>
+          <rect data-b-x="{{labelX}}" data-b-y="{{labelY}}" width="148" height="26" rx="13" fill="#12263A"/>
+          <text data-b-x="{{labelTextX}}" data-b-y="{{labelTextY}}" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">{{chartLabel}}</text>
+        </svg>
+        <div data-for="ticks" data-as="t" style="display:contents">
+          <div style="position:absolute;top:244px;left: {{t.x}}px;transform: {{t.tf}};font-size:11.5px;font-weight:800;color:#4E6577;white-space:nowrap">{{t.label}}</div>
+        </div>
+      </div>
+
+      <div style="position:relative;z-index:3;display:flex;align-items:center;gap:12px;margin-top:-10px">
+        <button style="height:32px;padding:0 14px;border-radius:16px;border:1.5px solid #B9CDD6;background:#FFFFFF;color:#12263A;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#12263A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+          Baixar CSV
+        </button>
+        <span style="font-size:12px;font-weight:700;color:#4E6577">{{csvText}}</span>
+      </div>
+    </div>
+
+    <div style="width:324px;height:360px;display:flex;flex-direction:column;gap:16px">
+      <div style="height:172px;padding:14px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:24px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+          <div style="padding:8px 12px;border-radius:14px;background:#F1F7F9"><div style="font-size:11px;font-weight:800;letter-spacing:.04em;color:#4E6577">TEMPO COM BOMBA</div><div style="margin-top:2px;font-size:20px;font-weight:900">{{timeText}}</div></div>
+          <div style="padding:8px 12px;border-radius:14px;background:#F1F7F9"><div style="font-size:11px;font-weight:800;letter-spacing:.04em;color:#4E6577">VELOCIDADE</div><div style="margin-top:2px;font-size:20px;font-weight:900;white-space:nowrap">{{rateText}}</div></div>
+          <div style="padding:8px 12px;border-radius:14px;background:#F1F7F9"><div style="font-size:11px;font-weight:800;letter-spacing:.04em;color:#4E6577">MÍNIMO</div><div style="margin-top:2px;font-size:20px;font-weight:900;white-space:nowrap">{{minText}}</div></div>
+          <div style="padding:8px 12px;border-radius:14px;background:#F1F7F9"><div style="font-size:11px;font-weight:800;letter-spacing:.04em;color:#4E6577">MÁXIMO</div><div style="margin-top:2px;font-size:20px;font-weight:900;white-space:nowrap">{{maxText}}</div></div>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:#4E6577">{{nText}}</div>
+      </div>
+      <div style="height:172px;padding:16px 20px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:24px">
+        <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#4E6577">ERRO DO SENSOR (MH-Z16)</div>
+        <div style="margin-top:6px;font-size:19px;font-weight:900">± (50 ppm + 5% da leitura)</div>
+        <div style="margin-top:6px;font-size:13px;line-height:1.4;font-weight:600;color:#4E6577">Por isso a leitura mostra uma faixa de valores, e o gráfico tem uma faixa cinza em volta da linha. Perto de 0 ppm, o erro de ±50 ppm pesa mais.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div>
+<div id="phone" style="display:none"><div id="phoneIn" style="width:390px">
+
+<div style="position:relative;width:390px;height:844px;background:#E8F0F3;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:#12263A;overflow:hidden">
+
+  <!-- Cabeçalho -->
+  <div style="position:absolute;left:16px;right:16px;top:12px;height:48px;display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <h1 style="margin:0;font-size:19px;line-height:1.15;font-weight:900;letter-spacing:-.01em">Estação de CO₂</h1>
+      <div style="font-size:12px;font-weight:700;color:#4E6577">{{statusLine}}</div>
+    </div>
+    <div style="height:34px;padding:0 12px;border-radius:17px;background:{{pumpPillBg}};color:{{pumpPillFg}};display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800">
+      <span style="position:relative;display:block;width:10px;height:10px;border-radius:50%;background:{{pumpPillFg}}"><span class="ring"></span></span>
+      {{pumpLabel}}
+    </div>
+  </div>
+
+  <!-- ===== Aba: Sistema ===== -->
+  <div data-if="isSys" style="display:contents">
+    <div style="position:absolute;left:16px;right:16px;top:70px;display:flex;flex-direction:column;gap:10px">
+
+      <!-- número + escala ampliada -->
+      <div style="height:156px;padding:10px 14px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:baseline;gap:6px">
+            <span style="font-size:46px;line-height:1;font-weight:900;letter-spacing:-.02em">{{ppmText}}</span>
+            <span style="font-size:17px;font-weight:800;color:#4E6577">ppm</span>
+          </div>
+          <div style="text-align:right">
+            <div style="display:inline-block;padding:3px 10px;border-radius:12px;background:#ECE9E1;font-size:14px;font-weight:900">{{errText}}</div>
+            <div style="margin-top:2px;font-size:11px;font-weight:700;color:#4E6577">erro do sensor</div>
+          </div>
+        </div>
+        <div style="position:relative;margin-top:6px;height:16px;font-size:10px;font-weight:800">
+          <div style="position:absolute;left:28%;bottom:0;width:1.5px;height:8px;background:#4E6577"></div>
+          <div style="position:absolute;right:72%;top:0;margin-right:5px;white-space:nowrap;color:#4E6577">280 · pré-industrial</div>
+          <div style="position:absolute;left:42.6%;bottom:0;width:1.5px;height:8px;background:#1D4F73"></div>
+          <div style="position:absolute;left:42.6%;top:0;margin-left:5px;white-space:nowrap;color:#1D4F73">426 · ar livre</div>
+        </div>
+        <div style="position:relative;margin-top:4px;height:26px">
+          <div style="position:absolute;left:0;top:0;width:100%;height:26px;border-radius:13px;overflow:hidden;display:flex;font-size:10px;font-weight:800">
+            <div style="width:42.6%;background:#17789F;color:#FFFFFF;display:flex;align-items:center;justify-content:center">abaixo do ar livre</div>
+            <div style="width:21.4%;background:#8FD0C0;color:#0B3B33;display:flex;align-items:center;justify-content:center">ar normal</div>
+            <div style="width:18%;background:#F3C25B;color:#4A3100;display:flex;align-items:center;justify-content:center">abafado</div>
+            <div style="width:18%;background:#E9693F;color:#2E0E03;display:flex;align-items:center;justify-content:center">muito CO₂</div>
+          </div>
+          <div style="position:absolute;top:-4px;left:{{errL}}%;width:{{errW}}%;height:34px;min-width:8px;border:2.5px solid #12263A;border-radius:8px;background:rgba(18,38,58,.16)"></div>
+          <div style="position:absolute;top:-6px;left:{{pct}}%;width:5px;height:38px;margin-left:-2.5px;border-radius:3px;background:#12263A;box-shadow:0 0 0 1.5px #FFFFFF"></div>
+        </div>
+        <div style="position:relative;margin-top:6px;height:14px;font-size:10px;font-weight:800;color:#4E6577">
+          <span style="position:absolute;left:0%">0</span>
+          <span style="position:absolute;left:10%;transform:translateX(-50%)">100</span>
+          <span style="position:absolute;left:20%;transform:translateX(-50%)">200</span>
+          <span style="position:absolute;left:30%;transform:translateX(-50%)">300</span>
+          <span style="position:absolute;left:40%;transform:translateX(-50%)">400</span>
+          <span style="position:absolute;left:50%;transform:translateX(-50%)">500</span>
+          <span style="position:absolute;left:64%;transform:translateX(-50%)">1k</span>
+          <span style="position:absolute;left:82%;transform:translateX(-50%)">2k</span>
+          <span style="position:absolute;right:0%">5k</span>
+        </div>
+      </div>
+
+      <!-- potes na vertical -->
+      <div style="position:relative;width:358px;height:456px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:22px;overflow:hidden">
+        <div style="position:relative;width:356px;height:448px;background-color:#F6FAFB;background-image:radial-gradient(#D5E4EA 1px, transparent 1.3px);background-size:20px 20px">
+
+          <svg width="356" height="448" viewBox="0 0 356 448" style="position:absolute;left:0;top:0;font-family:Nunito,system-ui,sans-serif" role="img" aria-label="Circuito de ar com os potes na vertical: bomba e sensor, borbulhador de KOH e filtro de perlon">
+            <defs>
+              <clipPath id="p1"><path d="M-14 9 L-14 32 Q-52 40 -52 64 L-52 100 Q-52 112 -40 112 L40 112 Q52 112 52 100 L52 64 Q52 40 14 32 L14 9 Z"/></clipPath>
+              <clipPath id="p2"><path d="M-14 9 L-14 32 C-42 42 -52 62 -52 82 C-52 102 -34 112 0 112 C34 112 52 102 52 82 C52 62 42 42 14 32 L14 9 Z"/></clipPath>
+              <clipPath id="p3"><path d="M-14 9 L-14 32 C-42 42 -52 62 -52 82 C-52 102 -34 112 0 112 C34 112 52 102 52 82 C52 62 42 42 14 32 L14 9 Z"/></clipPath>
+            </defs>
+
+            <!-- 1: câmara do sensor + bomba -->
+            <g transform="translate(118 38)">
+              <path d="M-14 9 L-14 32 Q-52 40 -52 64 L-52 100 Q-52 112 -40 112 L40 112 Q52 112 52 100 L52 64 Q52 40 14 32 L14 9 Z" fill="#FFFFFF" fill-opacity=".6"/>
+              <rect x="-52" y="9" width="104" height="103" fill="#E2552B" opacity="{{tint}}" clip-path="url(#p1)"/>
+              <g class="{{pumpCls}}">
+                <rect x="-6" y="70" width="30" height="40" rx="6" fill="#F4F6F7" stroke="#B8C4CC" stroke-width="1.5"/>
+                <path d="M-6 88 H24" stroke="#1E2A33" stroke-width="2"/>
+                <text x="9" y="102" text-anchor="middle" font-size="7.5" font-weight="800" fill="#4E6577">bomba</text>
+              </g>
+              <rect x="-48" y="82" width="36" height="22" rx="4" fill="#1E2A33"/>
+              <text x="-30" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">CO₂</text>
+              <circle class="blink" cx="-16" cy="86" r="1.8" fill="#3DDC97"/>
+              <rect class="sring" x="-48" y="82" width="36" height="22" rx="4" fill="none" stroke="#0B7A6C" stroke-width="1.6"/>
+              <path d="M-14 9 L-14 32 Q-52 40 -52 64 L-52 100 Q-52 112 -40 112 L40 112 Q52 112 52 100 L52 64 Q52 40 14 32 L14 9" fill="none" stroke="#9FB8C6" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="-19" y="0" width="38" height="14" rx="4" fill="#C9A06A" stroke="#A97F4B" stroke-width="1.2"/>
+            </g>
+
+            <!-- 2: borbulhador de KOH -->
+            <g transform="translate(118 180)">
+              <path d="M-14 9 L-14 32 C-42 42 -52 62 -52 82 C-52 102 -34 112 0 112 C34 112 52 102 52 82 C52 62 42 42 14 32 L14 9 Z" fill="#FFFFFF" fill-opacity=".6"/>
+              <g clip-path="url(#p2)">
+                <g class="{{waveCls}}">
+                  <path d="M-80 66 Q-70 61 -60 66 T-40 66 T-20 66 T0 66 T20 66 T40 66 T60 66 T80 66 T100 66 T120 66 L120 130 L-80 130 Z" fill="#1B9C8C" fill-opacity=".3" stroke="#12806F" stroke-width="2"/>
+                </g>
+                <ellipse cx="7" cy="102" rx="14" ry="7" fill="#3D6FD1" stroke="#2B4FA0" stroke-width="1.5"/>
+                <ellipse cx="3" cy="100" rx="5" ry="2.4" fill="#FFFFFF" fill-opacity=".45"/>
+              </g>
+              <path d="M-14 9 L-14 32 C-42 42 -52 62 -52 82 C-52 102 -34 112 0 112 C34 112 52 102 52 82 C52 62 42 42 14 32 L14 9" fill="none" stroke="#9FB8C6" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="-19" y="0" width="38" height="14" rx="4" fill="#C9A06A" stroke="#A97F4B" stroke-width="1.2"/>
+            </g>
+
+            <!-- 3: filtro de perlon -->
+            <g transform="translate(118 322)">
+              <path d="M-14 9 L-14 32 C-42 42 -52 62 -52 82 C-52 102 -34 112 0 112 C34 112 52 102 52 82 C52 62 42 42 14 32 L14 9 Z" fill="#FFFFFF" fill-opacity=".6"/>
+              <g clip-path="url(#p3)" fill="#FFFFFF" stroke="#CFDCE3" stroke-width="1.5">
+                <circle cx="0" cy="92" r="24"/>
+                <circle cx="-26" cy="88" r="18"/>
+                <circle cx="26" cy="88" r="19"/>
+                <circle cx="-12" cy="68" r="18"/>
+                <circle cx="14" cy="68" r="18"/>
+                <circle cx="0" cy="54" r="14"/>
+                <circle cx="-34" cy="70" r="12"/>
+                <circle cx="34" cy="70" r="12"/>
+                <circle cx="0" cy="78" r="22" stroke="none"/>
+                <path d="M-30 64 q8 -8 16 0 t16 0 M-22 92 q9 -8 18 0 M6 98 q8 -7 16 0 M14 66 q8 -7 14 0" fill="none" stroke="#C3D2DA" stroke-width="1.4" stroke-linecap="round"/>
+              </g>
+              <path d="M-14 9 L-14 32 C-42 42 -52 62 -52 82 C-52 102 -34 112 0 112 C34 112 52 102 52 82 C52 62 42 42 14 32 L14 9" fill="none" stroke="#9FB8C6" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="-19" y="0" width="38" height="14" rx="4" fill="#C9A06A" stroke="#A97F4B" stroke-width="1.2"/>
+            </g>
+
+            <!-- tubos -->
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M125 108 L125 36 Q125 26 135 26 L282 26 Q292 26 292 36 L292 158 Q292 168 282 168 L135 168 Q125 168 125 178 L125 272" stroke="#9DB6C4" stroke-width="8"/>
+              <path d="M111 196 L111 168 Q111 158 101 158 L40 158 Q30 158 30 168 L30 304 Q30 314 40 314 L101 314 Q111 314 111 324 L111 410" stroke="#9DB6C4" stroke-width="8"/>
+              <path d="M125 340 L125 312 Q125 302 135 302 L330 302 Q340 302 340 292 L340 24 Q340 14 330 14 L121 14 Q111 14 111 24 L111 92 Q111 102 101 102 L98 102 Q88 102 88 112 L88 120" stroke="#9DB6C4" stroke-width="8"/>
+              <path d="M125 108 L125 36 Q125 26 135 26 L282 26 Q292 26 292 36 L292 158 Q292 168 282 168 L135 168 Q125 168 125 178 L125 272" stroke="#EEF6F9" stroke-width="4.5"/>
+              <path d="M111 196 L111 168 Q111 158 101 158 L40 158 Q30 158 30 168 L30 304 Q30 314 40 314 L101 314 Q111 314 111 324 L111 410" stroke="#EEF6F9" stroke-width="4.5"/>
+              <path d="M125 340 L125 312 Q125 302 135 302 L330 302 Q340 302 340 292 L340 24 Q340 14 330 14 L121 14 Q111 14 111 24 L111 92 Q111 102 101 102 L98 102 Q88 102 88 112 L88 120" stroke="#EEF6F9" stroke-width="4.5"/>
+            </g>
+            <polygon points="214,26 207,22 207,30" fill="#6C8798"/>
+            <polygon points="292,108 288,101 296,101" fill="#6C8798"/>
+            <polygon points="70,158 77,154 77,162" fill="#6C8798"/>
+            <polygon points="30,236 26,229 34,229" fill="#6C8798"/>
+            <polygon points="340,160 336,167 344,167" fill="#6C8798"/>
+            <polygon points="230,14 237,10 237,18" fill="#6C8798"/>
+            <polygon points="236,302 229,298 229,306" fill="#6C8798"/>
+          </svg>
+
+          <div data-for="partList" data-as="p" style="display:contents">
+            <div class="p {{p.cls}}" style="animation-duration: {{p.dur}}s; animation-delay: {{p.delay}}s"><div class="co2" style="display: {{p.od}}"><i></i><b></b><i></i></div><div class="air" style="display: {{p.ad}}"></div></div>
+          </div>
+          <div data-for="chamberCo2" data-as="w" style="display:contents">
+            <div class="w" style="left: {{w.x}}px; top: {{w.y}}px; animation-duration: {{w.dur}}s; animation-delay: {{w.delay}}s"><div class="co2"><i></i><b></b><i></i></div></div>
+          </div>
+          <div data-for="chamberAir" data-as="w" style="display:contents">
+            <div class="w" style="left: {{w.x}}px; top: {{w.y}}px; animation-duration: {{w.dur}}s; animation-delay: {{w.delay}}s"><div class="air"></div></div>
+          </div>
+          <div data-for="bubbles" data-as="b" style="display:contents">
+            <div class="bub {{b.cls}}" style="left: {{b.x}}px; top: 266px; animation-delay: {{b.delay}}s"><i style="animation-delay: {{b.delay}}s"></i></div>
+          </div>
+          <div data-for="crystals" data-as="c" style="display:contents">
+            <div class="cr" style="left: {{c.x}}px; top: {{c.y}}px; animation-delay: {{c.delay}}s"></div>
+          </div>
+
+          <!-- legendas ao lado dos potes -->
+          <div style="position:absolute;left:176px;top:76px;width:106px"><div style="font-size:12px;line-height:1.2;font-weight:900">1 · Bomba e sensor</div><div style="margin-top:2px;font-size:10.5px;line-height:1.25;font-weight:700;color:#4E6577">puxa o ar e mede o CO₂</div></div>
+          <div style="position:absolute;left:176px;top:222px;width:106px"><div style="font-size:12px;line-height:1.2;font-weight:900">2 · Borbulhador de KOH</div><div style="margin-top:2px;font-size:10.5px;line-height:1.25;font-weight:700;color:#4E6577">o CO₂ vira sal dissolvido</div></div>
+          <div style="position:absolute;left:176px;top:364px;width:106px"><div style="font-size:12px;line-height:1.2;font-weight:900">3 · Filtro de perlon</div><div style="margin-top:2px;font-size:10.5px;line-height:1.25;font-weight:700;color:#4E6577">segura gotículas</div></div>
+
+          <div style="position:absolute;left:12px;top:430px;display:flex;align-items:center;gap:14px;font-size:10.5px;font-weight:800;color:#4E6577">
+            <span style="display:flex;align-items:center;gap:4px"><span class="co2"><i></i><b></b><i></i></span>CO₂</span>
+            <span style="display:flex;align-items:center;gap:4px"><span class="air"></span>ar limpo</span>
+            <span style="display:flex;align-items:center;gap:4px"><span style="display:block;width:6px;height:6px;border-radius:1px;background:#7C5CCB;transform:rotate(45deg)"></span>carbonato</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- equação -->
+      <div style="height:66px;padding:8px 10px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px">
+        <div style="display:flex;align-items:center;gap:6px;font-size:17px;font-weight:900;white-space:nowrap">
+          <span style="padding:3px 9px;border-radius:10px;background:#FDE6DD;color:#8A2D10">CO₂</span>
+          <span style="color:#4E6577">+</span>
+          <span style="padding:3px 9px;border-radius:10px;background:#D6F1EC;color:#0B5F53">2 KOH</span>
+          <span>→</span>
+          <span style="padding:3px 9px;border-radius:10px;background:#E8E0F8;color:#4B2E96">K₂CO₃</span>
+          <span style="color:#4E6577">+</span>
+          <span style="padding:3px 9px;border-radius:10px;background:#DCEBF6;color:#1D4F73">H₂O</span>
+        </div>
+        <div style="font-size:10.5px;font-weight:700;color:#4E6577">gás carbônico + hidróxido de potássio → carbonato (sal) + água</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Aba: Gráfico ===== -->
+  <div data-if="isChart" style="display:contents">
+    <div style="position:absolute;left:16px;right:16px;top:70px;display:flex;flex-direction:column;gap:10px">
+      <div style="height:392px;padding:14px 14px 10px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:22px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="font-size:16px;font-weight:900">Evolução em tempo real</div>
+          <div style="font-size:15px;font-weight:900">{{ppmText}} <span style="font-size:11px;color:#4E6577">ppm</span></div>
+        </div>
+        <div style="position:relative;margin-top:6px;width:328px;height:308px">
+          <svg width="328" height="290" viewBox="0 0 328 290" style="position:absolute;left:0;top:0;font-family:Nunito,system-ui,sans-serif" role="img" aria-label="Gráfico em tempo real do CO₂ com a faixa de erro do sensor">
+            <rect x="40" y="155.5" width="282" height="106.5" fill="#DCEFF8" fill-opacity=".7"/>
+            <rect x="40" y="137" width="282" height="125" fill="none" stroke="#A9CBDD" stroke-width="1"/>
+            <g stroke="#E1ECF0" stroke-width="1">
+              <line x1="40" y1="12" x2="322" y2="12"/>
+              <line x1="40" y1="57" x2="322" y2="57"/>
+              <line x1="40" y1="102" x2="322" y2="102"/>
+            </g>
+            <g stroke="#C5DAE6" stroke-width="1">
+              <line x1="40" y1="137" x2="322" y2="137"/>
+              <line x1="40" y1="162" x2="322" y2="162"/>
+              <line x1="40" y1="187" x2="322" y2="187"/>
+              <line x1="40" y1="212" x2="322" y2="212"/>
+              <line x1="40" y1="237" x2="322" y2="237"/>
+              <line x1="40" y1="262" x2="322" y2="262"/>
+            </g>
+            <g font-size="10" font-weight="800" fill="#4E6577" text-anchor="end">
+              <text x="36" y="16">5k</text>
+              <text x="36" y="61">2k</text>
+              <text x="36" y="106">1k</text>
+              <text x="36" y="141">500</text>
+              <text x="36" y="166">400</text>
+              <text x="36" y="191">300</text>
+              <text x="36" y="216">200</text>
+              <text x="36" y="241">100</text>
+              <text x="36" y="266">0</text>
+            </g>
+            <line x1="40" y1="155.5" x2="322" y2="155.5" stroke="#1D6A99" stroke-width="1.5" stroke-dasharray="6 5"/>
+            <text x="46" y="151" text-anchor="start" font-size="9.5" font-weight="800" fill="#1D6A99">ar livre 426</text>
+            <line data-b-x1="{{pumpX}}" y1="6" data-b-x2="{{pumpX}}" y2="262" stroke="#0B7A6C" stroke-width="1.3" stroke-dasharray="4 4"/>
+            <text data-b-x="{{pumpTextX}}" y="22" font-size="10" font-weight="800" fill="#0B6A5D">bomba liga</text>
+            <path data-b-d="{{ribbon}}" fill="#8FA1AD" fill-opacity=".4"/>
+            <path data-b-d="{{line}}" fill="none" stroke="#0B7A6C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle class="dring" data-b-cx="{{nowX}}" data-b-cy="{{nowY}}" r="5" fill="#0B7A6C" fill-opacity=".5"/>
+            <circle data-b-cx="{{nowX}}" data-b-cy="{{nowY}}" r="5.5" fill="#FFFFFF" stroke="#0B7A6C" stroke-width="3"/>
+            <rect data-b-x="{{labelX}}" data-b-y="{{labelY}}" width="126" height="22" rx="11" fill="#12263A"/>
+            <text data-b-x="{{labelTextX}}" data-b-y="{{labelTextY}}" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">{{chartLabel}}</text>
+          </svg>
+          <div data-for="ticks" data-as="t" style="display:contents">
+            <div style="position:absolute;top:268px;left: {{t.x}}px;transform: {{t.tf}};font-size:10px;font-weight:800;color:#4E6577;white-space:nowrap">{{t.label}}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:-6px;font-size:10.5px;font-weight:800;color:#4E6577">
+          <span style="display:flex;align-items:center;gap:5px"><span style="display:block;width:16px;height:3px;border-radius:2px;background:#0B7A6C"></span>leitura</span>
+          <span style="display:flex;align-items:center;gap:5px"><span style="display:block;width:16px;height:9px;border-radius:2px;background:#C9D2D8"></span>erro do sensor</span>
+          <span style="margin-left:auto">escala ampliada &lt; 500 ppm</span>
+        </div>
+      </div>
+
+      <div style="padding:12px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:22px;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+        <div style="padding:7px 12px;border-radius:14px;background:#F1F7F9"><div style="font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#4E6577">TEMPO COM BOMBA</div><div style="font-size:19px;font-weight:900">{{timeText}}</div></div>
+        <div style="padding:7px 12px;border-radius:14px;background:#F1F7F9"><div style="font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#4E6577">VELOCIDADE</div><div style="font-size:19px;font-weight:900">{{rateText}}</div></div>
+        <div style="padding:7px 12px;border-radius:14px;background:#F1F7F9"><div style="font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#4E6577">MÍNIMO</div><div style="font-size:19px;font-weight:900">{{minText}}</div></div>
+        <div style="padding:7px 12px;border-radius:14px;background:#F1F7F9"><div style="font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#4E6577">MÁXIMO</div><div style="font-size:19px;font-weight:900">{{maxText}}</div></div>
+      </div>
+
+      <div style="padding:10px 14px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <div style="font-size:11.5px;line-height:1.3;font-weight:700;color:#4E6577">Erro do sensor: ± (50 ppm + 5% da leitura)<br>{{csvText}}</div>
+        <button style="flex:none;height:34px;padding:0 12px;border-radius:17px;border:1.5px solid #B9CDD6;background:#FFFFFF;color:#12263A;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:5px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#12263A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+          Baixar CSV
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Aba: Referências ===== -->
+  <div data-if="isRef" style="display:contents">
+    <div style="position:absolute;left:16px;right:16px;top:70px;display:flex;flex-direction:column;gap:10px">
+      <div style="padding:14px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:22px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px;border-radius:13px;background:#12263A;color:#FFFFFF;font-size:13.5px;font-weight:900"><span>Seu kit agora</span><span>{{ppmText}} ppm</span></div>
+
+        <div style="margin-top:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#1D6A99">ATMOSFERA (AR LIVRE)</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #EAF1F4;font-size:12.5px;font-weight:700"><span>Antes da industrialização (≈1750)</span><span style="font-weight:900">≈ 280</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #EAF1F4;font-size:12.5px;font-weight:700"><span>Início das medições (1958)</span><span style="font-weight:900">≈ 315</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #EAF1F4;font-size:12.5px;font-weight:700"><span>Set/2026 (Mauna Loa)</span><span style="font-weight:900">426</span></div>
+
+        <div style="margin-top:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#0B6A5D">LUGARES (AR LIVRE)</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #EAF1F4;font-size:12.5px;font-weight:700"><span>Floresta Amazônica (dia e noite)</span><span style="font-weight:900;white-space:nowrap">≈ 400–480*</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #EAF1F4;font-size:12.5px;font-weight:700"><span>Cidades grandes, perto do trânsito</span><span style="font-weight:900;white-space:nowrap">≈ 450–550*</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #EAF1F4;font-size:12.5px;font-weight:700"><span>Salvador (sem estação oficial)</span><span style="font-weight:900">meça!</span></div>
+
+        <div style="margin-top:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#8A5A00">AMBIENTES FECHADOS</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #EAF1F4;font-size:12.5px;font-weight:700"><span>Sala de aula bem ventilada</span><span style="font-weight:900;white-space:nowrap">≈ 600–1&nbsp;000*</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #EAF1F4;font-size:12.5px;font-weight:700"><span>Sala lotada e fechada</span><span style="font-weight:900">&gt; 1&nbsp;500*</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #EAF1F4;font-size:12.5px;font-weight:700"><span>Limite de exposição (8 h, OSHA)</span><span style="font-weight:900">5&nbsp;000</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #EAF1F4;font-size:12.5px;font-weight:700"><span>Ar que você expira</span><span style="font-weight:900">≈ 40&nbsp;000</span></div>
+
+        <div style="margin-top:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#4B2E96">ESTE KIT</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #EAF1F4;font-size:12.5px;font-weight:700"><span>Teto do sensor (satura)</span><span style="font-weight:900">5&nbsp;000</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:12.5px;font-weight:700"><span>Meta: abaixo do ar livre</span><span style="font-weight:900">&lt; 426</span></div>
+
+        <div style="margin-top:6px;font-size:10.5px;line-height:1.3;font-weight:600;color:#4E6577">* Valores aproximados, só como ordem de grandeza. Atmosfera: NOAA GML, Mauna Loa.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== Aba: Sobre ===== -->
+  <div data-if="isAbout" style="display:contents">
+    <div style="position:absolute;left:16px;right:16px;top:70px;display:flex;flex-direction:column;gap:10px">
+      <a href="index.html#estacao" style="display:block;padding:14px 16px;background:#12263A;color:#fff;border-radius:22px;text-decoration:none;font-size:14px;font-weight:900;text-align:center">← Voltar ao Laboratório de Transição Energética</a>
+      <div style="padding:16px;background:#FFFFFF;border:1px solid #D3E2E8;border-radius:22px;font-size:13px;line-height:1.45;font-weight:700;color:#4E6577">
+        <div style="font-size:16px;font-weight:900;color:#12263A">Estação de captura de CO₂</div>
+        <div>Kit didático de descarbonização</div>
+        <div style="margin-top:10px"><span style="font-weight:900;color:#12263A">Criado por Angelo Gabriel dos Santos</span><br>PPGM / UFBA</div>
+        <div style="margin-top:10px">Tópicos Especiais em Engenharia I – PEI0047: Introdução à Transição Energética<br><span style="font-weight:900;color:#12263A">Profa. Alana Almeida</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de abas -->
+  <div style="position:absolute;left:0;right:0;bottom:0;height:68px;background:#FFFFFF;border-top:1px solid #D3E2E8;display:flex">
+    <button data-go="sys" aria-label="Sistema" style="flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:{{colSys}};font-size:12px;font-weight:800;cursor:pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v5l-5 9a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-9V3"/><path d="M7.5 15h9"/></svg>
+      Sistema
+    </button>
+    <button data-go="chart" aria-label="Gráfico" style="flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:{{colChart}};font-size:12px;font-weight:800;cursor:pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 8c3 0 3 8 6 8s3-4 6-4"/></svg>
+      Gráfico
+    </button>
+    <button data-go="ref" aria-label="Referências" style="flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:{{colRef}};font-size:12px;font-weight:800;cursor:pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 10v10"/></svg>
+      Referências
+    </button>
+    <button data-go="about" aria-label="Sobre" style="flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:{{colAbout}};font-size:12px;font-weight:800;cursor:pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="0.6" fill="currentColor"/></svg>
+      Sobre
+    </button>
+  </div>
+</div>
+</div></div>
+<script>
+(function () {
+'use strict';
+var DEMO = true;
+var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+var clock = function (t) { var d = new Date(t * 1000); return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); };
+
+// escala nao linear: 0-500 ppm ocupa metade da regua
+function pos(p) {
+  if (p <= 500) return 0.5 * p / 500;
+  if (p <= 1000) return 0.5 + 0.14 * (p - 500) / 500;
+  if (p <= 2000) return 0.64 + 0.18 * (p - 1000) / 1000;
+  return 0.82 + 0.18 * Math.min(p - 2000, 3000) / 3000;
+}
+
+// ---------------- estado ----------------
+var S = [];                       // medicoes: {t (s, relogio do aparelho), v (ppm), p (bomba 0/1)}
+var MAXS = 3600;
+var st = { pump: false, pf: 0, warm: 0, ok: true, online: false, seq: -1, tab: 'sys', clearT: 0, sig: '' };
+
+// ---------------- motor de modelos ({{campo}}) ----------------
+function get(o, path) {
+  var p = path.split('.');
+  for (var i = 0; i < p.length; i++) { if (o == null) return ''; o = o[p[i]]; }
+  return o == null ? '' : o;
+}
+function interp(tpl, vals, loc) {
+  return tpl.replace(/\{\{\s*([\w.]+)\s*\}\}/g, function (m, k) {
+    var r = loc ? get(loc, k) : '';
+    if (r === '' && !(loc && k.split('.')[0] in loc)) r = get(vals, k);
+    return r;
+  });
+}
+function compile(root) {
+  var binds = [];
+  (function walk(el) {
+    if (el.getAttribute('data-for')) {
+      var tpl = el.innerHTML;
+      el.innerHTML = '';
+      binds.push({ k: 'for', el: el, list: el.getAttribute('data-for'), as: el.getAttribute('data-as'), tpl: tpl, arr: null });
+      return;
+    }
+    if (el.getAttribute('data-if')) binds.push({ k: 'if', el: el, name: el.getAttribute('data-if'), last: null });
+    var attrs = Array.prototype.slice.call(el.attributes);
+    for (var i = 0; i < attrs.length; i++) {
+      if (attrs[i].value.indexOf('{{') >= 0) binds.push({ k: 'attr', el: el, name: attrs[i].name.replace(/^data-b-/, ''), tpl: attrs[i].value, last: null });
+    }
+    var kids = Array.prototype.slice.call(el.childNodes);
+    for (var j = 0; j < kids.length; j++) {
+      var n = kids[j];
+      if (n.nodeType === 3) { if (n.nodeValue.indexOf('{{') >= 0) binds.push({ k: 'text', n: n, tpl: n.nodeValue, last: null }); }
+      else if (n.nodeType === 1) walk(n);
+    }
+  })(root);
+  return binds;
+}
+function apply(binds, v) {
+  for (var i = 0; i < binds.length; i++) {
+    var b = binds[i];
+    if (b.k === 'attr') { var s = interp(b.tpl, v); if (s !== b.last) { b.last = s; b.el.setAttribute(b.name, s); } }
+    else if (b.k === 'text') { var t = interp(b.tpl, v); if (t !== b.last) { b.last = t; b.n.nodeValue = t; } }
+    else if (b.k === 'if') { var show = !!v[b.name]; if (show !== b.last) { b.last = show; b.el.style.display = show ? 'contents' : 'none'; } }
+    else if (b.k === 'for') {
+      var arr = v[b.list];
+      if (arr !== b.arr) {
+        b.arr = arr;
+        var html = '';
+        for (var q = 0; q < (arr || []).length; q++) { var loc = {}; loc[b.as] = arr[q]; html += interp(b.tpl, v, loc); }
+        b.el.innerHTML = html;
+      }
+    }
+  }
+}
+
+// ---------------- layouts ----------------
+function mkSlots(defs) {
+  var out = [];
+  defs.forEach(function (d, di) {
+    var rank = new Array(d.n);
+    for (var r = 0; r < d.n; r++) rank[(r * d.step) % d.n] = r;
+    for (var s = 0; s < d.n; s++) out.push({ path: di, cls: d.cls, dur: d.dur.toFixed(1), delay: (-(s / d.n) * d.dur).toFixed(2), rank: rank[s] });
+  });
+  return out;
+}
+var DK = {
+  id: 'desk',
+  slots: mkSlots([{ cls: 'pA', dur: 7, n: 20, step: 9 }, { cls: 'pB', dur: 4.8, n: 11, step: 4 }, { cls: 'pC', dur: 7.8, n: 11, step: 4 }]),
+  cnt: function (f) { return [Math.round(7 + 12 * f), Math.round(6 * f), Math.round(1.6 * f)]; },
+  co2: [[78, 292], [150, 268], [184, 300], [128, 296], [176, 340], [134, 350], [70, 392], [110, 396], [190, 372], [160, 378]],
+  co2k: function (f) { return Math.round(4 + 6 * f); }, co2d: [3.2, 0.7, 0.9],
+  air: [[96, 276], [168, 282], [84, 312], [200, 330], [146, 332], [100, 384], [172, 392], [132, 372]], aird: [3.6, 0.8, 0.7],
+  bx: [396, 404, 414, 400, 409, 420, 406], bd: 0.4,
+  cx: [364, 386, 452, 478, 498, 434], cy: [352, 360, 350, 358, 352, 356], cd: 0.83,
+  x0: 64, W: 1020, y0: 16, H: 220, maxPts: 320, nt: 6,
+  tf: ['translateX(0)', 'translateX(-50%)', 'translateX(-100%)'],
+  lab: { thr: 880, offL: 164, offR: 16, tx: 74, ty: 18, yo: 13, ymin: 4, ymax: 206 },
+  big: true
+};
+var PH = {
+  id: 'phone',
+  slots: mkSlots([{ cls: 'pA', dur: 5.2, n: 14, step: 5 }, { cls: 'pB', dur: 3.5, n: 7, step: 3 }, { cls: 'pC', dur: 7, n: 7, step: 3 }]),
+  cnt: function (f) { return [Math.round(4 + 10 * f), Math.round(4 * f), Math.round(1.2 * f)]; },
+  co2: [[74, 86], [98, 80], [146, 84], [154, 104], [84, 110], [152, 126], [160, 112]],
+  co2k: function (f) { return Math.round(3 + 4 * f); }, co2d: [3, 0.6, 0.8],
+  air: [[80, 92], [140, 92], [160, 92], [100, 114], [150, 138], [96, 136]], aird: [3.4, 0.7, 0.6],
+  bx: [114, 120, 127, 117, 123, 131, 121], bd: 0.35,
+  cx: [86, 100, 140, 152, 112, 128], cy: [250, 256, 252, 258, 254, 250], cd: 0.66,
+  x0: 40, W: 282, y0: 12, H: 250, maxPts: 160, nt: 4,
+  tf: ['translateX(-30%)', 'translateX(-50%)', 'translateX(-85%)'],
+  lab: { thr: 190, offL: 138, offR: 12, tx: 63, ty: 15, yo: 11, ymin: 2, ymax: 240 },
+  big: false
+};
+
+function zoneInfo(ppm) {
+  if (ppm >= 2000) return ['Muito CO₂', '#E9693F', ppm >= 4990 ? 'No teto do sensor (5 000 ppm): a concentração real pode ser ainda maior. É o que acontece logo depois de soprar no circuito.' : 'Concentração alta, como logo depois de soprar no circuito. A bomba e o KOH estão trabalhando para derrubar esse valor.'];
+  if (ppm >= 1000) return ['Ar abafado', '#F3C25B', 'Parecido com uma sala fechada e cheia de gente. O KOH ainda está capturando bastante CO₂.'];
+  if (ppm >= 426) return ['Ar normal de ambientes', '#8FD0C0', 'Nível comum em ambientes ventilados. Falta pouco para chegar abaixo do ar livre.'];
+  return ['Abaixo do ar livre', '#17789F', 'O ar da câmara tem menos CO₂ do que a atmosfera. Isso só é possível porque o circuito é fechado e o KOH está capturando.'];
+}
+
+function compute(L) {
+  var n = S.length;
+  var last = n ? S[n - 1] : { t: 0, v: 0, p: 0 };
+  var ppm = last.v, has = n > 0;
+  var pumpOn = st.pump;
+  var f = clamp((ppm - 130) / 4870, 0, 1);
+  var err = Math.round(50 + 0.05 * ppm), lo = Math.max(0, ppm - err), hi = ppm + err;
+  var pct = pos(ppm) * 100;
+
+  // particulas nos tubos: posicoes e tempos fixos; so troca CO2 <-> ar limpo
+  var cnt = L.cnt(f);
+  var pkey = (pumpOn ? 'on' : 'off') + cnt.join('-');
+  if (L.pkey !== pkey) {
+    L.pkey = pkey;
+    L.partList = pumpOn ? L.slots.map(function (s) {
+      var o = s.rank < cnt[s.path];
+      return { cls: s.cls, dur: s.dur, delay: s.delay, od: o ? 'flex' : 'none', ad: o ? 'none' : 'block' };
+    }) : [];
+  }
+  var k = L.co2k(f);
+  if (L.k !== k) {
+    L.k = k;
+    L.chCo2 = L.co2.slice(0, k).map(function (s, i) { return { x: s[0], y: s[1], dur: (L.co2d[0] + (i % 4) * L.co2d[1]).toFixed(1), delay: (-(i * L.co2d[2])).toFixed(1) }; });
+  }
+  if (!L.chAir) {
+    L.chAir = L.air.map(function (s, i) { return { x: s[0], y: s[1], dur: (L.aird[0] + (i % 3) * L.aird[1]).toFixed(1), delay: (-(i * L.aird[2])).toFixed(1) }; });
+    L.bub = L.bx.map(function (x, i) { return { x: x, cls: i % 2 ? 'r2' : '', delay: (-(i * L.bd)).toFixed(1) }; });
+    L.cry = L.cx.map(function (x, i) { return { x: x, y: L.cy[i], delay: (-(i * L.cd)).toFixed(2) }; });
+    L.none = [];
+  }
+
+  // grafico
+  var t0 = n ? S[0].t : 0;
+  var dom = Math.max(last.t - t0, 20);
+  var X = function (t) { return L.x0 + ((t - t0) / dom) * L.W; };
+  var Y = function (p) { return L.y0 + (1 - pos(p)) * L.H; };
+  var stride = Math.max(1, Math.ceil(n / L.maxPts));
+  var line = '', up = '', dn = '', pts = [], i;
+  for (i = 0; i < n; i += stride) pts.push(S[i]);
+  if (n && pts[pts.length - 1] !== S[n - 1]) pts.push(S[n - 1]);
+  for (i = 0; i < pts.length; i++) {
+    var q = pts[i], e = 50 + 0.05 * q.v, x = X(q.t).toFixed(1);
+    line += (i ? ' L' : 'M') + x + ' ' + Y(q.v).toFixed(1);
+    up += (i ? ' L' : 'M') + x + ' ' + Y(Math.min(5000, q.v + e)).toFixed(1);
+  }
+  for (i = pts.length - 1; i >= 0; i--) {
+    var q2 = pts[i], e2 = 50 + 0.05 * q2.v;
+    dn += ' L' + X(q2.t).toFixed(1) + ' ' + Y(Math.max(0, q2.v - e2)).toFixed(1);
+  }
+  if (!n) { line = 'M0 0'; up = 'M0 0'; dn = ''; }
+  var nowX = X(last.t), nowY = Y(ppm), lb = L.lab;
+  var labX = nowX > lb.thr ? nowX - lb.offL : nowX + lb.offR;
+  var labY = clamp(nowY - lb.yo, lb.ymin, lb.ymax);
+  var ticks = [];
+  for (i = 0; i < L.nt; i++) {
+    var tt = t0 + (dom * i) / (L.nt - 1);
+    ticks.push({ x: X(tt).toFixed(1), tf: i === 0 ? L.tf[0] : (i === L.nt - 1 ? L.tf[2] : L.tf[1]), label: clock(tt) });
+  }
+  // marca "bomba liga": ultima transicao desligada -> ligada dentro da sessao
+  var pumpX = '-50', pumpTextX = '-200';
+  if (n && last.p) {
+    var ix = n - 1;
+    while (ix > 0 && S[ix - 1].p) ix--;
+    if (ix > 0) { var px = X(S[ix].t), tw = L.big ? 78 : 58; pumpX = px.toFixed(1); pumpTextX = (px + tw + 8 > L.x0 + L.W ? px - tw - (L.big ? 7 : 5) : px + (L.big ? 7 : 5)).toFixed(1); }
+  }
+  var vmin = 5000, vmax = 0;
+  for (i = 0; i < n; i++) { if (S[i].v < vmin) vmin = S[i].v; if (S[i].v > vmax) vmax = S[i].v; }
+  if (!n) { vmin = 0; vmax = 0; }
+  var rateText = '—';
+  if (pumpOn && n > 4) {
+    var a = S[n - 4], dt = last.t - a.t;
+    if (dt > 0) { var r = Math.round((last.v - a.v) / dt); rateText = (r < 0 ? '−' : '+') + Math.abs(r) + ' ppm/s'; }
+  }
+  var zi = zoneInfo(ppm);
+  var big = L.big;
+
+  var status = 'Kit didático de descarbonização';
+  var wifi = 'Estacao-CO2 · 192.168.4.1';
+  if (!DEMO && !st.online) { status = wifi = 'Sem conexão com a estação'; }
+  else if (st.warm > 0) { status = wifi = 'Sensor aquecendo · ' + pad(Math.floor(st.warm / 60)) + ':' + pad(st.warm % 60); }
+  else if (!st.ok) { status = wifi = 'Sem leitura do sensor: confira a fiação'; }
+
+  return {
+    isSys: st.tab === 'sys', isChart: st.tab === 'chart', isRef: st.tab === 'ref', isAbout: st.tab === 'about',
+    colSys: st.tab === 'sys' ? '#0B7A6C' : '#4E6577', colChart: st.tab === 'chart' ? '#0B7A6C' : '#4E6577',
+    colRef: st.tab === 'ref' ? '#0B7A6C' : '#4E6577', colAbout: st.tab === 'about' ? '#0B7A6C' : '#4E6577',
+    ppmText: has ? fmt(ppm) : '—',
+    errText: has ? '± ' + err + (big ? ' ppm' : '') : '—',
+    rangeText: has ? 'valor real entre ' + fmt(lo) + ' e ' + fmt(hi) + ' ppm' : 'aguardando a primeira leitura',
+    pct: pct.toFixed(2),
+    errL: (pos(lo) * 100).toFixed(2),
+    errW: ((pos(Math.min(5000, hi)) - pos(lo)) * 100).toFixed(2),
+    pillTf: pct < 6 ? 'translateX(-10%)' : (pct > 94 ? 'translateX(-90%)' : 'translateX(-50%)'),
+    pillText: fmt(ppm) + ' ± ' + err + ' ppm',
+    zoneName: zi[0], zoneColor: zi[1], zoneText: zi[2],
+    tint: (0.04 + 0.22 * f).toFixed(3),
+    pumpOn: pumpOn,
+    pumpCls: pumpOn ? 'vib' : '', waveCls: pumpOn ? 'wave' : '',
+    pumpLabel: pumpOn ? 'Bomba ligada' : 'Bomba desligada',
+    pumpPillBg: pumpOn ? '#DDF3EF' : '#ECE9E1', pumpPillFg: pumpOn ? '#0B6A5D' : '#5A5348',
+    partList: L.partList, chamberCo2: L.chCo2, chamberAir: L.chAir,
+    bubbles: pumpOn ? L.bub : L.none, crystals: pumpOn ? L.cry : L.none,
+    timeText: pumpOn ? pad(Math.floor(st.pf / 60)) + ':' + pad(st.pf % 60) : '—',
+    rateText: rateText,
+    minText: fmt(vmin) + (big ? ' ppm' : ''), maxText: fmt(vmax) + (big ? ' ppm' : ''),
+    nText: n + ' medições nesta sessão · 1 por segundo',
+    line: line, ribbon: up + dn + ' Z',
+    nowX: nowX.toFixed(1), nowY: nowY.toFixed(1),
+    labelX: labX.toFixed(1), labelY: labY.toFixed(1),
+    labelTextX: (labX + lb.tx).toFixed(1), labelTextY: (labY + lb.ty).toFixed(1),
+    chartLabel: fmt(ppm) + ' ± ' + err + ' ppm',
+    pumpX: pumpX, pumpTextX: pumpTextX, pumpMark: 'bomba liga',
+    ticks: ticks,
+    csvText: 'data e hora, ppm e bomba \u00b7 ' + n + ' medições',
+    wifiText: wifi, statusLine: status
+  };
+}
+
+// ---------------- tela ----------------
+var isPhone = false;
+var deskEl, phoneEl, deskIn, phoneIn, phoneRoot;
+function fit() {
+  var w = window.innerWidth, h = window.innerHeight;
+  var ph = w < 720;
+  if (ph !== isPhone) { isPhone = ph; update(); }
+  deskEl.style.display = ph ? 'none' : 'block';
+  phoneEl.style.display = ph ? 'block' : 'none';
+  document.documentElement.style.overflow = ph ? 'hidden' : '';
+  if (ph) {
+    var s = Math.min(w / 390, h / 844);
+    var hh = Math.max(844, h / s);
+    phoneRoot.style.height = hh + 'px';
+    phoneIn.style.transform = 'scale(' + s + ')';
+    phoneEl.style.width = (390 * s) + 'px';
+    phoneEl.style.height = (hh * s) + 'px';
+    phoneEl.style.margin = '0 auto';
+  } else {
+    if (!window.__sd) window.__sd = clamp(w / 1560, 0.3, 1.6);
+    var sd = window.__sd;
+    deskIn.style.transform = 'scale(' + sd + ')';
+    deskEl.style.width = (1560 * sd) + 'px';
+    deskEl.style.height = (1730 * sd) + 'px';
+    deskEl.style.margin = '0 auto';
+  }
+}
+function update() {
+  var L = isPhone ? PH : DK;
+  apply(L.binds, compute(L));
+}
+
+// ---------------- dados ----------------
+function trim() { if (S.length > MAXS) S.splice(0, S.length - MAXS); }
+var api;
+if (DEMO) {
+  var dm = { seq: 0, v: 5000, pump: false, pf: 0, t: 0, h: [], koh: true, speed: 1 };
+  window.__dm = dm;
+  var rnd = function () { return (Math.random() - 0.5) * 8; };
+  var stepDemo = function () {
+    dm.seq++;
+    var dt = dm.speed;
+    if (dm.pump) {
+      var tau = dm.koh ? 22 : 125, alvo = dm.koh ? 110 : 2800;
+      dm.v += (alvo - dm.v) * (1 - Math.exp(-dt / tau)) + rnd();
+      dm.pf++;
+    } else dm.v += (dm.v > 600 ? -0.1 * dt : (580 - dm.v) * 0.05) + rnd() * 0.2;
+    dm.v = clamp(dm.v, 90, 5000);
+    dm.h.push((Math.round(dm.v)) | (dm.pump ? 0x8000 : 0));
+    if (dm.h.length > 3600) dm.h.shift();
+  };
+  for (var z = 0; z < 25; z++) stepDemo();
+  setInterval(stepDemo, 1000);
+  api = {
+    data: function () { return Promise.resolve({ seq: dm.seq, ppm: Math.round(dm.v), ok: true, left: 0, pump: dm.pump, pf: dm.pf }); },
+    hist: function () { return Promise.resolve({ seq: dm.seq, v: dm.h.slice() }); },
+    pump: function (on) { dm.pump = on; if (!on) dm.pf = 0; return Promise.resolve({ pump: dm.pump, pf: dm.pf }); }
+  };
+} else {
+  var J = function (u) { return fetch(u, { cache: 'no-store' }).then(function (r) { return r.json(); }); };
+  api = {
+    data: function () { return J('/data'); },
+    hist: function () { return J('/history'); },
+    pump: function (on) { return J('/pump?s=' + (on ? 1 : 0)); }
+  };
+}
+
+function loadHistory() {
+  return api.hist().then(function (d) {
+    var now = Date.now() / 1000, n = d.v.length, out = [];
+    for (var i = 0; i < n; i++) {
+      var t = now - (n - 1 - i);
+      if (t >= st.clearT) out.push({ t: t, v: d.v[i] & 0x7fff, p: (d.v[i] & 0x8000) ? 1 : 0 });
+    }
+    S = out;
+    st.seq = d.seq;
+    update();
+  });
+}
+function onData(d) {
+  st.online = true;
+  var sig = [d.pump, d.ok, d.left > 0, d.seq].join('|');
+  st.pump = !!d.pump; st.pf = d.pf || 0; st.warm = d.left || 0; st.ok = !!d.ok;
+  if (d.seq !== st.seq) {
+    var gap = st.seq >= 0 && d.seq - st.seq > 2;
+    st.seq = d.seq;
+    if (gap) { loadHistory(); return; }
+    if (d.ok) { S.push({ t: Date.now() / 1000, v: d.ppm, p: d.pump ? 1 : 0 }); trim(); }
+  }
+  if (sig !== st.sig) { st.sig = sig; update(); }
+}
+function poll() {
+  api.data().then(onData, function () { if (st.online) { st.online = false; update(); } }).then(function () { setTimeout(poll, st.online ? 250 : 1000); });
+}
+
+// ---------------- botoes ----------------
+function togglePump() {
+  api.pump(!st.pump).then(function (d) { st.pump = !!d.pump; st.pf = d.pf || 0; st.sig = ''; update(); });
+}
+function clearChart() {
+  st.clearT = Date.now() / 1000;
+  S = S.length ? [S[S.length - 1]] : [];
+  update();
+}
+function downloadCsv() {
+  var rows = ['horario,ppm,bomba'];
+  var dstr = function (t) { var x = new Date(t * 1000); return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()) + ' ' + clock(t); };
+  for (var i = 0; i < S.length; i++) rows.push(dstr(S[i].t) + ',' + S[i].v + ',' + (S[i].p ? 1 : 0));
+  var d = new Date();
+  var name = 'co2_' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '_' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + '.csv';
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + rows.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' }));
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+function init() {
+  deskEl = document.getElementById('desk'); phoneEl = document.getElementById('phone');
+  deskIn = document.getElementById('deskIn'); phoneIn = document.getElementById('phoneIn');
+  phoneRoot = phoneIn.firstElementChild;
+  DK.binds = compile(deskIn); PH.binds = compile(phoneIn);
+  var btns = document.querySelectorAll('button');
+  Array.prototype.forEach.call(btns, function (b) {
+    var tx = b.textContent;
+    if (tx.indexOf('Limpar') >= 0) b.addEventListener('click', clearChart);
+    else if (tx.indexOf('Ligar') >= 0) b.addEventListener('click', togglePump);
+    else if (tx.indexOf('CSV') >= 0) b.addEventListener('click', downloadCsv);
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-go]') : null;
+    if (t) { st.tab = t.getAttribute('data-go'); update(); }
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 150); });
+  fit();
+  update();
+  loadHistory().then(poll, function () { st.online = false; update(); setTimeout(function () { loadHistory().then(poll, poll); }, 1000); });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
+
+<style>
+#demoBar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px);padding:8px 12px;background:rgba(18,38,58,.94);color:#fff;border-radius:999px;font:700 13px/1 'Nunito',system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+#demoBar b{font-weight:900;color:#7fe0cf;margin-right:2px}
+#demoBar button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;background:#ffffff1f;color:#fff;font:800 13px/1 'Nunito',system-ui,sans-serif;white-space:nowrap}
+#demoBar.min{border-radius:999px;padding:6px}
+#demoBar.min>*:not(#dbToggle){display:none}
+
+#demoBar button:hover{background:#ffffff38}
+#demoBar button.on{background:#2DD4BF;color:#12263A}
+@media (max-width:719px){#demoBar{bottom:80px;max-width:calc(100vw - 16px)}#demoBar.min{left:auto;right:10px;transform:none;opacity:.92}}
+</style>
+<div id="demoBar"><button id="dbToggle">Demo ▾</button><b>MODO DEMONSTRAÇÃO</b>
+<button id="dbBlow">Soprar no circuito</button>
+<button id="dbSpeed">Velocidade 1×</button>
+<button id="dbReset">Reiniciar</button></div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var bar=$('demoBar'); 
+  $('dbToggle').onclick=function(){var m=bar.className.indexOf('min')>=0; bar.className=m?'':'min'; this.textContent=m?'Demo ▾':'Demo ▴';};
+  if(window.innerWidth<720){bar.className='min';$('dbToggle').textContent='Demo ▴';}
+  function dm(){return window.__dm}
+  $('dbBlow').onclick=function(){var d=dm();d.v=5000;};
+  $('dbSpeed').onclick=function(){var d=dm();d.speed=d.speed===1?4:1;this.textContent='Velocidade '+d.speed+'×';this.className=d.speed>1?'on':'';};
+  $('dbReset').onclick=function(){var d=dm();d.pump=false;d.pf=0;d.v=580;d.h.length=0;location.reload();};
+})();
+</script>
+</body></html>

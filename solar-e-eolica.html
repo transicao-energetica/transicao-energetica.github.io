@@ -1,0 +1,263 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel solar e eólica</title><link rel="stylesheet" href="fonts.css"><style>
+:root{--ink:#12263A;--mut:#4E6577;--line:#D3E2E8;--sun:#F5A524;--ir:#FF5A36;--teal:#0E8F7E;--navy:#1D4F73;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(160deg,#E8F0F3 0%,#D9E7EC 100%);background-attachment:fixed;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#vp{position:relative;overflow:visible}
+#stage{position:absolute;left:0;top:0;width:1440px;transform-origin:0 0;padding:20px 24px 10px;display:flex;flex-direction:column;gap:14px}
+button{font-family:inherit}
+/* cabeçalho */
+#hd{display:flex;align-items:center;justify-content:space-between;height:60px;flex:none}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:50px;height:50px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#FFE08A,#F5A524 55%,#E0701B);box-shadow:0 8px 20px rgba(245,165,36,.35);display:grid;place-items:center}
+.brand h1{white-space:nowrap;margin:0;font-size:29px;line-height:1;font-weight:900;letter-spacing:-.3px}
+.brand p{white-space:nowrap;margin:5px 0 0;font-size:13.5px;font-weight:700;color:var(--mut)}
+.logos{height:52px;padding:0 14px;background:#fff;border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;gap:12px}
+.logos i{width:1px;height:30px;background:var(--line)}
+.logos img{display:block;width:auto}
+.hbtns{display:flex;gap:8px}
+.btn{white-space:nowrap;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(18,38,58,.12)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+/* principal */
+#main{display:flex;gap:16px;flex:1;min-height:0}
+#sceneCard{position:relative;flex:1;border-radius:26px;overflow:hidden;box-shadow:0 14px 34px rgba(18,38,58,.22);background:#0b1f33;min-width:0}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;cursor:crosshair}
+.glass{background:rgba(9,24,40,.62);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:16px}
+#legend{position:absolute;left:14px;top:14px;display:flex;gap:8px}
+.pill{display:flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;user-select:none;transition:opacity .2s,background .2s}
+.pill .dot{width:11px;height:11px;border-radius:50%}
+.pill.off{opacity:.42}
+#gauge{position:absolute;right:14px;top:14px;width:250px;padding:12px 14px}
+#gauge h4,.lab{margin:0;font-size:11.5px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+#gauge h4{color:#BFD8E6;margin-bottom:9px}
+.grow{margin-top:8px}
+.grow .t{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:4px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:99px;width:50%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:470px;padding:11px 16px 10px}
+#cap .n{font-size:11px;font-weight:900;letter-spacing:1.3px;color:#8FE3D3;margin-bottom:3px}
+#cap p{margin:0;font-size:14px;line-height:1.35;font-weight:700;min-height:38px}
+#dots{display:flex;gap:7px;margin-top:8px}
+#dots i{width:26px;height:5px;border-radius:9px;background:rgba(255,255,255,.22);cursor:pointer;overflow:hidden;position:relative}
+#dots i.on{background:rgba(255,255,255,.28)}
+#dots i.on:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:#8FE3D3}
+#tip{position:absolute;pointer-events:none;z-index:5;max-width:250px;padding:9px 12px;font-size:12.5px;line-height:1.35;font-weight:700;opacity:0;transition:opacity .15s;transform:translate(14px,14px)}
+#tip b{display:block;font-size:13px;margin-bottom:2px;color:#8FE3D3}
+/* coluna lateral */
+#side{width:410px;display:flex;flex-direction:column;gap:14px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 20px;box-shadow:0 6px 18px rgba(18,38,58,.06)}
+.lab{color:var(--mut)}
+#c1{flex:none}
+.big{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.big .v{font-size:54px;line-height:1;font-weight:900;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.big .u{font-size:20px;font-weight:800;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:800;background:#EEF3F6;color:var(--mut);margin-left:auto}
+#rng{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:99px;outline:none;margin:14px 0 0;background:linear-gradient(90deg,#3E9BD3 0%,#8FD0B7 25%,#F4C35A 55%,#F08A4B 78%,#E2512F 100%);cursor:pointer}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35);transition:transform .12s}
+#rng::-webkit-slider-thumb:hover{transform:scale(1.12)}
+#rng::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35)}
+.marks{position:relative;height:30px;font-size:11.5px;font-weight:800;color:var(--mut)}
+.marks span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.marks span:before{content:"";position:absolute;left:50%;top:-5px;width:2px;height:6px;background:#9FB4BF;transform:translateX(-50%)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.ch{height:32px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;transition:all .15s}
+.ch small{font-weight:700;color:var(--mut);margin-left:5px;font-size:11.5px}
+.ch:hover{border-color:#9FB4BF;transform:translateY(-1px)}
+.ch.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ch.on small{color:#B9CCD6}
+.acts{display:flex;gap:10px;margin-top:12px}
+.act{flex:1;height:46px;border-radius:15px;border:0;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;color:#fff;transition:transform .12s,box-shadow .12s;box-shadow:0 8px 18px rgba(18,38,58,.16)}
+.act:hover{transform:translateY(-2px)}.act:active{transform:scale(.97)}
+.act.em{background:linear-gradient(135deg,#5B6B78,#2C3A47)}
+.act.pl{background:linear-gradient(135deg,#2EAA6B,#13805A)}
+.act svg{width:22px;height:22px}
+#c2{flex:1;min-height:0;display:flex;gap:6px}
+#thermo{flex:none;width:118px;height:100%;min-height:150px}
+#tr{flex:1;display:flex;flex-direction:column}
+.tnum{font-size:46px;font-weight:900;letter-spacing:-1.5px;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+.tnum small{font-size:22px;font-weight:800;color:var(--mut);margin-left:3px}
+.delta{margin-top:6px;font-size:15px;font-weight:800}
+.status{margin-top:8px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-weight:800;font-size:13px;line-height:1.25;transition:background .4s,color .4s}
+.status i{width:10px;height:10px;border-radius:50%;flex:none}
+.fact{margin-top:auto;font-size:11.5px;line-height:1.35;font-weight:700;color:var(--mut)}
+/* faixa de impactos */
+#strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:none}
+.im{display:flex;gap:14px;align-items:center;padding:13px 18px}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.ico svg{width:30px;height:30px}
+.im .tx{flex:1;min-width:0}
+.im .nm{font-size:12.5px;font-weight:900;color:var(--mut);letter-spacing:.2px}
+.im .vl{font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.im .ds{font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.25;margin-top:1px}
+.im .bar{background:#E7EEF2;margin-top:7px;height:7px}
+#ft{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);flex:none;padding:0 4px}
+/* modal */
+#modal{position:absolute;inset:0;z-index:20;background:rgba(10,26,42,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
+#modal.show{display:flex}
+#mbox{width:900px;background:#fff;border-radius:28px;padding:30px 34px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#mbox h2{margin:0 0 4px;font-size:28px;font-weight:900}
+#mbox .sub{color:var(--mut);font-weight:700;margin-bottom:18px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.st{background:#F2F7F9;border-radius:20px;padding:18px}
+.st .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;margin-bottom:10px}
+.st h3{margin:0 0 6px;font-size:17px;font-weight:900}
+.st p{margin:0;font-size:14px;line-height:1.45;font-weight:600;color:#2C4558}
+.mnote{margin-top:16px;padding:14px 18px;border-radius:16px;background:#FFF5E3;color:#6B4510;font-size:14px;font-weight:700;line-height:1.45}
+.mx{display:flex;justify-content:flex-end;margin-top:18px}
+.brand h1{font-size:26px!important}
+.btn{padding:0 11px!important;font-size:13px!important;gap:6px!important}.hbtns{gap:6px!important}.logos{zoom:.82;padding:0 10px!important;gap:9px!important}
+
+.card.pad0{padding:0}
+.sl{margin-top:12px}.sl .t{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:4px}.sl .t b{font-variant-numeric:tabular-nums}
+input[type=range].r{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;outline:none;background:#DCE8ED;cursor:pointer;display:block}
+input[type=range].r::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 3px 10px rgba(18,38,58,.3)}
+input[type=range].r::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--ink)}
+.seg{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sg{height:34px;padding:0 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;cursor:pointer;color:var(--ink);transition:all .15s}
+.sg:hover{border-color:#9FB4BF;transform:translateY(-1px)}.sg.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.h3{margin:0;font-size:15px;font-weight:900}
+.mut{color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.4}
+.ov{position:absolute;z-index:3}
+.kpi{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px;font-weight:800}
+.kpi:last-child{border-bottom:0}.kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.brand h1{font-size:26px!important}
+.btn{padding:0 11px!important;font-size:13px!important;gap:6px!important}.hbtns{gap:6px!important}.logos{zoom:.82;padding:0 10px!important;gap:9px!important}
+.tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:900;background:#EEF3F6;color:var(--mut)}
+#side{overflow:visible}
+.scroll{overflow:auto}
+#side{width:410px}</style></head><body>
+<div id="vp"><div id="stage">
+<div id="hd"><div class="brand"><a href="index.html#praticas" title="Voltar ao início" style="text-decoration:none"><div class="mark" style="background:radial-gradient(circle at 35% 30%,#FFE08A,#F5A524 55%,#E0701B)"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="6" fill="#fff"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M15 2v4M15 24v4M2 15h4M24 15h4M5.8 5.8l2.8 2.8M21.4 21.4l2.8 2.8M5.8 24.2l2.8-2.8M21.4 8.6l2.8-2.8"/></g></svg></div></a><div><h1>Painel solar e eólica</h1><p>Sol e vento virando eletricidade</p></div></div>
+
+<div class="hbtns"><a class="btn" href="index.html#praticas" title="Voltar ao menu" style="text-decoration:none"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Início</a><button class="btn" id="bPlay"><svg viewBox="0 0 20 20" fill="currentColor" id="icPlay"><rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/></svg><span id="tPlay">Pausar</span></button><button class="btn" id="bSpd"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6 5-6 5zM11 5l6 5-6 5z"/></svg><span id="tSpd">Vel. 1×</span></button><button class="btn" id="bRst"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v4h4"/></svg>Reiniciar</button><button class="btn dark" id="bHow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg>Como funciona</button></div></div>
+<div id="main"><div id="sceneCard"><canvas id="cv"></canvas><div class="ov glass" style="left:14px;top:14px;padding:9px 16px"><span class="lab" style="color:#BFD8E6">Hora do dia</span><div id="clk" style="font-size:34px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums">12:00</div></div><div id="tip" class="glass"></div></div><div id="side"><div class="card"><div class="lab">Clima e hora</div>
+<div class="sl"><div class="t"><span>Hora do dia</span><b id="lH">12:00</b></div><input type="range" class="r" id="sH" min="0" max="24" step=".1" value="12"></div>
+<div class="sl"><div class="t"><span>Nuvens</span><b id="lC">10 %</b></div><input type="range" class="r" id="sC" min="0" max="100" step="1" value="10"></div>
+<div class="sl"><div class="t"><span>Velocidade do vento</span><b id="lW">8 m/s</b></div><input type="range" class="r" id="sW" min="0" max="25" step=".5" value="8"></div>
+<div class="seg"><button class="sg on" id="bAuto" style="flex:1">Dia passando automático</button></div></div>
+<div class="card"><div class="lab">Tamanho do parque</div>
+<div class="sl"><div class="t"><span>Módulos solares (10 painéis)</span><b id="lP">400 painéis</b></div><input type="range" class="r" id="sP" min="50" max="1000" step="10" value="400"></div>
+<div class="sl"><div class="t"><span>Turbinas eólicas</span><b id="lT">3 turbinas</b></div><input type="range" class="r" id="sT" min="0" max="6" step="1" value="3"></div></div>
+<div class="card" style="flex:1;display:flex;flex-direction:column"><div class="lab">Potência ao longo do dia (kW)</div><canvas id="mini" style="width:100%;flex:1;min-height:100px;margin-top:6px"></canvas></div></div></div>
+<div id="strip"><div class="card im"><div class="ico" style="background:#FFF1D6"><svg viewBox="0 0 24 24" fill="none" stroke="#C98A0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><div class="tx"><div class="nm">Solar agora</div><div class="vl" id="v1">–</div><div class="ds">kW · cada módulo = 10 painéis (4 kW)</div><div class="bar"><b id="b1" style="background:#C98A0B"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#DDF0FA"><svg viewBox="0 0 24 24" fill="none" stroke="#2A8BC4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg></div><div class="tx"><div class="nm">Eólica agora</div><div class="vl" id="v2">–</div><div class="ds">kW · turbina de 2 MW (nominal)</div><div class="bar"><b id="b2" style="background:#2A8BC4"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#E3EEFB"><svg viewBox="0 0 24 24" fill="none" stroke="#1D4F73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div class="tx"><div class="nm">Casas atendidas</div><div class="vl" id="v3">–</div><div class="ds">famílias com consumo médio de 0,3 kW</div><div class="bar"><b id="b3" style="background:#1D4F73"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#DDF3E8"><svg viewBox="0 0 24 24" fill="none" stroke="#14A06A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-10 6-16 16-16 0 10-6 16-16 16zM5 21l8-8"/></svg></div><div class="tx"><div class="nm">CO₂ evitado no dia</div><div class="vl" id="v4">–</div><div class="ds">kg, comparado a uma usina a gás</div><div class="bar"><b id="b4" style="background:#14A06A"></b></div></div></div>
+</div>
+<div id="ft"><span><b style="color:#12263A">Criado por Angelo Gabriel dos Santos</b> · PPGM / UFBA · PEI0047 – Introdução à Transição Energética · Profa. Alana Almeida</span><span>Modelo simplificado. Fator da usina a gás: 0,4 kg CO₂/kWh.</span></div>
+<div id="modal"><div id="mbox"><h2>Como solar e eólica geram energia</h2><div class="sub">Sol e vento são fontes renováveis: não queimam combustível e não emitem CO₂ ao gerar eletricidade.</div><div class="steps"><div class="st"><div class="num" style="background:#F5A524">1</div><h3>Painel solar</h3><p>Células de silício convertem luz em corrente elétrica. A potência cai com nuvens e é zero à noite. Depende do ângulo do Sol.</p></div><div class="st"><div class="num" style="background:#2A8BC4">2</div><h3>Turbina eólica</h3><p>O vento gira as pás e um gerador produz energia. A potência cresce com o cubo da velocidade do vento: dobrar o vento rende 8 vezes mais.</p></div><div class="st"><div class="num" style="background:#14A06A">3</div><h3>Complementares</h3><p>Sol de dia e vento à noite se complementam. Por isso as redes combinam várias fontes e usam armazenamento.</p></div></div><div class="mnote">Como usar: mexa na hora, nas nuvens e no vento. Aumente painéis e turbinas e veja a potência e as casas atendidas. Passe o mouse nos equipamentos para ver detalhes.</div><div class="mx"><button class="btn dark" id="mClose">Entendi, vamos explorar</button></div></div></div>
+</div></div>
+<script>window.__WARM=0;
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var vp=$('vp'),stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');
+var rand=Math.random,PI=Math.PI,sin=Math.sin,cos=Math.cos,TAU=PI*2;
+var clamp=function(v,a,b){return v<a?a:v>b?b:v};
+var lerp=function(a,b,t){return a+(b-a)*t};
+var fmt=function(v,d){return (+v).toFixed(d==null?1:d).replace('.',',')};
+var fmtI=function(v){return Math.round(v).toLocaleString('pt-BR')};
+var mix=function(a,b,t){return [lerp(a[0],b[0],t)|0,lerp(a[1],b[1],t)|0,lerp(a[2],b[2],t)|0]};
+var rgb=function(c,a){return a==null?'rgb('+c[0]+','+c[1]+','+c[2]+')':'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'};
+var ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+var SD=1,H=800,cw=0,ch=0,time=0,speed=1,paused=false;
+function layout(){var w=document.documentElement.clientWidth||innerWidth;SD=clamp(w/1440,0.4,2.4);H=Math.max(790,Math.round(innerHeight/SD));stage.style.height=H+'px';stage.style.transform='scale('+SD+')';center();}
+function center(){var w=document.documentElement.clientWidth||innerWidth,sw=1440*SD,sh=H*SD;vp.style.width=Math.max(w,sw)+'px';vp.style.height=Math.max(innerHeight,sh)+'px';stage.style.left=Math.max(0,(w-sw)/2)+'px';stage.style.top=Math.max(0,(innerHeight-sh)/2)+'px';}
+layout();layout();
+function sizeCanvas(){cw=cv.clientWidth;ch=cv.clientHeight;var k=SD*(window.devicePixelRatio||1);cv.width=Math.round(cw*k);cv.height=Math.round(ch*k);ctx.setTransform(k,0,0,k,0,0);if(typeof iResize==='function')iResize();}
+function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*cw,(e.clientY-r.top)/r.height*ch];}
+var tip=$('tip');
+function showTip(t,d,x,y){tip.innerHTML='<b>'+t+'</b>'+d;tip.style.left=Math.min(x,cw-270)+'px';tip.style.top=Math.min(y,ch-110)+'px';tip.style.opacity=1;}
+function hideTip(){tip.style.opacity=0;}
+function setStrip(i,txt,pct){$('v'+i).textContent=txt;$('b'+i).style.width=clamp(pct,0,100)+'%';}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function bindSeg(id,cb){var el=$(id);Array.prototype.forEach.call(el.children,function(b){b.onclick=function(){Array.prototype.forEach.call(el.children,function(x){x.classList.remove('on')});b.classList.add('on');cb(b.dataset.v);};});}
+function bindRange(id,lab,f,cb){var el=$(id);function up(){var v=+el.value;if(lab)$(lab).textContent=f(v);cb(v);}el.addEventListener('input',up);up();return el;}
+
+
+var hour=12,cloud=.1,wind=8,NP=400,NT=3,auto=true,rot=0,hist=[],PH=[],clouds=[],birds=[],cumKWh=0,Pcur=[0,0];
+var mini=$('mini'),mctx=mini.getContext('2d');
+bindRange('sH','lH',function(v){return Math.floor(v)+':'+('0'+Math.floor((v%1)*60)).slice(-2)},function(v){hour=v;});
+$('sH').addEventListener('input',function(){auto=false;$('bAuto').classList.remove('on');});
+bindRange('sC','lC',function(v){return v+' %'},function(v){cloud=v/100;});
+bindRange('sW','lW',function(v){return fmt(v)+' m/s'},function(v){wind=v;});
+bindRange('sP','lP',function(v){return v+' módulos'},function(v){NP=v;});
+bindRange('sT','lT',function(v){return v+(v==1?' turbina':' turbinas')},function(v){NT=v;});
+$('bAuto').onclick=function(){auto=!auto;this.classList.toggle('on',auto);};
+function iReset(){hour=12;auto=true;$('bAuto').classList.add('on');$('sH').value=12;cumKWh=0;}
+function sunEl(hh){var a=(hh-6)/12*PI;return a;}
+function solarP(hh,cl){var a=(hh-6)/12*PI;if(a<=0||a>=PI)return 0;return NP*4*sin(a)*(1-.82*cl)*.9;}
+function windP(v){if(v<3)return 0;if(v>=25)return 0;if(v>=12)return NT*2000;var x=(v-3)/9;return NT*2000*x*x*x;}
+function iResize(){mini.width=mini.clientWidth*2;mini.height=mini.clientHeight*2;for(var i=0;i<5;i++)clouds[i]={x:rand()*cw,y:60+rand()*110,s:.6+rand()*.8};}
+function iUpdate(dt){if(auto){hour=(hour+dt*.35)%24;$('sH').value=hour;$('lH').textContent=Math.floor(hour)+':'+('0'+Math.floor((hour%1)*60)).slice(-2);}
+ rot+=dt*wind*.45;for(var i=0;i<clouds.length;i++){clouds[i].x+=dt*(6+wind*1.6);if(clouds[i].x>cw+200)clouds[i].x=-220;}
+ var s=solarP(hour,cloud),w=windP(wind);Pcur=[s,w];cumKWh+=(s+w)*dt*.35/1;
+ if(rand()<dt*wind*.5)PH.push({x:-10,y:ch*.25+rand()*ch*.4,v:80+wind*14,l:1});for(i=PH.length-1;i>=0;i--){PH[i].x+=PH[i].v*dt;if(PH[i].x>cw+20)PH.splice(i,1);}
+ hist.length=0;}
+function P(hh){return [solarP(hh,cloud),windP(wind)];}
+function turbine(x,y,H,s,r){ctx.strokeStyle='#EDF4F8';ctx.lineWidth=5*s;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-H);ctx.stroke();ctx.save();ctx.translate(x,y-H);ctx.rotate(r);ctx.lineWidth=4*s;for(var i=0;i<3;i++){ctx.rotate(TAU/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-H*.5);ctx.stroke();}ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,5*s,0,TAU);ctx.fill();ctx.restore();}
+function iDraw(){
+ var w=cw,h=ch,gy=h*.78,a=(hour-6)/12*PI,day=clamp(sin(a)*2.2+.15,0,1);
+ var top=mix([6,12,30],[60,130,200],day),bot=mix([20,30,60],[170,215,240],day);if(day>0&&day<.5&&true){bot=mix(bot,[250,150,90],(1-day*2)*.7*(sin(a)>0?1:0));}
+ var g=ctx.createLinearGradient(0,0,0,gy);g.addColorStop(0,rgb(top));g.addColorStop(1,rgb(bot));ctx.fillStyle=g;ctx.fillRect(0,0,w,gy+2);
+ if(day<.6){ctx.fillStyle='rgba(255,255,255,'+(1-day/.6)*.8+')';for(var i=0;i<60;i++){ctx.fillRect((i*137.5)%w,(i*71)%(gy*.6),1.6,1.6);}}
+ // sol / lua
+ var sx=w*.12+(w*.76)*((hour-6)/12),sy=gy-sin(a)*(gy-70)*.95;if(hour>=5.5&&hour<=18.5){var sg=ctx.createRadialGradient(sx,sy,6,sx,sy,100);sg.addColorStop(0,'rgba(255,220,100,.7)');sg.addColorStop(1,'rgba(255,220,100,0)');ctx.fillStyle=sg;ctx.fillRect(sx-110,sy-110,220,220);ctx.fillStyle='#FFD24A';ctx.beginPath();ctx.arc(sx,sy,24,0,TAU);ctx.fill();}else{var mx=w*.5+((hour+6)%12/12-.5)*w*.7,my=90;ctx.fillStyle='#EAF0F5';ctx.beginPath();ctx.arc(mx,my,18,0,TAU);ctx.fill();ctx.fillStyle=rgb(top);ctx.beginPath();ctx.arc(mx+7,my-4,16,0,TAU);ctx.fill();}
+ // nuvens
+ for(i=0;i<clouds.length;i++){var c=clouds[i],al=cloud*.95;if(al<.05)continue;ctx.fillStyle='rgba('+(day>.5?255:120)+','+(day>.5?255:130)+','+(day>.5?255:150)+','+al+')';for(var k=0;k<5;k++){ctx.beginPath();ctx.arc(c.x+k*28*c.s,c.y+(k%2?-8:0)*c.s,(26+(k%3)*8)*c.s,0,TAU);ctx.fill();}}
+ // vento
+ ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;ctx.lineCap='round';for(i=0;i<PH.length;i++){var p=PH[i];ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo(p.x+18,p.y-5,p.x+36,p.y);ctx.stroke();}
+ // montanhas e terra
+ ctx.fillStyle=rgb(mix([14,26,40],[70,120,130],day),.8);ctx.beginPath();ctx.moveTo(0,gy);for(i=0;i<=30;i++)ctx.lineTo(i/30*w,gy-28-26*sin(i*.5+1)-14*sin(i*1.3));ctx.lineTo(w,gy);ctx.fill();
+ g=ctx.createLinearGradient(0,gy,0,h);g.addColorStop(0,rgb(mix([14,40,34],[60,150,90],day)));g.addColorStop(1,rgb(mix([8,22,22],[24,90,60],day)));ctx.fillStyle=g;ctx.fillRect(0,gy,w,h-gy);
+ // paineis
+ var rows=3,cols=Math.min(12,Math.ceil(NP/(rows*40))*1),show=Math.round(NP/1000*rows*cols);var px0=w*.07,pw=w*.4,pw1=pw/cols,sunAng=clamp(.45+.5*cos(a),.3,1);var shown=Math.max(1,Math.round(NP/1000*rows*12));var n=0;
+ for(var r=0;r<rows;r++)for(var cc=0;cc<12;cc++){n++;if(n>shown)break;var x0=px0+cc*(w*.5/12)+r*0,y0=gy+10+r*40;ctx.save();ctx.translate(x0,y0);ctx.transform(1,0,-.35,1,0,0);
+  var sh=day*(1-cloud*.6);var gp=ctx.createLinearGradient(0,0,36,22);gp.addColorStop(0,rgb(mix([20,30,60],[60,110,190],sh)));gp.addColorStop(1,rgb(mix([14,20,40],[30,70,150],sh)));ctx.fillStyle=gp;ctx.fillRect(0,0,38,25);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1;ctx.strokeRect(0,0,38,25);ctx.beginPath();ctx.moveTo(12.7,0);ctx.lineTo(12.7,25);ctx.moveTo(25.4,0);ctx.lineTo(25.4,25);ctx.moveTo(0,12.5);ctx.lineTo(38,12.5);ctx.stroke();
+  if(solarP(hour,cloud)>1){ctx.fillStyle='rgba(255,255,255,'+(.12+.2*sin(time*3+n))*(1-cloud)+')';ctx.fillRect(0,0,38,25);}ctx.restore();}
+ // turbinas
+ var tx=[.58,.66,.74,.82,.9,.96];for(i=0;i<NT;i++){var ts=1-.08*i;turbine(w*tx[i],gy+8,110*ts+10,ts,rot*(1-.05*i)+i);}
+ if(wind<3&&NT>0){ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='800 12px Nunito,system-ui,sans-serif';ctx.fillText('vento fraco: turbinas paradas',w*.58,gy+30);}
+ // fios
+ var tot=Pcur[0]+Pcur[1];ctx.fillStyle='rgba(8,22,38,.75)';rr(ctx,w*.44,h-48,w*.12,32,12);ctx.fill();ctx.fillStyle='#8FE3D3';ctx.font='900 15px Nunito,system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(fmtI(tot)+' kW',w*.5,h-27);ctx.textAlign='left';
+ // minigrafico
+ var m=mctx,mw=mini.width,mh=mini.height;m.clearRect(0,0,mw,mh);var maxP=Math.max(400,NP*4*.9+NT*2000+50),pad=6;function XX(hh){return pad+hh/24*(mw-2*pad)}function YY(v){return mh-26-v/maxP*(mh-40)}
+ m.font='700 20px Nunito,system-ui,sans-serif';m.fillStyle='#8AA0AE';[0,6,12,18,24].forEach(function(t){m.fillText(t+'h',XX(t)-(t==24?30:t?10:0),mh-4)});
+ function curve(f,col,fill){m.beginPath();for(var t=0;t<=24;t+=.25){var v=f(t);if(t)m.lineTo(XX(t),YY(v));else m.moveTo(XX(t),YY(v));}m.strokeStyle=col;m.lineWidth=4;m.stroke();if(fill){m.lineTo(XX(24),YY(0));m.lineTo(XX(0),YY(0));m.fillStyle=fill;m.fill();}}
+ curve(function(t){return solarP(t,cloud)},'#F5A524','rgba(245,165,36,.18)');curve(function(t){return windP(wind)},'#2A8BC4','rgba(42,139,196,.1)');
+ m.strokeStyle='#12263A';m.lineWidth=3;m.beginPath();m.moveTo(XX(hour),8);m.lineTo(XX(hour),mh-24);m.stroke();m.fillStyle='#12263A';m.beginPath();m.arc(XX(hour),YY(solarP(hour,cloud)+windP(wind)>0?Pcur[0]:0),7,0,TAU);m.fill();
+}
+function iUi(){var hh=Math.floor(hour),mm=Math.floor((hour%1)*60);$('clk').textContent=('0'+hh).slice(-2)+':'+('0'+mm).slice(-2);
+ var maxS=NP*4*.9,maxW=Math.max(1,NT*2000);setStrip(1,fmtI(Pcur[0])+' kW',Pcur[0]/Math.max(1,maxS)*100);setStrip(2,fmtI(Pcur[1])+' kW',Pcur[1]/maxW*100);
+ var tot=Pcur[0]+Pcur[1];setStrip(3,fmtI(tot/.3),Math.min(100,tot/(maxS+maxW)*100));
+ var day=0;for(var t=0;t<24;t+=.25){var p=P(t);day+=(p[0]+p[1])*.25;}setStrip(4,fmtI(day*.4)+' kg',Math.min(100,day*.4/20000*100));}
+cv.addEventListener('pointermove',function(e){var p=pos(e),x=p[0],y=p[1],gy=ch*.78;
+ if(y>gy&&y<gy+110&&x<w2(.5)&&x>cw*.06)showTip('Painéis solares',NP+' módulos agora geram '+fmtI(Pcur[0])+' kW. Cada módulo (10 painéis) rende ~4 kWp; nuvens reduzem a luz que chega às células.',x,y);
+ else if(x>cw*.56&&y>gy-140&&y<gy+10)showTip('Turbina eólica',NT+' turbinas geram '+fmtI(Pcur[1])+' kW. A potência varia com o cubo do vento (v³).',x,y);
+ else if(Math.hypot(x-(cw*.12+cw*.76*((hour-6)/12)),y-(gy-sin((hour-6)/12*PI)*(gy-70)*.95))<40&&hour>5.5&&hour<18.5)showTip('Sol','A potência solar segue o ângulo do Sol: é máxima ao meio-dia e zero à noite.',x,y);else hideTip();});
+function w2(f){return cw*f}
+cv.addEventListener('pointerleave',hideTip);
+
+
+sizeCanvas();
+if(typeof iInit==='function')iInit();
+$('bPlay').onclick=function(){paused=!paused;$('tPlay').textContent=paused?'Retomar':'Pausar';$('icPlay').innerHTML=paused?'<path d="M5 3l12 7-12 7z"/>':'<rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/>';};
+$('bSpd').onclick=function(){speed=speed===1?2:speed===2?4:1;$('tSpd').textContent='Vel. '+speed+'×';};
+$('bRst').onclick=function(){speed=1;$('tSpd').textContent='Vel. 1×';if(typeof iReset==='function')iReset();};
+$('bHow').onclick=function(){$('modal').className='show';};
+$('mClose').onclick=function(){$('modal').className='';};
+$('modal').onclick=function(e){if(e.target===this)this.className='';};
+window.addEventListener('resize',function(){center();sizeCanvas();});
+var last=performance.now(),uiT=0;
+if(typeof iUpdate==='function'){for(var w0=0;w0<(window.__WARM||0);w0++)iUpdate(.05);}
+function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!paused){var d2=dt*speed,n=Math.ceil(d2/.034),h2=d2/n;for(var s=0;s<n;s++){time+=h2;if(typeof iUpdate==='function')iUpdate(h2);}}
+ if(typeof iDraw==='function')iDraw();
+ uiT-=dt;if(uiT<=0){uiT=.05;if(typeof iUi==='function')iUi(dt);}
+ requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+window.__dbg=window.__dbg||{};window.__step=function(n){for(var i=0;i<n;i++){time+=.05;if(typeof iUpdate==='function')iUpdate(.05);}};
+})();
+</script></body></html>

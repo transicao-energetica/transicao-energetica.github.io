@@ -1,0 +1,244 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matriz elétrica</title><link rel="stylesheet" href="fonts.css"><style>
+:root{--ink:#12263A;--mut:#4E6577;--line:#D3E2E8;--sun:#F5A524;--ir:#FF5A36;--teal:#0E8F7E;--navy:#1D4F73;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(160deg,#E8F0F3 0%,#D9E7EC 100%);background-attachment:fixed;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#vp{position:relative;overflow:visible}
+#stage{position:absolute;left:0;top:0;width:1440px;transform-origin:0 0;padding:20px 24px 10px;display:flex;flex-direction:column;gap:14px}
+button{font-family:inherit}
+/* cabeçalho */
+#hd{display:flex;align-items:center;justify-content:space-between;height:60px;flex:none}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:50px;height:50px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#FFE08A,#F5A524 55%,#E0701B);box-shadow:0 8px 20px rgba(245,165,36,.35);display:grid;place-items:center}
+.brand h1{white-space:nowrap;margin:0;font-size:29px;line-height:1;font-weight:900;letter-spacing:-.3px}
+.brand p{white-space:nowrap;margin:5px 0 0;font-size:13.5px;font-weight:700;color:var(--mut)}
+.logos{height:52px;padding:0 14px;background:#fff;border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;gap:12px}
+.logos i{width:1px;height:30px;background:var(--line)}
+.logos img{display:block;width:auto}
+.hbtns{display:flex;gap:8px}
+.btn{white-space:nowrap;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(18,38,58,.12)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+/* principal */
+#main{display:flex;gap:16px;flex:1;min-height:0}
+#sceneCard{position:relative;flex:1;border-radius:26px;overflow:hidden;box-shadow:0 14px 34px rgba(18,38,58,.22);background:#0b1f33;min-width:0}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;cursor:crosshair}
+.glass{background:rgba(9,24,40,.62);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:16px}
+#legend{position:absolute;left:14px;top:14px;display:flex;gap:8px}
+.pill{display:flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;user-select:none;transition:opacity .2s,background .2s}
+.pill .dot{width:11px;height:11px;border-radius:50%}
+.pill.off{opacity:.42}
+#gauge{position:absolute;right:14px;top:14px;width:250px;padding:12px 14px}
+#gauge h4,.lab{margin:0;font-size:11.5px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+#gauge h4{color:#BFD8E6;margin-bottom:9px}
+.grow{margin-top:8px}
+.grow .t{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:4px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:99px;width:50%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:470px;padding:11px 16px 10px}
+#cap .n{font-size:11px;font-weight:900;letter-spacing:1.3px;color:#8FE3D3;margin-bottom:3px}
+#cap p{margin:0;font-size:14px;line-height:1.35;font-weight:700;min-height:38px}
+#dots{display:flex;gap:7px;margin-top:8px}
+#dots i{width:26px;height:5px;border-radius:9px;background:rgba(255,255,255,.22);cursor:pointer;overflow:hidden;position:relative}
+#dots i.on{background:rgba(255,255,255,.28)}
+#dots i.on:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:#8FE3D3}
+#tip{position:absolute;pointer-events:none;z-index:5;max-width:250px;padding:9px 12px;font-size:12.5px;line-height:1.35;font-weight:700;opacity:0;transition:opacity .15s;transform:translate(14px,14px)}
+#tip b{display:block;font-size:13px;margin-bottom:2px;color:#8FE3D3}
+/* coluna lateral */
+#side{width:410px;display:flex;flex-direction:column;gap:14px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 20px;box-shadow:0 6px 18px rgba(18,38,58,.06)}
+.lab{color:var(--mut)}
+#c1{flex:none}
+.big{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.big .v{font-size:54px;line-height:1;font-weight:900;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.big .u{font-size:20px;font-weight:800;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:800;background:#EEF3F6;color:var(--mut);margin-left:auto}
+#rng{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:99px;outline:none;margin:14px 0 0;background:linear-gradient(90deg,#3E9BD3 0%,#8FD0B7 25%,#F4C35A 55%,#F08A4B 78%,#E2512F 100%);cursor:pointer}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35);transition:transform .12s}
+#rng::-webkit-slider-thumb:hover{transform:scale(1.12)}
+#rng::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35)}
+.marks{position:relative;height:30px;font-size:11.5px;font-weight:800;color:var(--mut)}
+.marks span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.marks span:before{content:"";position:absolute;left:50%;top:-5px;width:2px;height:6px;background:#9FB4BF;transform:translateX(-50%)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.ch{height:32px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;transition:all .15s}
+.ch small{font-weight:700;color:var(--mut);margin-left:5px;font-size:11.5px}
+.ch:hover{border-color:#9FB4BF;transform:translateY(-1px)}
+.ch.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ch.on small{color:#B9CCD6}
+.acts{display:flex;gap:10px;margin-top:12px}
+.act{flex:1;height:46px;border-radius:15px;border:0;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;color:#fff;transition:transform .12s,box-shadow .12s;box-shadow:0 8px 18px rgba(18,38,58,.16)}
+.act:hover{transform:translateY(-2px)}.act:active{transform:scale(.97)}
+.act.em{background:linear-gradient(135deg,#5B6B78,#2C3A47)}
+.act.pl{background:linear-gradient(135deg,#2EAA6B,#13805A)}
+.act svg{width:22px;height:22px}
+#c2{flex:1;min-height:0;display:flex;gap:6px}
+#thermo{flex:none;width:118px;height:100%;min-height:150px}
+#tr{flex:1;display:flex;flex-direction:column}
+.tnum{font-size:46px;font-weight:900;letter-spacing:-1.5px;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+.tnum small{font-size:22px;font-weight:800;color:var(--mut);margin-left:3px}
+.delta{margin-top:6px;font-size:15px;font-weight:800}
+.status{margin-top:8px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-weight:800;font-size:13px;line-height:1.25;transition:background .4s,color .4s}
+.status i{width:10px;height:10px;border-radius:50%;flex:none}
+.fact{margin-top:auto;font-size:11.5px;line-height:1.35;font-weight:700;color:var(--mut)}
+/* faixa de impactos */
+#strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:none}
+.im{display:flex;gap:14px;align-items:center;padding:13px 18px}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.ico svg{width:30px;height:30px}
+.im .tx{flex:1;min-width:0}
+.im .nm{font-size:12.5px;font-weight:900;color:var(--mut);letter-spacing:.2px}
+.im .vl{font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.im .ds{font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.25;margin-top:1px}
+.im .bar{background:#E7EEF2;margin-top:7px;height:7px}
+#ft{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);flex:none;padding:0 4px}
+/* modal */
+#modal{position:absolute;inset:0;z-index:20;background:rgba(10,26,42,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
+#modal.show{display:flex}
+#mbox{width:900px;background:#fff;border-radius:28px;padding:30px 34px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#mbox h2{margin:0 0 4px;font-size:28px;font-weight:900}
+#mbox .sub{color:var(--mut);font-weight:700;margin-bottom:18px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.st{background:#F2F7F9;border-radius:20px;padding:18px}
+.st .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;margin-bottom:10px}
+.st h3{margin:0 0 6px;font-size:17px;font-weight:900}
+.st p{margin:0;font-size:14px;line-height:1.45;font-weight:600;color:#2C4558}
+.mnote{margin-top:16px;padding:14px 18px;border-radius:16px;background:#FFF5E3;color:#6B4510;font-size:14px;font-weight:700;line-height:1.45}
+.mx{display:flex;justify-content:flex-end;margin-top:18px}
+.brand h1{font-size:26px!important}
+.btn{padding:0 11px!important;font-size:13px!important;gap:6px!important}.hbtns{gap:6px!important}.logos{zoom:.82;padding:0 10px!important;gap:9px!important}
+
+.card.pad0{padding:0}
+.sl{margin-top:12px}.sl .t{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:4px}.sl .t b{font-variant-numeric:tabular-nums}
+input[type=range].r{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;outline:none;background:#DCE8ED;cursor:pointer;display:block}
+input[type=range].r::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 3px 10px rgba(18,38,58,.3)}
+input[type=range].r::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--ink)}
+.seg{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sg{height:34px;padding:0 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;cursor:pointer;color:var(--ink);transition:all .15s}
+.sg:hover{border-color:#9FB4BF;transform:translateY(-1px)}.sg.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.h3{margin:0;font-size:15px;font-weight:900}
+.mut{color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.4}
+.ov{position:absolute;z-index:3}
+.kpi{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px;font-weight:800}
+.kpi:last-child{border-bottom:0}.kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.brand h1{font-size:26px!important}
+.btn{padding:0 11px!important;font-size:13px!important;gap:6px!important}.hbtns{gap:6px!important}.logos{zoom:.82;padding:0 10px!important;gap:9px!important}
+.tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:900;background:#EEF3F6;color:var(--mut)}
+#side{overflow:visible}
+.scroll{overflow:auto}
+#side{width:410px}.vb{height:32px;padding:0 13px;border-radius:11px;border:0;background:transparent;color:#BFD8E6;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}.vb.on{background:#fff;color:#12263A}#list .kpi{padding:3.5px 0;font-size:13px}#list .kpi b{font-size:16px}</style></head><body>
+<div id="vp"><div id="stage">
+<div id="hd"><div class="brand"><a href="index.html#praticas" title="Voltar ao início" style="text-decoration:none"><div class="mark" style="background:radial-gradient(circle at 35% 30%,#9DD8FF,#2A8BC4 55%,#14A06A)"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="6" fill="#fff"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M15 2v4M15 24v4M2 15h4M24 15h4M5.8 5.8l2.8 2.8M21.4 21.4l2.8 2.8M5.8 24.2l2.8-2.8M21.4 8.6l2.8-2.8"/></g></svg></div></a><div><h1>Matriz elétrica</h1><p>De onde vem a eletricidade? Brasil e o mundo em 2024</p></div></div>
+
+<div class="hbtns"><a class="btn" href="index.html#praticas" title="Voltar ao menu" style="text-decoration:none"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Início</a><button class="btn" id="bPlay"><svg viewBox="0 0 20 20" fill="currentColor" id="icPlay"><rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/></svg><span id="tPlay">Pausar</span></button><button class="btn" id="bSpd"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6 5-6 5zM11 5l6 5-6 5z"/></svg><span id="tSpd">Vel. 1×</span></button><button class="btn" id="bRst"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v4h4"/></svg>Reiniciar</button><button class="btn dark" id="bHow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg>Como funciona</button></div></div>
+<div id="main"><div id="sceneCard"><canvas id="cv"></canvas><div class="ov glass" style="left:14px;top:14px;padding:9px 16px"><span class="lab" style="color:#BFD8E6" id="sub">Cada quadradinho = 1% da eletricidade</span><div id="ttl" style="font-size:30px;font-weight:900;line-height:1.1">Brasil · 2024</div></div>
+<div class="ov glass" id="vw" style="right:14px;top:14px;padding:6px;display:flex;gap:4px"><button class="vb on" data-v="sq">Quadradinhos</button><button class="vb" data-v="pie">Pizza</button><button class="vb" data-v="bar">Barras</button></div><div id="tip" class="glass"></div></div><div id="side"><div class="card"><div class="lab">Escolha um país ou cenário</div><div class="seg" id="ct"><button class="sg on" data-v="br">Brasil 2024</button><button class="sg" data-v="mu">Mundo 2024</button><button class="sg" data-v="us">EUA</button><button class="sg" data-v="cn">China</button><button class="sg" data-v="fr">França</button><button class="sg" data-v="de">Alemanha</button><button class="sg" data-v="b50" style="border-color:#14A06A">Brasil 2050</button><button class="sg" data-v="m50" style="border-color:#14A06A">Mundo 2050</button></div>
+<div class="seg"><button class="sg" id="bCmp" style="flex:1">Comparar com o Brasil 2024</button></div></div>
+<div class="card" style="flex:1;min-height:0;padding-top:12px;padding-bottom:10px"><div class="lab">Composição</div><div id="list" style="margin-top:4px"></div></div></div></div>
+<div id="strip"><div class="card im"><div class="ico" style="background:#DDF3E8"><svg viewBox="0 0 24 24" fill="none" stroke="#14A06A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-10 6-16 16-16 0 10-6 16-16 16zM5 21l8-8"/></svg></div><div class="tx"><div class="nm">Fontes renováveis</div><div class="vl" id="v1">–</div><div class="ds">% da eletricidade</div><div class="bar"><b id="b1" style="background:#14A06A"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#FDE9DD"><svg viewBox="0 0 24 24" fill="none" stroke="#E2512F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1A4.5 4.5 0 0 1 17 18z"/></svg></div><div class="tx"><div class="nm">Intensidade de carbono</div><div class="vl" id="v2">–</div><div class="ds">g CO₂ por kWh (ciclo de vida)</div><div class="bar"><b id="b2" style="background:#E2512F"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#FFF1D6"><svg viewBox="0 0 24 24" fill="none" stroke="#C98A0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div class="tx"><div class="nm">Fósseis</div><div class="vl" id="v3">–</div><div class="ds">% carvão, gás e petróleo</div><div class="bar"><b id="b3" style="background:#C98A0B"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#E3EEFB"><svg viewBox="0 0 24 24" fill="none" stroke="#1D4F73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><div class="tx"><div class="nm">Comparação com o mundo (2024)</div><div class="vl" id="v4">–</div><div class="ds">vezes menos ou mais CO₂ por kWh</div><div class="bar"><b id="b4" style="background:#1D4F73"></b></div></div></div>
+</div>
+<div id="ft"><span><b style="color:#12263A">Criado por Angelo Gabriel dos Santos</b> · PPGM / UFBA · PEI0047 – Introdução à Transição Energética · Profa. Alana Almeida</span><span>Dados de 2024, aproximados (EPE, ONS, Ember, IEA). Fatores de ciclo de vida do IPCC.</span></div>
+<div id="modal"><div id="mbox"><h2>Como ler a matriz elétrica</h2><div class="sub">A matriz elétrica mostra de onde vem a eletricidade de um país. Cada fonte tem uma pegada de carbono diferente.</div><div class="steps"><div class="st"><div class="num" style="background:#2A8BC4">1</div><h3>Três jeitos de ver</h3><p>Quadradinhos (cada um é 1%), pizza ou barras empilhadas. As cores mostram a fonte: água, vento, sol, biomassa, gás, carvão, nuclear e petróleo.</p></div><div class="st"><div class="num" style="background:#E2512F">2</div><h3>Fontes diferentes, pegadas diferentes</h3><p>Carvão emite cerca de 820 g de CO₂ por kWh. Hidrelétrica, eólica e nuclear ficam abaixo de 50 g. A matriz define a intensidade total.</p></div><div class="st"><div class="num" style="background:#14A06A">3</div><h3>Compare e projete</h3><p>Compare países e veja cenários para 2050. A transição energética é, em boa parte, trocar as cores cinza e marrom por azul, verde e amarelo.</p></div></div><div class="mnote">Como usar: troque o país, mude o tipo de gráfico (quadradinhos, pizza ou barras) e passe o mouse sobre as fatias, quadradinhos ou itens da lista para destacar uma fonte.</div><div class="mx"><button class="btn dark" id="mClose">Entendi, vamos explorar</button></div></div></div>
+</div></div>
+<script>window.__WARM=0;
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var vp=$('vp'),stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');
+var rand=Math.random,PI=Math.PI,sin=Math.sin,cos=Math.cos,TAU=PI*2;
+var clamp=function(v,a,b){return v<a?a:v>b?b:v};
+var lerp=function(a,b,t){return a+(b-a)*t};
+var fmt=function(v,d){return (+v).toFixed(d==null?1:d).replace('.',',')};
+var fmtI=function(v){return Math.round(v).toLocaleString('pt-BR')};
+var mix=function(a,b,t){return [lerp(a[0],b[0],t)|0,lerp(a[1],b[1],t)|0,lerp(a[2],b[2],t)|0]};
+var rgb=function(c,a){return a==null?'rgb('+c[0]+','+c[1]+','+c[2]+')':'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'};
+var ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+var SD=1,H=800,cw=0,ch=0,time=0,speed=1,paused=false;
+function layout(){var w=document.documentElement.clientWidth||innerWidth;SD=clamp(w/1440,0.4,2.4);H=Math.max(790,Math.round(innerHeight/SD));stage.style.height=H+'px';stage.style.transform='scale('+SD+')';center();}
+function center(){var w=document.documentElement.clientWidth||innerWidth,sw=1440*SD,sh=H*SD;vp.style.width=Math.max(w,sw)+'px';vp.style.height=Math.max(innerHeight,sh)+'px';stage.style.left=Math.max(0,(w-sw)/2)+'px';stage.style.top=Math.max(0,(innerHeight-sh)/2)+'px';}
+layout();layout();
+function sizeCanvas(){cw=cv.clientWidth;ch=cv.clientHeight;var k=SD*(window.devicePixelRatio||1);cv.width=Math.round(cw*k);cv.height=Math.round(ch*k);ctx.setTransform(k,0,0,k,0,0);if(typeof iResize==='function')iResize();}
+function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*cw,(e.clientY-r.top)/r.height*ch];}
+var tip=$('tip');
+function showTip(t,d,x,y){tip.innerHTML='<b>'+t+'</b>'+d;tip.style.left=Math.min(x,cw-270)+'px';tip.style.top=Math.min(y,ch-110)+'px';tip.style.opacity=1;}
+function hideTip(){tip.style.opacity=0;}
+function setStrip(i,txt,pct){$('v'+i).textContent=txt;$('b'+i).style.width=clamp(pct,0,100)+'%';}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function bindSeg(id,cb){var el=$(id);Array.prototype.forEach.call(el.children,function(b){b.onclick=function(){Array.prototype.forEach.call(el.children,function(x){x.classList.remove('on')});b.classList.add('on');cb(b.dataset.v);};});}
+function bindRange(id,lab,f,cb){var el=$(id);function up(){var v=+el.value;if(lab)$(lab).textContent=f(v);cb(v);}el.addEventListener('input',up);up();return el;}
+
+
+var SRC=[['Hidrelétrica','#2A8BC4',24],['Eólica','#7FD0E8',11],['Solar','#F5C73A',41],['Biomassa','#7DB84A',230],['Nuclear','#9B7BD6',12],['Gás natural','#E8903A',490],['Carvão','#4A4A52',820],['Petróleo e derivados','#8A5A44',650],['Outras renováveis','#3FB6A0',38]];
+var DATA={br:['Brasil · 2024',[55,13,9,8,2,7,2,2,2]],mu:['Mundo · 2024',[14,8,7,2,9,22,34,2,2]],us:['EUA · 2024',[6,10,7,1,18,43,15,0,0]],cn:['China · 2024',[14,9,9,2,5,4,58,0,0]],fr:['França · 2024',[11,9,5,1,65,5,1,0,3]],de:['Alemanha · 2024',[3,31,14,8,0,14,24,1,5]],b50:['Brasil · 2050 (cenário)',[40,20,24,8,3,4,0,0,1]],m50:['Mundo · 2050 (cenário Net Zero)',[10,28,35,3,8,2,0,0,14]]};
+var cur='br',cmp=false,view='sq',sq=[],DISP=[[],[],[]],hov=-1,hovS=-1,PI_={};
+function norm(a){var s=a.reduce(function(x,y){return x+y},0),r=a.map(function(x){return Math.floor(x/s*100)}),t=r.reduce(function(x,y){return x+y},0);var rem=100-t;var fr=a.map(function(x,i){return [x/s*100-r[i],i]}).sort(function(p,q){return q[0]-p[0]});for(var i=0;i<rem;i++)r[fr[i][1]]++;return r;}
+function seq(key){var n=norm(DATA[key][1]),arr=[];for(var i=0;i<9;i++)for(var k=0;k<n[i];k++)arr.push(i);return arr;}
+function inten(key){var n=norm(DATA[key][1]),s=0;for(var i=0;i<9;i++)s+=n[i]*SRC[i][2];return s/100;}
+function renew(key){var n=norm(DATA[key][1]);return n[0]+n[1]+n[2]+n[3]+n[8];}
+function fossil(key){var n=norm(DATA[key][1]);return n[5]+n[6]+n[7];}
+function slotKey(s){return s===0?cur:s===1?'br':'mu';}
+for(var s0=0;s0<3;s0++)DISP[s0]=norm(DATA[slotKey(s0)][1]).slice();
+function build(){for(var s=0;s<2;s++){var arr=seq(s?'br':cur);if(!sq[s])sq[s]=[];for(var i=0;i<100;i++){var q=sq[s][i];if(!q)sq[s][i]=q={c:arr[i],t:9};q.from=q.c;q.c=arr[i];q.t=0;q.delay=rand()*.5;}}}
+bindSeg('ct',function(v){cur=v;cmp=false;$('bCmp').classList.remove('on');setT();build();});
+$('bCmp').onclick=function(){cmp=!cmp;this.classList.toggle('on',cmp);build();};
+Array.prototype.forEach.call($('vw').children,function(b){b.onclick=function(){view=b.dataset.v;Array.prototype.forEach.call($('vw').children,function(x){x.classList.toggle('on',x===b)});setT();};});
+function setT(){$('ttl').textContent=DATA[cur][0];$('sub').textContent=view==='sq'?'Cada quadradinho = 1% da eletricidade':view==='pie'?'Participação de cada fonte (%)':'Composição lado a lado (%)';}
+function iReset(){cur='br';cmp=false;view='sq';Array.prototype.forEach.call($('vw').children,function(x){x.classList.toggle('on',x.dataset.v==='sq')});setT();build();}
+function iInit(){setT();build();list();}
+function iResize(){}
+function iUpdate(dt){for(var s=0;s<2;s++)for(var i=0;i<100;i++){var q=sq[s][i];if(q)q.t+=dt;}
+ for(s=0;s<3;s++){var tg=norm(DATA[slotKey(s)][1]);for(i=0;i<9;i++)DISP[s][i]+=(tg[i]-DISP[s][i])*(1-Math.exp(-dt*5));}}
+function grid(s,x0,y0,size){var gap=Math.max(3,size*.012),cell=(size-gap*9)/10;for(var i=0;i<100;i++){var r=Math.floor(i/10),c=i%10,x=x0+c*(cell+gap),y=y0+(9-r)*(cell+gap),q=sq[s][i];var k=clamp((q.t-q.delay)/.5,0,1);var sc=k<1?1+.35*sin(k*PI):1;ctx.fillStyle=SRC[k<.5?q.from:q.c][1];var wsz=cell*sc;ctx.globalAlpha=hov>=0&&q.c!==hov&&hovS===s?.25:1;rr(ctx,x+(cell-wsz)/2,y+(cell-wsz)/2,wsz,wsz,cell*.22);ctx.fill();ctx.globalAlpha=1;if(k<1&&k>.2){ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;rr(ctx,x,y,cell,cell,cell*.22);ctx.stroke();}q.px=x;q.py=y;q.cell=cell;}}
+function pie(slot,cx,cy,R,label){var d=DISP[slot],tot=d.reduce(function(a,b){return a+b},0)||1,a0=-PI/2,ang=[];PI_[slot]={cx:cx,cy:cy,R:R,a:[]};
+ for(var i=0;i<9;i++){var an=d[i]/tot*TAU;PI_[slot].a.push([a0,a0+an]);if(an>.002){var mid=a0+an/2,on=hov===i&&hovS===slot,off=on?9:0,ox=cx+cos(mid)*off,oy=cy+sin(mid)*off;ctx.globalAlpha=hov>=0&&!on&&hovS===slot?.35:1;ctx.fillStyle=SRC[i][1];ctx.beginPath();ctx.arc(ox,oy,R,a0+.012,a0+an-.012);ctx.arc(ox,oy,R*.56,a0+an-.012,a0+.012,true);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+  if(d[i]/tot>=.045){ctx.fillStyle=(i===2||i===1||i===8)?'#12263A':'#fff';ctx.font='900 '+Math.round(R*.095+3)+'px Nunito,system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(Math.round(d[i]/tot*100)+'%',ox+cos(mid)*R*.78,oy+sin(mid)*R*.78+5);ctx.textAlign='left';}}
+  a0+=an;}
+ var key=slotKey(slot);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='900 '+Math.round(R*.3)+'px Nunito,system-ui,sans-serif';ctx.fillText(fmtI(inten(key)),cx,cy+R*.06);ctx.font='800 12px Nunito,system-ui,sans-serif';ctx.fillStyle='#BFD8E6';ctx.fillText('g CO₂ por kWh',cx,cy+R*.06+20);if(label){ctx.fillStyle='#fff';ctx.font='900 15px Nunito,system-ui,sans-serif';ctx.fillText(label,cx,cy-R-16);}ctx.textAlign='left';}
+function bars(){var w=cw,h=ch,rows=[[0,DATA[cur][0]]];if(cur!=='mu')rows.push([2,DATA.mu[1]?'Mundo · 2024':'']);if(cur!=='br')rows.push([1,'Brasil · 2024']);var x0=w*.06,bw=w*.88,y0=h*.24,rh=50,gap=40;PI_.bars=[];
+ rows.forEach(function(r,k){var y=y0+k*(rh+gap),d=DISP[r[0]],tot=d.reduce(function(a,b){return a+b},0)||1,x=x0;ctx.fillStyle='#fff';ctx.font='900 15px Nunito,system-ui,sans-serif';ctx.fillText(r[1],x0,y-10);ctx.textAlign='right';ctx.fillStyle='#8FE3D3';ctx.fillText(fmtI(inten(slotKey(r[0])))+' g CO₂/kWh',x0+bw,y-10);ctx.textAlign='left';
+  ctx.save();rr(ctx,x0,y,bw,rh,14);ctx.clip();for(var i=0;i<9;i++){var sw=d[i]/tot*bw;if(sw<.5)continue;var on=hov===i&&hovS===r[0];ctx.globalAlpha=hov>=0&&!on?.35:1;ctx.fillStyle=SRC[i][1];ctx.fillRect(x,y,sw,rh);ctx.globalAlpha=1;ctx.strokeStyle='rgba(10,29,51,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+rh);ctx.stroke();PI_.bars.push([x,y,sw,rh,i,r[0]]);if(sw>34){ctx.fillStyle=(i===2||i===1||i===8)?'#12263A':'#fff';ctx.font='900 14px Nunito,system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(Math.round(d[i]/tot*100)+'%',x+sw/2,y+rh/2+5);ctx.textAlign='left';}x+=sw;}ctx.restore();});
+ var ly=h-86;ctx.font='800 12.5px Nunito,system-ui,sans-serif';for(var i=0;i<9;i++){var lx=x0+(i%5)*(bw/5),lyy=ly+Math.floor(i/5)*26;ctx.fillStyle=SRC[i][1];rr(ctx,lx,lyy-10,14,14,4);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(SRC[i][0],lx+22,lyy+2);}}
+function iDraw(){var w=cw,h=ch;var g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0E2A45');g.addColorStop(1,'#0A1D33');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);PI_.bars=[];
+ if(view==='sq'){var size=Math.min(h-160,cmp?w*.4:w*.55);if(cmp){var x1=w*.06,x2=w*.54,y0=h-size-24;grid(0,x1,y0,size);grid(1,x2,y0,size);ctx.fillStyle='#fff';ctx.font='900 15px Nunito,system-ui,sans-serif';ctx.fillText(DATA[cur][0],x1,y0-8);ctx.fillText('Brasil · 2024',x2,y0-8);}
+  else{var x0=w*.06,y0b=h-size-24;grid(0,x0,y0b,size);var bx=x0+size+60,bw=w-bx-60,by=h*.26;ctx.fillStyle='#8FE3D3';ctx.font='900 13px Nunito,system-ui,sans-serif';ctx.fillText('g CO₂ POR kWh GERADO (ciclo de vida)',bx,by);
+   var rr_=[[cur,DATA[cur][0],'#FFB05A']];if(cur!=='mu')rr_.push(['mu','Mundo · 2024','#8A9DAA']);if(cur!=='br')rr_.push(['br','Brasil · 2024','#14A06A']);
+   rr_.forEach(function(r,k){var y=by+18+k*50,v=inten(r[0]);ctx.fillStyle='rgba(255,255,255,.08)';rr(ctx,bx,y,bw,26,13);ctx.fill();ctx.fillStyle=r[2];rr(ctx,bx,y,Math.max(10,v/600*bw),26,13);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 13px Nunito,system-ui,sans-serif';ctx.fillText(r[1],bx+12,y+18);ctx.textAlign='right';ctx.fillText(fmtI(v)+' g',bx+bw+50,y+18);ctx.textAlign='left';});
+   var n=norm(DATA[cur][1]),top=[];for(var i=0;i<9;i++)top.push([n[i],i]);top.sort(function(a,b){return b[0]-a[0]});ctx.fillStyle='#fff';ctx.font='900 18px Nunito,system-ui,sans-serif';ctx.fillText('Maior fonte: '+SRC[top[0][1]][0]+' ('+top[0][0]+'%)',bx,h*.7);ctx.font='700 13px Nunito,system-ui,sans-serif';ctx.fillStyle='#BFD8E6';ctx.fillText('Passe o mouse nos quadradinhos para destacar uma fonte.',bx,h*.7+24);}}
+ else if(view==='pie'){if(cmp){var R=Math.min(h*.3,w*.19);pie(0,w*.27,h*.58,R,DATA[cur][0]);pie(1,w*.73,h*.58,R,'Brasil · 2024');}else{var R2=Math.min(h*.36,w*.22),cx=w*.3,cy=h*.56;pie(0,cx,cy,R2,'');var lx=cx+R2+70,ly=h*.2;ctx.fillStyle='#8FE3D3';ctx.font='900 13px Nunito,system-ui,sans-serif';ctx.fillText('FONTES (passe o mouse)',lx,ly);var n2=norm(DATA[cur][1]);var idx=[0,1,2,3,4,5,6,7,8].sort(function(a,b){return n2[b]-n2[a]}),k2=0;idx.forEach(function(i){if(!n2[i])return;var y=ly+26+k2*34,on=hov===i;ctx.globalAlpha=hov>=0&&!on?.4:1;ctx.fillStyle=SRC[i][1];rr(ctx,lx,y-12,16,16,5);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 14px Nunito,system-ui,sans-serif';ctx.fillText(SRC[i][0],lx+26,y+1);ctx.textAlign='right';ctx.font='900 15px Nunito,system-ui,sans-serif';ctx.fillText(n2[i]+'%',w-40,y+1);ctx.textAlign='left';ctx.globalAlpha=1;k2++;});}}
+ else bars();
+}
+var lastKey='';
+function list(){var n=norm(DATA[cur][1]),h='';var idx=[0,1,2,3,4,5,6,7,8].sort(function(a,b){return n[b]-n[a]});idx.forEach(function(i){if(n[i]===0)return;h+='<div class="kpi" data-i="'+i+'"><span><i style="display:inline-block;width:12px;height:12px;border-radius:4px;background:'+SRC[i][1]+';margin-right:8px"></i>'+SRC[i][0]+'<span class="mut"> · '+SRC[i][2]+' g/kWh</span></span><b>'+n[i]+'%</b></div>';});$('list').innerHTML=h;Array.prototype.forEach.call($('list').children,function(el){el.onmouseenter=function(){hov=+el.dataset.i;hovS=0;};el.onmouseleave=function(){hov=-1;};});}
+function iUi(){var key=cur;if(lastKey!==key){lastKey=key;list();}
+ setStrip(1,fmtI(renew(key))+' %',renew(key));var v=inten(key);setStrip(2,fmtI(v)+' g',v/600*100);setStrip(3,fmtI(fossil(key))+' %',fossil(key));var mu=inten('mu');var r=mu/Math.max(1,v);setStrip(4,r>=1?fmt(r,1)+'× menos':fmt(1/r,1)+'× mais',clamp((r>=1?r:1/r)/6*100,2,100));}
+function hitAny(p){if(view==='sq'){var s=cmp?(p[0]>cw*.5?1:0):0;for(var i=0;i<100;i++){var q=sq[s][i];if(q&&q.px!=null&&p[0]>=q.px&&p[0]<=q.px+q.cell&&p[1]>=q.py&&p[1]<=q.py+q.cell)return [s,q.c];}return null;}
+ if(view==='pie'){for(var s2=0;s2<(cmp?2:1);s2++){var o=PI_[s2];if(!o)continue;var d=Math.hypot(p[0]-o.cx,p[1]-o.cy);if(d>o.R*.56&&d<o.R+10){var a=Math.atan2(p[1]-o.cy,p[0]-o.cx);if(a<-PI/2)a+=TAU;for(var i2=0;i2<9;i2++){if(a>=o.a[i2][0]&&a<o.a[i2][1])return [s2,i2];}}}return null;}
+ var b=PI_.bars||[];for(var j=0;j<b.length;j++){var q2=b[j];if(p[0]>=q2[0]&&p[0]<=q2[0]+q2[2]&&p[1]>=q2[1]&&p[1]<=q2[1]+q2[3])return [q2[5],q2[4]];}return null;}
+cv.addEventListener('pointermove',function(e){var p=pos(e),r=hitAny(p);if(r){hov=r[1];hovS=r[0];var n=norm(DATA[slotKey(r[0])][1]);showTip(SRC[hov][0],n[hov]+'% da eletricidade · '+SRC[hov][2]+' g CO₂/kWh no ciclo de vida.',p[0],p[1]);}else{hov=-1;hideTip();}});
+cv.addEventListener('pointerleave',function(){hov=-1;hideTip();});
+
+
+sizeCanvas();
+if(typeof iInit==='function')iInit();
+$('bPlay').onclick=function(){paused=!paused;$('tPlay').textContent=paused?'Retomar':'Pausar';$('icPlay').innerHTML=paused?'<path d="M5 3l12 7-12 7z"/>':'<rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/>';};
+$('bSpd').onclick=function(){speed=speed===1?2:speed===2?4:1;$('tSpd').textContent='Vel. '+speed+'×';};
+$('bRst').onclick=function(){speed=1;$('tSpd').textContent='Vel. 1×';if(typeof iReset==='function')iReset();};
+$('bHow').onclick=function(){$('modal').className='show';};
+$('mClose').onclick=function(){$('modal').className='';};
+$('modal').onclick=function(e){if(e.target===this)this.className='';};
+window.addEventListener('resize',function(){center();sizeCanvas();});
+var last=performance.now(),uiT=0;
+if(typeof iUpdate==='function'){for(var w0=0;w0<(window.__WARM||0);w0++)iUpdate(.05);}
+function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!paused){var d2=dt*speed,n=Math.ceil(d2/.034),h2=d2/n;for(var s=0;s<n;s++){time+=h2;if(typeof iUpdate==='function')iUpdate(h2);}}
+ if(typeof iDraw==='function')iDraw();
+ uiT-=dt;if(uiT<=0){uiT=.05;if(typeof iUi==='function')iUi(dt);}
+ requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+window.__dbg=window.__dbg||{};window.__step=function(n){for(var i=0;i<n;i++){time+=.05;if(typeof iUpdate==='function')iUpdate(.05);}};
+})();
+</script></body></html>

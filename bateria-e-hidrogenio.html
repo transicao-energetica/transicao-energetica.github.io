@@ -1,0 +1,254 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bateria e hidrogênio verde</title><link rel="stylesheet" href="fonts.css"><style>
+:root{--ink:#12263A;--mut:#4E6577;--line:#D3E2E8;--sun:#F5A524;--ir:#FF5A36;--teal:#0E8F7E;--navy:#1D4F73;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(160deg,#E8F0F3 0%,#D9E7EC 100%);background-attachment:fixed;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#vp{position:relative;overflow:visible}
+#stage{position:absolute;left:0;top:0;width:1440px;transform-origin:0 0;padding:20px 24px 10px;display:flex;flex-direction:column;gap:14px}
+button{font-family:inherit}
+/* cabeçalho */
+#hd{display:flex;align-items:center;justify-content:space-between;height:60px;flex:none}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:50px;height:50px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#FFE08A,#F5A524 55%,#E0701B);box-shadow:0 8px 20px rgba(245,165,36,.35);display:grid;place-items:center}
+.brand h1{white-space:nowrap;margin:0;font-size:29px;line-height:1;font-weight:900;letter-spacing:-.3px}
+.brand p{white-space:nowrap;margin:5px 0 0;font-size:13.5px;font-weight:700;color:var(--mut)}
+.logos{height:52px;padding:0 14px;background:#fff;border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;gap:12px}
+.logos i{width:1px;height:30px;background:var(--line)}
+.logos img{display:block;width:auto}
+.hbtns{display:flex;gap:8px}
+.btn{white-space:nowrap;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(18,38,58,.12)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+/* principal */
+#main{display:flex;gap:16px;flex:1;min-height:0}
+#sceneCard{position:relative;flex:1;border-radius:26px;overflow:hidden;box-shadow:0 14px 34px rgba(18,38,58,.22);background:#0b1f33;min-width:0}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;cursor:crosshair}
+.glass{background:rgba(9,24,40,.62);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:16px}
+#legend{position:absolute;left:14px;top:14px;display:flex;gap:8px}
+.pill{display:flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;user-select:none;transition:opacity .2s,background .2s}
+.pill .dot{width:11px;height:11px;border-radius:50%}
+.pill.off{opacity:.42}
+#gauge{position:absolute;right:14px;top:14px;width:250px;padding:12px 14px}
+#gauge h4,.lab{margin:0;font-size:11.5px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+#gauge h4{color:#BFD8E6;margin-bottom:9px}
+.grow{margin-top:8px}
+.grow .t{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:4px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:99px;width:50%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:470px;padding:11px 16px 10px}
+#cap .n{font-size:11px;font-weight:900;letter-spacing:1.3px;color:#8FE3D3;margin-bottom:3px}
+#cap p{margin:0;font-size:14px;line-height:1.35;font-weight:700;min-height:38px}
+#dots{display:flex;gap:7px;margin-top:8px}
+#dots i{width:26px;height:5px;border-radius:9px;background:rgba(255,255,255,.22);cursor:pointer;overflow:hidden;position:relative}
+#dots i.on{background:rgba(255,255,255,.28)}
+#dots i.on:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:#8FE3D3}
+#tip{position:absolute;pointer-events:none;z-index:5;max-width:250px;padding:9px 12px;font-size:12.5px;line-height:1.35;font-weight:700;opacity:0;transition:opacity .15s;transform:translate(14px,14px)}
+#tip b{display:block;font-size:13px;margin-bottom:2px;color:#8FE3D3}
+/* coluna lateral */
+#side{width:410px;display:flex;flex-direction:column;gap:14px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 20px;box-shadow:0 6px 18px rgba(18,38,58,.06)}
+.lab{color:var(--mut)}
+#c1{flex:none}
+.big{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.big .v{font-size:54px;line-height:1;font-weight:900;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.big .u{font-size:20px;font-weight:800;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:800;background:#EEF3F6;color:var(--mut);margin-left:auto}
+#rng{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:99px;outline:none;margin:14px 0 0;background:linear-gradient(90deg,#3E9BD3 0%,#8FD0B7 25%,#F4C35A 55%,#F08A4B 78%,#E2512F 100%);cursor:pointer}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35);transition:transform .12s}
+#rng::-webkit-slider-thumb:hover{transform:scale(1.12)}
+#rng::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35)}
+.marks{position:relative;height:30px;font-size:11.5px;font-weight:800;color:var(--mut)}
+.marks span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.marks span:before{content:"";position:absolute;left:50%;top:-5px;width:2px;height:6px;background:#9FB4BF;transform:translateX(-50%)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.ch{height:32px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;transition:all .15s}
+.ch small{font-weight:700;color:var(--mut);margin-left:5px;font-size:11.5px}
+.ch:hover{border-color:#9FB4BF;transform:translateY(-1px)}
+.ch.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ch.on small{color:#B9CCD6}
+.acts{display:flex;gap:10px;margin-top:12px}
+.act{flex:1;height:46px;border-radius:15px;border:0;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;color:#fff;transition:transform .12s,box-shadow .12s;box-shadow:0 8px 18px rgba(18,38,58,.16)}
+.act:hover{transform:translateY(-2px)}.act:active{transform:scale(.97)}
+.act.em{background:linear-gradient(135deg,#5B6B78,#2C3A47)}
+.act.pl{background:linear-gradient(135deg,#2EAA6B,#13805A)}
+.act svg{width:22px;height:22px}
+#c2{flex:1;min-height:0;display:flex;gap:6px}
+#thermo{flex:none;width:118px;height:100%;min-height:150px}
+#tr{flex:1;display:flex;flex-direction:column}
+.tnum{font-size:46px;font-weight:900;letter-spacing:-1.5px;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+.tnum small{font-size:22px;font-weight:800;color:var(--mut);margin-left:3px}
+.delta{margin-top:6px;font-size:15px;font-weight:800}
+.status{margin-top:8px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-weight:800;font-size:13px;line-height:1.25;transition:background .4s,color .4s}
+.status i{width:10px;height:10px;border-radius:50%;flex:none}
+.fact{margin-top:auto;font-size:11.5px;line-height:1.35;font-weight:700;color:var(--mut)}
+/* faixa de impactos */
+#strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:none}
+.im{display:flex;gap:14px;align-items:center;padding:13px 18px}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.ico svg{width:30px;height:30px}
+.im .tx{flex:1;min-width:0}
+.im .nm{font-size:12.5px;font-weight:900;color:var(--mut);letter-spacing:.2px}
+.im .vl{font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.im .ds{font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.25;margin-top:1px}
+.im .bar{background:#E7EEF2;margin-top:7px;height:7px}
+#ft{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);flex:none;padding:0 4px}
+/* modal */
+#modal{position:absolute;inset:0;z-index:20;background:rgba(10,26,42,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
+#modal.show{display:flex}
+#mbox{width:900px;background:#fff;border-radius:28px;padding:30px 34px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#mbox h2{margin:0 0 4px;font-size:28px;font-weight:900}
+#mbox .sub{color:var(--mut);font-weight:700;margin-bottom:18px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.st{background:#F2F7F9;border-radius:20px;padding:18px}
+.st .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;margin-bottom:10px}
+.st h3{margin:0 0 6px;font-size:17px;font-weight:900}
+.st p{margin:0;font-size:14px;line-height:1.45;font-weight:600;color:#2C4558}
+.mnote{margin-top:16px;padding:14px 18px;border-radius:16px;background:#FFF5E3;color:#6B4510;font-size:14px;font-weight:700;line-height:1.45}
+.mx{display:flex;justify-content:flex-end;margin-top:18px}
+.brand h1{font-size:26px!important}
+.btn{padding:0 11px!important;font-size:13px!important;gap:6px!important}.hbtns{gap:6px!important}.logos{zoom:.82;padding:0 10px!important;gap:9px!important}
+
+.card.pad0{padding:0}
+.sl{margin-top:12px}.sl .t{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:4px}.sl .t b{font-variant-numeric:tabular-nums}
+input[type=range].r{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;outline:none;background:#DCE8ED;cursor:pointer;display:block}
+input[type=range].r::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 3px 10px rgba(18,38,58,.3)}
+input[type=range].r::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--ink)}
+.seg{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sg{height:34px;padding:0 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;cursor:pointer;color:var(--ink);transition:all .15s}
+.sg:hover{border-color:#9FB4BF;transform:translateY(-1px)}.sg.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.h3{margin:0;font-size:15px;font-weight:900}
+.mut{color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.4}
+.ov{position:absolute;z-index:3}
+.kpi{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px;font-weight:800}
+.kpi:last-child{border-bottom:0}.kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.brand h1{font-size:26px!important}
+.btn{padding:0 11px!important;font-size:13px!important;gap:6px!important}.hbtns{gap:6px!important}.logos{zoom:.82;padding:0 10px!important;gap:9px!important}
+.tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:900;background:#EEF3F6;color:var(--mut)}
+#side{overflow:visible}
+.scroll{overflow:auto}
+#side{width:410px}</style></head><body>
+<div id="vp"><div id="stage">
+<div id="hd"><div class="brand"><a href="index.html#praticas" title="Voltar ao início" style="text-decoration:none"><div class="mark" style="background:radial-gradient(circle at 35% 30%,#9FE3D6,#0E8F7E 55%,#1D4F73)"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="6" fill="#fff"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M15 2v4M15 24v4M2 15h4M24 15h4M5.8 5.8l2.8 2.8M21.4 21.4l2.8 2.8M5.8 24.2l2.8-2.8M21.4 8.6l2.8-2.8"/></g></svg></div></a><div><h1>Bateria e hidrogênio verde</h1><p>Duas formas de guardar energia renovável</p></div></div>
+
+<div class="hbtns"><a class="btn" href="index.html#praticas" title="Voltar ao menu" style="text-decoration:none"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Início</a><button class="btn" id="bPlay"><svg viewBox="0 0 20 20" fill="currentColor" id="icPlay"><rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/></svg><span id="tPlay">Pausar</span></button><button class="btn" id="bSpd"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6 5-6 5zM11 5l6 5-6 5z"/></svg><span id="tSpd">Vel. 1×</span></button><button class="btn" id="bRst"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v4h4"/></svg>Reiniciar</button><button class="btn dark" id="bHow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg>Como funciona</button></div></div>
+<div id="main"><div id="sceneCard"><canvas id="cv"></canvas><div class="ov glass" style="left:14px;top:14px;padding:9px 16px"><span class="lab" style="color:#BFD8E6">Tempo decorrido</span><div id="el" style="font-size:30px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums">0 h</div></div>
+<div class="ov glass" id="modeBadge" style="right:14px;top:14px;padding:10px 16px;font-weight:900;font-size:14px">Sobra de energia: ARMAZENANDO</div><div id="tip" class="glass"></div></div><div id="side"><div class="card"><div class="lab">Situação da rede</div><div class="seg" id="md"><button class="sg on" data-v="c" style="flex:1">Sobra energia renovável</button><button class="sg" data-v="d" style="flex:1">Falta energia</button></div>
+<div class="sl"><div class="t"><span>Potência</span><b id="lP">50 kW</b></div><input type="range" class="r" id="sP" min="10" max="200" step="5" value="50"></div>
+<div class="sl"><div class="t"><span>Tamanho da bateria</span><b id="lB">100 kWh</b></div><input type="range" class="r" id="sB" min="20" max="500" step="10" value="100"></div>
+<div class="sl"><div class="t"><span>Tanque de hidrogênio</span><b id="lT">60 kg</b></div><input type="range" class="r" id="sT" min="10" max="200" step="5" value="60"></div>
+<div class="seg"><button class="sg" id="bFull" style="flex:1">Encher os dois</button><button class="sg" id="bEmpty" style="flex:1">Esvaziar os dois</button></div></div>
+<div class="card" style="flex:1"><div class="lab">Bateria × Hidrogênio</div>
+<div class="kpi"><span>Eficiência ida e volta</span><span><b style="color:#1D4F73">90 %</b> × <b style="color:#0E8F7E">35 %</b></span></div>
+<div class="kpi"><span>Duração típica</span><span><b style="color:#1D4F73">horas</b> × <b style="color:#0E8F7E">meses</b></span></div>
+<div class="kpi"><span>Energia por volume</span><span><b style="color:#1D4F73">baixa</b> × <b style="color:#0E8F7E">alta</b></span></div>
+<div class="kpi"><span>Resposta</span><span><b style="color:#1D4F73">instantânea</b> × <b style="color:#0E8F7E">minutos</b></span></div>
+<div class="mut" style="margin-top:8px"><b style="color:#1D4F73">Azul</b>: bateria de íon-lítio · <b style="color:#0E8F7E">verde</b>: hidrogênio verde. A bateria é ótima para horas; o hidrogênio guarda muita energia por muito tempo.</div></div></div></div>
+<div id="strip"><div class="card im"><div class="ico" style="background:#DDF3EE"><svg viewBox="0 0 24 24" fill="none" stroke="#0E8F7E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg></div><div class="tx"><div class="nm">Hidrogênio no tanque</div><div class="vl" id="v1">–</div><div class="ds">kg de H₂ · 1 kg ≈ 33 kWh</div><div class="bar"><b id="b1" style="background:#0E8F7E"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#E3EEFB"><svg viewBox="0 0 24 24" fill="none" stroke="#1D4F73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M7 10v4M11 10v4"/></svg></div><div class="tx"><div class="nm">Energia na bateria</div><div class="vl" id="v2">–</div><div class="ds">kWh armazenados</div><div class="bar"><b id="b2" style="background:#1D4F73"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#FFF1D6"><svg viewBox="0 0 24 24" fill="none" stroke="#C98A0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19M7 8a1.5 1.5 0 1 0 0-.1M17 18a1.5 1.5 0 1 0 0-.1"/></svg></div><div class="tx"><div class="nm">Energia útil devolvida</div><div class="vl" id="v3">–</div><div class="ds">% do que entrou: bateria × H₂</div><div class="bar"><b id="b3" style="background:#C98A0B"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#DDF0FA"><svg viewBox="0 0 24 24" fill="none" stroke="#2A8BC4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><div class="tx"><div class="nm">Água consumida</div><div class="vl" id="v4">–</div><div class="ds">litros (≈ 9 L por kg de H₂)</div><div class="bar"><b id="b4" style="background:#2A8BC4"></b></div></div></div>
+</div>
+<div id="ft"><span><b style="color:#12263A">Criado por Angelo Gabriel dos Santos</b> · PPGM / UFBA · PEI0047 – Introdução à Transição Energética · Profa. Alana Almeida</span><span>Valores típicos: eletrólise 70%, célula a combustível 50%, H₂ = 33,3 kWh/kg, bateria 95%/95%.</span></div>
+<div id="modal"><div id="mbox"><h2>Como armazenar energia renovável</h2><div class="sub">Quando sobra sol e vento, a energia pode ser guardada em baterias ou convertida em hidrogênio verde.</div><div class="steps"><div class="st"><div class="num" style="background:#0E8F7E">1</div><h3>Eletrólise</h3><p>Um eletrolisador usa eletricidade para quebrar a água (H₂O) em hidrogênio (H₂) e oxigênio (O₂). Se a eletricidade é renovável, o H₂ é "verde".</p></div><div class="st"><div class="num" style="background:#1D4F73">2</div><h3>Armazenar</h3><p>O H₂ fica em tanques por semanas ou meses. A bateria guarda a eletricidade direto, com menos perdas, mas em menor quantidade e por menos tempo.</p></div><div class="st"><div class="num" style="background:#F5A524">3</div><h3>Gerar de volta</h3><p>Uma célula a combustível junta H₂ e O₂ do ar e devolve eletricidade, tendo só água como resíduo.</p></div></div><div class="mnote">Como usar: escolha "Sobra" para armazenar ou "Falta" para devolver energia. Mude a potência e os tamanhos. Repare que a bateria enche em horas e o tanque demora muito mais, mas guarda bem mais energia.</div><div class="mx"><button class="btn dark" id="mClose">Entendi, vamos explorar</button></div></div></div>
+</div></div>
+<script>window.__WARM=0;
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var vp=$('vp'),stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');
+var rand=Math.random,PI=Math.PI,sin=Math.sin,cos=Math.cos,TAU=PI*2;
+var clamp=function(v,a,b){return v<a?a:v>b?b:v};
+var lerp=function(a,b,t){return a+(b-a)*t};
+var fmt=function(v,d){return (+v).toFixed(d==null?1:d).replace('.',',')};
+var fmtI=function(v){return Math.round(v).toLocaleString('pt-BR')};
+var mix=function(a,b,t){return [lerp(a[0],b[0],t)|0,lerp(a[1],b[1],t)|0,lerp(a[2],b[2],t)|0]};
+var rgb=function(c,a){return a==null?'rgb('+c[0]+','+c[1]+','+c[2]+')':'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'};
+var ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+var SD=1,H=800,cw=0,ch=0,time=0,speed=1,paused=false;
+function layout(){var w=document.documentElement.clientWidth||innerWidth;SD=clamp(w/1440,0.4,2.4);H=Math.max(790,Math.round(innerHeight/SD));stage.style.height=H+'px';stage.style.transform='scale('+SD+')';center();}
+function center(){var w=document.documentElement.clientWidth||innerWidth,sw=1440*SD,sh=H*SD;vp.style.width=Math.max(w,sw)+'px';vp.style.height=Math.max(innerHeight,sh)+'px';stage.style.left=Math.max(0,(w-sw)/2)+'px';stage.style.top=Math.max(0,(innerHeight-sh)/2)+'px';}
+layout();layout();
+function sizeCanvas(){cw=cv.clientWidth;ch=cv.clientHeight;var k=SD*(window.devicePixelRatio||1);cv.width=Math.round(cw*k);cv.height=Math.round(ch*k);ctx.setTransform(k,0,0,k,0,0);if(typeof iResize==='function')iResize();}
+function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*cw,(e.clientY-r.top)/r.height*ch];}
+var tip=$('tip');
+function showTip(t,d,x,y){tip.innerHTML='<b>'+t+'</b>'+d;tip.style.left=Math.min(x,cw-270)+'px';tip.style.top=Math.min(y,ch-110)+'px';tip.style.opacity=1;}
+function hideTip(){tip.style.opacity=0;}
+function setStrip(i,txt,pct){$('v'+i).textContent=txt;$('b'+i).style.width=clamp(pct,0,100)+'%';}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function bindSeg(id,cb){var el=$(id);Array.prototype.forEach.call(el.children,function(b){b.onclick=function(){Array.prototype.forEach.call(el.children,function(x){x.classList.remove('on')});b.classList.add('on');cb(b.dataset.v);};});}
+function bindRange(id,lab,f,cb){var el=$(id);function up(){var v=+el.value;if(lab)$(lab).textContent=f(v);cb(v);}el.addEventListener('input',up);up();return el;}
+
+
+var mode='c',P=50,Bcap=100,Tcap=60,Be=0,H=0,hrs=0,water=0,bub=[],drops=[],puff=[];
+var KWH=33.3,ETA_E=.7,ETA_F=.5,ETA_B=.95;
+bindRange('sP','lP',function(v){return v+' kW'},function(v){P=v});bindRange('sB','lB',function(v){return v+' kWh'},function(v){Bcap=v;Be=Math.min(Be,Bcap)});bindRange('sT','lT',function(v){return v+' kg'},function(v){Tcap=v;H=Math.min(H,Tcap)});
+bindSeg('md',function(v){mode=v});
+$('bFull').onclick=function(){Be=Bcap;H=Tcap};$('bEmpty').onclick=function(){Be=0;H=0};
+function iReset(){Be=0;H=0;hrs=0;water=0;mode='c';Array.prototype.forEach.call($('md').children,function(b){b.classList.toggle('on',b.dataset.v==='c')});}
+var in_={el:0,fc:0,bc:0,bd:0};
+function iUpdate(dt){var dh=dt*1;hrs+=dh;in_={el:0,fc:0,bc:0,bd:0};
+ if(mode==='c'){ if(H<Tcap){var kg=P*ETA_E/KWH*dh;kg=Math.min(kg,Tcap-H);H+=kg;water+=kg*9;in_.el=kg>0?1:0;} if(Be<Bcap){Be=Math.min(Bcap,Be+P*ETA_B*dh);in_.bc=1;} }
+ else{ if(H>0){var use=P/ETA_F/KWH*dh;use=Math.min(use,H);H-=use;in_.fc=use>0?1:0;} if(Be>0){Be=Math.max(0,Be-P/ETA_B*dh);in_.bd=1;} }
+ if(in_.el&&rand()<dt*30*Math.min(2,P/60+.3)){bub.push({k:'h',x:rand(),y:0,v:40+rand()*30});bub.push({k:'o',x:rand(),y:0,v:34+rand()*20});}
+ if(in_.fc&&rand()<dt*14){drops.push({t:0});}
+ for(var i=bub.length-1;i>=0;i--){bub[i].y+=bub[i].v*dt;if(bub[i].y>70)bub.splice(i,1);}
+ for(i=drops.length-1;i>=0;i--){drops[i].t+=dt*.8;if(drops[i].t>1)drops.splice(i,1);}}
+var POS={};
+function flow(a,b,col,on,rev,wd){ctx.lineCap='round';ctx.strokeStyle='rgba(255,255,255,.1)';ctx.lineWidth=10;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();if(on){ctx.strokeStyle=col;ctx.lineWidth=wd||5;ctx.setLineDash([12,12]);ctx.lineDashOffset=-time*50*(rev?-1:1);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);}}
+function house(x,y,on){ctx.fillStyle='#EAF3F8';ctx.beginPath();ctx.moveTo(x-20,y);ctx.lineTo(x,y-26);ctx.lineTo(x+20,y);ctx.lineTo(x+20,y+26);ctx.lineTo(x-20,y+26);ctx.closePath();ctx.fill();ctx.fillStyle=on?'#FFD24A':'#9FB4BF';ctx.fillRect(x-7,y+3,14,14);}
+function iDraw(){var w=cw,h=ch;var g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0C2740');g.addColorStop(1,'#08182B');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ var y1=h*.32,y2=h*.78;ctx.fillStyle='rgba(255,255,255,.04)';rr(ctx,14,h*.12,w-28,h*.40,18);ctx.fill();rr(ctx,14,h*.58,w-28,h*.38,18);ctx.fill();
+ ctx.font='900 12px Nunito,system-ui,sans-serif';ctx.fillStyle='#8FE3D3';ctx.fillText('CAMINHO 1 · HIDROGÊNIO VERDE',w*.22,h*.12+22);ctx.fillStyle='#8FC4E8';ctx.fillText('CAMINHO 2 · BATERIA DE ÍON-LÍTIO',30,h*.58+22);
+ var ch_=mode==='c';
+ POS={src1:[w*.08,y1],el:[w*.29,y1],tk:[w*.54,y1],fc:[w*.76,y1],ho1:[w*.93,y1],src2:[w*.08,y2],bt:[w*.5,y2],ho2:[w*.93,y2]};
+ // fontes
+ [POS.src1,POS.src2].forEach(function(s,k){ctx.fillStyle='#FFD24A';ctx.beginPath();ctx.arc(s[0]-12,s[1]-6,13,0,TAU);ctx.fill();ctx.strokeStyle='#EDF4F8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(s[0]+16,s[1]+22);ctx.lineTo(s[0]+16,s[1]-8);ctx.stroke();ctx.save();ctx.translate(s[0]+16,s[1]-8);ctx.rotate(time*(ch_?2:.3));for(var i=0;i<3;i++){ctx.rotate(TAU/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-16);ctx.stroke();}ctx.restore();});
+ // tubulacoes
+ flow([POS.src1[0]+38,y1],[POS.el[0]-48,y1],'#FFD24A',ch_,false);flow([POS.el[0]+48,y1],[POS.tk[0]-62,y1],'#7FE0D0',ch_&&in_.el,false);flow([POS.tk[0]+62,y1],[POS.fc[0]-44,y1],'#7FE0D0',!ch_&&in_.fc,false);flow([POS.fc[0]+44,y1],[POS.ho1[0]-26,y1],'#FFD24A',!ch_&&in_.fc,false);
+ flow([POS.src2[0]+38,y2],[POS.bt[0]-62,y2],'#FFD24A',ch_&&in_.bc,false);flow([POS.bt[0]+62,y2],[POS.ho2[0]-26,y2],'#FFD24A',!ch_&&in_.bd,false);
+ // eletrolisador
+ var e=POS.el;ctx.fillStyle='rgba(60,150,220,.35)';ctx.strokeStyle='#8FE3D3';ctx.lineWidth=3;rr(ctx,e[0]-44,e[1]-56,88,112,12);ctx.fill();ctx.stroke();
+ ctx.fillStyle='rgba(40,120,200,.55)';rr(ctx,e[0]-40,e[1]-20,80,72,8);ctx.fill();ctx.fillStyle='#E2E8EE';ctx.fillRect(e[0]-22,e[1]-36,6,80);ctx.fillRect(e[0]+16,e[1]-36,6,80);
+ for(var i=0;i<bub.length;i++){var b=bub[i],bx=e[0]+(b.k==='h'?-19:19)+(b.x-.5)*14,by=e[1]+40-b.y;ctx.fillStyle=b.k==='h'?'rgba(180,255,240,.9)':'rgba(255,150,120,.9)';ctx.beginPath();ctx.arc(bx,by,b.k==='h'?3.2:4.4,0,TAU);ctx.fill();}
+ ctx.fillStyle='#fff';ctx.font='900 13px Nunito,system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('Eletrolisador',e[0],e[1]+78);ctx.font='800 11.5px Nunito,system-ui,sans-serif';ctx.fillStyle='#BFD8E6';ctx.fillText('2 H₂O → 2 H₂ + O₂',e[0],e[1]+94);ctx.fillStyle='#8FE3D3';ctx.fillText('H₂',e[0]-19,e[1]-62);ctx.fillStyle='#FF9A7A';ctx.fillText('O₂',e[0]+19,e[1]-62);
+ // tanque H2
+ var t=POS.tk,tw=124,th=76;ctx.fillStyle='rgba(255,255,255,.06)';ctx.strokeStyle='#8FE3D3';ctx.lineWidth=3;rr(ctx,t[0]-tw/2,t[1]-th/2,tw,th,36);ctx.fill();ctx.stroke();ctx.save();rr(ctx,t[0]-tw/2+3,t[1]-th/2+3,tw-6,th-6,33);ctx.clip();var fl=Tcap>0?H/Tcap:0;g=ctx.createLinearGradient(0,t[1]-th/2,0,t[1]+th/2);g.addColorStop(0,'#5FE0C6');g.addColorStop(1,'#0E8F7E');ctx.fillStyle=g;ctx.fillRect(t[0]-tw/2,t[1]+th/2-th*fl,tw,th*fl);ctx.restore();
+ ctx.fillStyle='#fff';ctx.font='900 17px Nunito,system-ui,sans-serif';ctx.fillText(fmt(H,1)+' kg',t[0],t[1]+6);ctx.font='900 13px Nunito,system-ui,sans-serif';ctx.fillText('Tanque de H₂',t[0],t[1]+62);ctx.font='800 11.5px Nunito,system-ui,sans-serif';ctx.fillStyle='#BFD8E6';ctx.fillText(fmtI(H*KWH)+' kWh de energia',t[0],t[1]+78);
+ // celula combustivel
+ var f=POS.fc;ctx.fillStyle='rgba(255,255,255,.07)';ctx.strokeStyle='#F5A524';ctx.lineWidth=3;rr(ctx,f[0]-38,f[1]-48,76,96,12);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(245,165,36,.5)';ctx.fillRect(f[0]-4,f[1]-48,8,96);ctx.fillStyle='#fff';ctx.font='900 13px Nunito,system-ui,sans-serif';ctx.fillText('Célula a combustível',f[0],f[1]+68);ctx.font='800 11.5px Nunito,system-ui,sans-serif';ctx.fillStyle='#BFD8E6';ctx.fillText('H₂ + ½ O₂ → H₂O',f[0],f[1]+84);
+ for(i=0;i<drops.length;i++){var d=drops[i];ctx.fillStyle='rgba(120,200,255,'+(1-d.t)+')';ctx.beginPath();ctx.arc(f[0]+10,f[1]+50+d.t*20,3.5,0,TAU);ctx.fill();}
+ // casas
+ house(POS.ho1[0],POS.ho1[1],!ch_&&in_.fc);house(POS.ho2[0],POS.ho2[1],!ch_&&in_.bd);
+ // bateria
+ var b2=POS.bt,bw=132,bh=62;ctx.fillStyle='rgba(255,255,255,.06)';ctx.strokeStyle='#8FC4E8';ctx.lineWidth=3;rr(ctx,b2[0]-bw/2,b2[1]-bh/2,bw,bh,12);ctx.fill();ctx.stroke();ctx.fillStyle='#8FC4E8';ctx.fillRect(b2[0]+bw/2,b2[1]-10,7,20);ctx.save();rr(ctx,b2[0]-bw/2+3,b2[1]-bh/2+3,bw-6,bh-6,9);ctx.clip();var bf=Bcap>0?Be/Bcap:0;g=ctx.createLinearGradient(b2[0]-bw/2,0,b2[0]+bw/2,0);g.addColorStop(0,'#2A6FB0');g.addColorStop(1,'#5FB3F0');ctx.fillStyle=g;ctx.fillRect(b2[0]-bw/2,b2[1]-bh/2,bw*bf,bh);ctx.restore();
+ ctx.fillStyle='#fff';ctx.font='900 17px Nunito,system-ui,sans-serif';ctx.fillText(fmtI(Be)+' kWh',b2[0],b2[1]+6);ctx.font='900 13px Nunito,system-ui,sans-serif';ctx.fillText('Bateria',b2[0],b2[1]+50);
+ if(Be>=Bcap-.01&&mode==='c'){ctx.fillStyle='#FF9A7A';ctx.font='900 12px Nunito,system-ui,sans-serif';ctx.fillText('CHEIA: não aceita mais energia',b2[0],b2[1]-42);}if(Be<=.01&&mode==='d'){ctx.fillStyle='#FF9A7A';ctx.font='900 12px Nunito,system-ui,sans-serif';ctx.fillText('VAZIA: acabou a energia',b2[0],b2[1]-42);}
+ if(H>=Tcap-.001&&mode==='c'){ctx.fillStyle='#FF9A7A';ctx.font='900 12px Nunito,system-ui,sans-serif';ctx.fillText('TANQUE CHEIO',t[0],t[1]-52);}if(H<=.001&&mode==='d'){ctx.fillStyle='#FF9A7A';ctx.font='900 12px Nunito,system-ui,sans-serif';ctx.fillText('TANQUE VAZIO',t[0],t[1]-52);}
+ ctx.textAlign='left';}
+function iUi(){var hh=hrs;$('el').textContent=hh<48?fmtI(hh)+' h':fmt(hh/24,1)+' dias';var c=mode==='c';$('modeBadge').textContent=c?'Sobra de energia: ARMAZENANDO':'Falta de energia: DEVOLVENDO';$('modeBadge').style.background=c?'rgba(14,143,126,.8)':'rgba(201,138,11,.8)';
+ setStrip(1,fmt(H,1)+' kg',H/Tcap*100);setStrip(2,fmtI(Be)+' kWh',Be/Bcap*100);setStrip(3,'35 % × 90 %',35);setStrip(4,fmtI(water)+' L',Math.min(100,water/600*100));}
+cv.addEventListener('pointermove',function(e){var p=pos(e),T={el:['Eletrolisador','Usa eletricidade para quebrar a água em H₂ (cátodo) e O₂ (ânodo). Eficiência ~70%.'],tk:['Tanque de hidrogênio','Guarda H₂ comprimido. 1 kg guarda ~33 kWh, mas o gás ocupa muito volume.'],fc:['Célula a combustível','Combina H₂ com O₂ do ar e gera eletricidade, calor e água. Eficiência ~50%.'],bt:['Bateria de íon-lítio','Eficiência alta (~90% ida e volta), resposta imediata, mas custa caro por kWh de armazenamento longo.']},best=null;for(var k in T){if(POS[k]&&Math.hypot(p[0]-POS[k][0],p[1]-POS[k][1])<62)best=k;}if(best)showTip(T[best][0],T[best][1],p[0],p[1]);else hideTip();});
+cv.addEventListener('pointerleave',hideTip);
+
+
+sizeCanvas();
+if(typeof iInit==='function')iInit();
+$('bPlay').onclick=function(){paused=!paused;$('tPlay').textContent=paused?'Retomar':'Pausar';$('icPlay').innerHTML=paused?'<path d="M5 3l12 7-12 7z"/>':'<rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/>';};
+$('bSpd').onclick=function(){speed=speed===1?2:speed===2?4:1;$('tSpd').textContent='Vel. '+speed+'×';};
+$('bRst').onclick=function(){speed=1;$('tSpd').textContent='Vel. 1×';if(typeof iReset==='function')iReset();};
+$('bHow').onclick=function(){$('modal').className='show';};
+$('mClose').onclick=function(){$('modal').className='';};
+$('modal').onclick=function(e){if(e.target===this)this.className='';};
+window.addEventListener('resize',function(){center();sizeCanvas();});
+var last=performance.now(),uiT=0;
+if(typeof iUpdate==='function'){for(var w0=0;w0<(window.__WARM||0);w0++)iUpdate(.05);}
+function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!paused){var d2=dt*speed,n=Math.ceil(d2/.034),h2=d2/n;for(var s=0;s<n;s++){time+=h2;if(typeof iUpdate==='function')iUpdate(h2);}}
+ if(typeof iDraw==='function')iDraw();
+ uiT-=dt;if(uiT<=0){uiT=.05;if(typeof iUi==='function')iUi(dt);}
+ requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+window.__dbg=window.__dbg||{};window.__step=function(n){for(var i=0;i<n;i++){time+=.05;if(typeof iUpdate==='function')iUpdate(.05);}};
+})();
+</script></body></html>

@@ -1,0 +1,261 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mini rede elétrica</title><link rel="stylesheet" href="fonts.css"><style>
+:root{--ink:#12263A;--mut:#4E6577;--line:#D3E2E8;--sun:#F5A524;--ir:#FF5A36;--teal:#0E8F7E;--navy:#1D4F73;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(160deg,#E8F0F3 0%,#D9E7EC 100%);background-attachment:fixed;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#vp{position:relative;overflow:visible}
+#stage{position:absolute;left:0;top:0;width:1440px;transform-origin:0 0;padding:20px 24px 10px;display:flex;flex-direction:column;gap:14px}
+button{font-family:inherit}
+/* cabeçalho */
+#hd{display:flex;align-items:center;justify-content:space-between;height:60px;flex:none}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:50px;height:50px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#FFE08A,#F5A524 55%,#E0701B);box-shadow:0 8px 20px rgba(245,165,36,.35);display:grid;place-items:center}
+.brand h1{white-space:nowrap;margin:0;font-size:29px;line-height:1;font-weight:900;letter-spacing:-.3px}
+.brand p{white-space:nowrap;margin:5px 0 0;font-size:13.5px;font-weight:700;color:var(--mut)}
+.logos{height:52px;padding:0 14px;background:#fff;border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;gap:12px}
+.logos i{width:1px;height:30px;background:var(--line)}
+.logos img{display:block;width:auto}
+.hbtns{display:flex;gap:8px}
+.btn{white-space:nowrap;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(18,38,58,.12)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+/* principal */
+#main{display:flex;gap:16px;flex:1;min-height:0}
+#sceneCard{position:relative;flex:1;border-radius:26px;overflow:hidden;box-shadow:0 14px 34px rgba(18,38,58,.22);background:#0b1f33;min-width:0}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;cursor:crosshair}
+.glass{background:rgba(9,24,40,.62);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:16px}
+#legend{position:absolute;left:14px;top:14px;display:flex;gap:8px}
+.pill{display:flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;user-select:none;transition:opacity .2s,background .2s}
+.pill .dot{width:11px;height:11px;border-radius:50%}
+.pill.off{opacity:.42}
+#gauge{position:absolute;right:14px;top:14px;width:250px;padding:12px 14px}
+#gauge h4,.lab{margin:0;font-size:11.5px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+#gauge h4{color:#BFD8E6;margin-bottom:9px}
+.grow{margin-top:8px}
+.grow .t{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:4px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:99px;width:50%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:470px;padding:11px 16px 10px}
+#cap .n{font-size:11px;font-weight:900;letter-spacing:1.3px;color:#8FE3D3;margin-bottom:3px}
+#cap p{margin:0;font-size:14px;line-height:1.35;font-weight:700;min-height:38px}
+#dots{display:flex;gap:7px;margin-top:8px}
+#dots i{width:26px;height:5px;border-radius:9px;background:rgba(255,255,255,.22);cursor:pointer;overflow:hidden;position:relative}
+#dots i.on{background:rgba(255,255,255,.28)}
+#dots i.on:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:#8FE3D3}
+#tip{position:absolute;pointer-events:none;z-index:5;max-width:250px;padding:9px 12px;font-size:12.5px;line-height:1.35;font-weight:700;opacity:0;transition:opacity .15s;transform:translate(14px,14px)}
+#tip b{display:block;font-size:13px;margin-bottom:2px;color:#8FE3D3}
+/* coluna lateral */
+#side{width:410px;display:flex;flex-direction:column;gap:14px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 20px;box-shadow:0 6px 18px rgba(18,38,58,.06)}
+.lab{color:var(--mut)}
+#c1{flex:none}
+.big{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.big .v{font-size:54px;line-height:1;font-weight:900;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.big .u{font-size:20px;font-weight:800;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:800;background:#EEF3F6;color:var(--mut);margin-left:auto}
+#rng{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:99px;outline:none;margin:14px 0 0;background:linear-gradient(90deg,#3E9BD3 0%,#8FD0B7 25%,#F4C35A 55%,#F08A4B 78%,#E2512F 100%);cursor:pointer}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35);transition:transform .12s}
+#rng::-webkit-slider-thumb:hover{transform:scale(1.12)}
+#rng::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 4px 12px rgba(18,38,58,.35)}
+.marks{position:relative;height:30px;font-size:11.5px;font-weight:800;color:var(--mut)}
+.marks span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.marks span:before{content:"";position:absolute;left:50%;top:-5px;width:2px;height:6px;background:#9FB4BF;transform:translateX(-50%)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.ch{height:32px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;transition:all .15s}
+.ch small{font-weight:700;color:var(--mut);margin-left:5px;font-size:11.5px}
+.ch:hover{border-color:#9FB4BF;transform:translateY(-1px)}
+.ch.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ch.on small{color:#B9CCD6}
+.acts{display:flex;gap:10px;margin-top:12px}
+.act{flex:1;height:46px;border-radius:15px;border:0;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;color:#fff;transition:transform .12s,box-shadow .12s;box-shadow:0 8px 18px rgba(18,38,58,.16)}
+.act:hover{transform:translateY(-2px)}.act:active{transform:scale(.97)}
+.act.em{background:linear-gradient(135deg,#5B6B78,#2C3A47)}
+.act.pl{background:linear-gradient(135deg,#2EAA6B,#13805A)}
+.act svg{width:22px;height:22px}
+#c2{flex:1;min-height:0;display:flex;gap:6px}
+#thermo{flex:none;width:118px;height:100%;min-height:150px}
+#tr{flex:1;display:flex;flex-direction:column}
+.tnum{font-size:46px;font-weight:900;letter-spacing:-1.5px;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+.tnum small{font-size:22px;font-weight:800;color:var(--mut);margin-left:3px}
+.delta{margin-top:6px;font-size:15px;font-weight:800}
+.status{margin-top:8px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-weight:800;font-size:13px;line-height:1.25;transition:background .4s,color .4s}
+.status i{width:10px;height:10px;border-radius:50%;flex:none}
+.fact{margin-top:auto;font-size:11.5px;line-height:1.35;font-weight:700;color:var(--mut)}
+/* faixa de impactos */
+#strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:none}
+.im{display:flex;gap:14px;align-items:center;padding:13px 18px}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.ico svg{width:30px;height:30px}
+.im .tx{flex:1;min-width:0}
+.im .nm{font-size:12.5px;font-weight:900;color:var(--mut);letter-spacing:.2px}
+.im .vl{font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.im .ds{font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.25;margin-top:1px}
+.im .bar{background:#E7EEF2;margin-top:7px;height:7px}
+#ft{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);flex:none;padding:0 4px}
+/* modal */
+#modal{position:absolute;inset:0;z-index:20;background:rgba(10,26,42,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
+#modal.show{display:flex}
+#mbox{width:900px;background:#fff;border-radius:28px;padding:30px 34px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#mbox h2{margin:0 0 4px;font-size:28px;font-weight:900}
+#mbox .sub{color:var(--mut);font-weight:700;margin-bottom:18px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.st{background:#F2F7F9;border-radius:20px;padding:18px}
+.st .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;margin-bottom:10px}
+.st h3{margin:0 0 6px;font-size:17px;font-weight:900}
+.st p{margin:0;font-size:14px;line-height:1.45;font-weight:600;color:#2C4558}
+.mnote{margin-top:16px;padding:14px 18px;border-radius:16px;background:#FFF5E3;color:#6B4510;font-size:14px;font-weight:700;line-height:1.45}
+.mx{display:flex;justify-content:flex-end;margin-top:18px}
+.brand h1{font-size:26px!important}
+.btn{padding:0 11px!important;font-size:13px!important;gap:6px!important}.hbtns{gap:6px!important}.logos{zoom:.82;padding:0 10px!important;gap:9px!important}
+
+.card.pad0{padding:0}
+.sl{margin-top:12px}.sl .t{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:4px}.sl .t b{font-variant-numeric:tabular-nums}
+input[type=range].r{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;outline:none;background:#DCE8ED;cursor:pointer;display:block}
+input[type=range].r::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 3px 10px rgba(18,38,58,.3)}
+input[type=range].r::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--ink)}
+.seg{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sg{height:34px;padding:0 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;cursor:pointer;color:var(--ink);transition:all .15s}
+.sg:hover{border-color:#9FB4BF;transform:translateY(-1px)}.sg.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.h3{margin:0;font-size:15px;font-weight:900}
+.mut{color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.4}
+.ov{position:absolute;z-index:3}
+.kpi{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px;font-weight:800}
+.kpi:last-child{border-bottom:0}.kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.brand h1{font-size:26px!important}
+.btn{padding:0 11px!important;font-size:13px!important;gap:6px!important}.hbtns{gap:6px!important}.logos{zoom:.82;padding:0 10px!important;gap:9px!important}
+.tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:900;background:#EEF3F6;color:var(--mut)}
+#side{overflow:visible}
+.scroll{overflow:auto}
+#side{width:410px}</style></head><body>
+<div id="vp"><div id="stage">
+<div id="hd"><div class="brand"><a href="index.html#praticas" title="Voltar ao início" style="text-decoration:none"><div class="mark" style="background:radial-gradient(circle at 35% 30%,#9FE3D6,#0E8F7E 55%,#1D4F73)"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="6" fill="#fff"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M15 2v4M15 24v4M2 15h4M24 15h4M5.8 5.8l2.8 2.8M21.4 21.4l2.8 2.8M5.8 24.2l2.8-2.8M21.4 8.6l2.8-2.8"/></g></svg></div></a><div><h1>Mini rede elétrica</h1><p>Microrrede com solar, eólica, bateria e rede</p></div></div>
+
+<div class="hbtns"><a class="btn" href="index.html#praticas" title="Voltar ao menu" style="text-decoration:none"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Início</a><button class="btn" id="bPlay"><svg viewBox="0 0 20 20" fill="currentColor" id="icPlay"><rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/></svg><span id="tPlay">Pausar</span></button><button class="btn" id="bSpd"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6 5-6 5zM11 5l6 5-6 5z"/></svg><span id="tSpd">Vel. 1×</span></button><button class="btn" id="bRst"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v4h4"/></svg>Reiniciar</button><button class="btn dark" id="bHow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg>Como funciona</button></div></div>
+<div id="main"><div id="sceneCard"><canvas id="cv"></canvas><div class="ov glass" style="left:14px;top:14px;padding:9px 16px"><span class="lab" style="color:#BFD8E6">Hora</span><div id="clk" style="font-size:34px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums">06:00</div></div>
+<div class="ov glass" id="alert" style="left:50%;top:14px;transform:translateX(-50%);padding:9px 18px;font-weight:900;font-size:14px;display:none;background:rgba(160,20,30,.8)">APAGÃO: carga sem atendimento</div><div id="tip" class="glass"></div></div><div id="side"><div class="card"><div class="lab">Geração, bateria e carga</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px">
+<div class="sl"><div class="t"><span>Solar</span><b id="lS">120 kWp</b></div><input type="range" class="r" id="sS" min="0" max="200" step="5" value="120"></div>
+<div class="sl"><div class="t"><span>Eólica</span><b id="lW">60 kW</b></div><input type="range" class="r" id="sW" min="0" max="120" step="5" value="60"></div>
+<div class="sl"><div class="t"><span>Bateria</span><b id="lB">200 kWh</b></div><input type="range" class="r" id="sB" min="0" max="400" step="10" value="200"></div>
+<div class="sl"><div class="t"><span>Demanda</span><b id="lL">100 %</b></div><input type="range" class="r" id="sL" min="40" max="200" step="5" value="100"></div>
+<div class="sl"><div class="t"><span>Nuvens</span><b id="lC">20 %</b></div><input type="range" class="r" id="sC" min="0" max="100" step="1" value="20"></div>
+<div class="sl"><div class="t"><span>Vento</span><b id="lV">8 m/s</b></div><input type="range" class="r" id="sV" min="0" max="20" step=".5" value="8"></div></div></div>
+<div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 14px"><div><div class="lab">Rede principal</div><div class="seg" id="mg"><button class="sg on" data-v="1">Conectada</button><button class="sg" data-v="0">Ilhada</button></div></div><div><div class="lab">Gerador diesel</div><div class="seg" id="dz"><button class="sg on" data-v="1">Disponível</button><button class="sg" data-v="0">Desligado</button></div></div></div></div>
+<div class="card" style="flex:1;display:flex;flex-direction:column;min-height:0"><div class="lab">Dia da microrrede (kW)</div><canvas id="mini" style="width:100%;flex:1;min-height:90px;margin-top:4px"></canvas><div style="display:flex;gap:12px;font-size:11.5px;font-weight:800;color:var(--mut)"><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#14A06A;margin-right:5px"></i>Renovável</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#E2512F;margin-right:5px"></i>Rede/diesel</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#12263A;margin-right:5px"></i>Carga</span></div></div></div></div>
+<div id="strip"><div class="card im"><div class="ico" style="background:#DDF3E8"><svg viewBox="0 0 24 24" fill="none" stroke="#14A06A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-10 6-16 16-16 0 10-6 16-16 16zM5 21l8-8"/></svg></div><div class="tx"><div class="nm">Energia renovável</div><div class="vl" id="v1">–</div><div class="ds">% da carga atendida pelo sol e vento</div><div class="bar"><b id="b1" style="background:#14A06A"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#E3EEFB"><svg viewBox="0 0 24 24" fill="none" stroke="#1D4F73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M7 10v4M11 10v4"/></svg></div><div class="tx"><div class="nm">Carga da bateria</div><div class="vl" id="v2">–</div><div class="ds">% de estado de carga (SOC)</div><div class="bar"><b id="b2" style="background:#1D4F73"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#FFF1D6"><svg viewBox="0 0 24 24" fill="none" stroke="#C98A0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></div><div class="tx"><div class="nm">Energia da rede e diesel</div><div class="vl" id="v3">–</div><div class="ds">kWh consumidos no período</div><div class="bar"><b id="b3" style="background:#C98A0B"></b></div></div></div>
+<div class="card im"><div class="ico" style="background:#FDE9DD"><svg viewBox="0 0 24 24" fill="none" stroke="#E2512F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1A4.5 4.5 0 0 1 17 18z"/></svg></div><div class="tx"><div class="nm">CO₂ emitido</div><div class="vl" id="v4">–</div><div class="ds">kg no período simulado</div><div class="bar"><b id="b4" style="background:#E2512F"></b></div></div></div>
+</div>
+<div id="ft"><span><b style="color:#12263A">Criado por Angelo Gabriel dos Santos</b> · PPGM / UFBA · PEI0047 – Introdução à Transição Energética · Profa. Alana Almeida</span><span>Modelo didático. Rede: 0,4 kg CO₂/kWh · Diesel: 0,8 kg CO₂/kWh.</span></div>
+<div id="modal"><div id="mbox"><h2>Como funciona uma microrrede</h2><div class="sub">Uma microrrede combina geração local, bateria e cargas, e pode operar conectada à rede principal ou isolada dela.</div><div class="steps"><div class="st"><div class="num" style="background:#F5A524">1</div><h3>Gerar e consumir</h3><p>Sol e vento geram quando o clima permite. A carga das casas varia ao longo do dia, com picos de manhã e à noite.</p></div><div class="st"><div class="num" style="background:#1D4F73">2</div><h3>Balancear em tempo real</h3><p>Sobrou energia: a bateria carrega ou o excedente vai para a rede. Faltou: a bateria descarrega e, se preciso, entra a rede ou o diesel.</p></div><div class="st"><div class="num" style="background:#E2512F">3</div><h3>Resiliência</h3><p>Se a rede cai, a microrrede ilhada continua funcionando enquanto houver bateria e geração. Sem nada disso, há apagão.</p></div></div><div class="mnote">Como usar: troque as capacidades de solar, eólica e bateria, mude o clima e a demanda e veja a renovável, o SOC e as emissões. Teste "Ilhada" com e sem diesel para provocar um apagão.</div><div class="mx"><button class="btn dark" id="mClose">Entendi, vamos explorar</button></div></div></div>
+</div></div>
+<script>window.__WARM=0;
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var vp=$('vp'),stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');
+var rand=Math.random,PI=Math.PI,sin=Math.sin,cos=Math.cos,TAU=PI*2;
+var clamp=function(v,a,b){return v<a?a:v>b?b:v};
+var lerp=function(a,b,t){return a+(b-a)*t};
+var fmt=function(v,d){return (+v).toFixed(d==null?1:d).replace('.',',')};
+var fmtI=function(v){return Math.round(v).toLocaleString('pt-BR')};
+var mix=function(a,b,t){return [lerp(a[0],b[0],t)|0,lerp(a[1],b[1],t)|0,lerp(a[2],b[2],t)|0]};
+var rgb=function(c,a){return a==null?'rgb('+c[0]+','+c[1]+','+c[2]+')':'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'};
+var ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+var SD=1,H=800,cw=0,ch=0,time=0,speed=1,paused=false;
+function layout(){var w=document.documentElement.clientWidth||innerWidth;SD=clamp(w/1440,0.4,2.4);H=Math.max(790,Math.round(innerHeight/SD));stage.style.height=H+'px';stage.style.transform='scale('+SD+')';center();}
+function center(){var w=document.documentElement.clientWidth||innerWidth,sw=1440*SD,sh=H*SD;vp.style.width=Math.max(w,sw)+'px';vp.style.height=Math.max(innerHeight,sh)+'px';stage.style.left=Math.max(0,(w-sw)/2)+'px';stage.style.top=Math.max(0,(innerHeight-sh)/2)+'px';}
+layout();layout();
+function sizeCanvas(){cw=cv.clientWidth;ch=cv.clientHeight;var k=SD*(window.devicePixelRatio||1);cv.width=Math.round(cw*k);cv.height=Math.round(ch*k);ctx.setTransform(k,0,0,k,0,0);if(typeof iResize==='function')iResize();}
+function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*cw,(e.clientY-r.top)/r.height*ch];}
+var tip=$('tip');
+function showTip(t,d,x,y){tip.innerHTML='<b>'+t+'</b>'+d;tip.style.left=Math.min(x,cw-270)+'px';tip.style.top=Math.min(y,ch-110)+'px';tip.style.opacity=1;}
+function hideTip(){tip.style.opacity=0;}
+function setStrip(i,txt,pct){$('v'+i).textContent=txt;$('b'+i).style.width=clamp(pct,0,100)+'%';}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function bindSeg(id,cb){var el=$(id);Array.prototype.forEach.call(el.children,function(b){b.onclick=function(){Array.prototype.forEach.call(el.children,function(x){x.classList.remove('on')});b.classList.add('on');cb(b.dataset.v);};});}
+function bindRange(id,lab,f,cb){var el=$(id);function up(){var v=+el.value;if(lab)$(lab).textContent=f(v);cb(v);}el.addEventListener('input',up);up();return el;}
+
+
+var Ssz=120,Wsz=60,Bsz=200,Lm=1,cl=.2,vw=8,conn=1,dz=1,hour=6,soc=.5,day=0;
+var acc={ren:0,load:0,imp:0,die:0,co2:0},DAYP=[],F={s:0,w:0,b:0,g:0,d:0,l:0,lu:0,ch:0,ex:0,cur:0};
+var mini=$('mini'),mctx=mini.getContext('2d');
+bindRange('sS','lS',function(v){return v+' kWp'},function(v){Ssz=v});bindRange('sW','lW',function(v){return v+' kW'},function(v){Wsz=v});bindRange('sB','lB',function(v){return v+' kWh'},function(v){Bsz=v});
+bindRange('sL','lL',function(v){return v+' %'},function(v){Lm=v/100});bindRange('sC','lC',function(v){return v+' %'},function(v){cl=v/100});bindRange('sV','lV',function(v){return fmt(v)+' m/s'},function(v){vw=v});
+bindSeg('mg',function(v){conn=+v});bindSeg('dz',function(v){dz=+v});
+function iReset(){hour=6;soc=.5;acc={ren:0,load:0,imp:0,die:0,co2:0};DAYP=[];}
+function iResize(){mini.width=mini.clientWidth*2;mini.height=mini.clientHeight*2;}
+function loadAt(h){var b=.38+.35*Math.exp(-Math.pow((h-7.5)/1.6,2))+.62*Math.exp(-Math.pow((h-19.5)/2.1,2))+.12*Math.exp(-Math.pow((h-13)/3,2));return 100*Lm*b*.9;}
+function solAt(h){var a=(h-6)/12*PI;return a>0&&a<PI?Ssz*sin(a)*(1-.8*cl)*.92:0;}
+function windAt(t){var v=vw+2.2*sin(t*.9)+1.3*sin(t*2.3+1);v=Math.max(0,v);var f=v<3?0:v>=22?0:v>=12?1:Math.pow((v-3)/9,3);return Wsz*f;}
+function iUpdate(dt){var dh=dt*.6;hour+=dh;if(hour>=24){hour-=24;}
+ var S=solAt(hour),W=windAt(time),L=loadAt(hour),net=S+W-L,cap=Bsz,pmax=cap*.5,B=0,G=0,D=0,cur=0,lu=0;
+ if(net>=0){var room=(0.98-soc)*cap/dh,ch=Math.min(net,pmax,Math.max(0,room));B=-ch;var rest=net-ch;if(conn){G=-Math.min(rest,60);cur=rest+G;}else cur=rest;}
+ else{var need=-net,avail=(soc-.1)*cap/dh,ds=Math.min(need,pmax,Math.max(0,avail));B=ds;var rest2=need-ds;if(rest2>0){if(conn){var g=Math.min(rest2,100);G=g;rest2-=g;}if(rest2>0&&dz){D=Math.min(rest2,80);rest2-=D;}lu=Math.max(0,rest2);}}
+ soc=clamp(soc-(B>0?B/.95:B*.95)*dh/Math.max(cap,1),0,1);if(cap<1)soc=0;
+ F={s:S,w:W,b:B,g:G,d:D,l:L,lu:lu,cur:cur};
+ var served=L-lu;acc.load+=served*dh;acc.ren+=Math.max(0,Math.min(served,S+W+Math.max(0,B)*1))*dh*1;
+ acc.imp+=Math.max(0,G)*dh;acc.die+=D*dh;acc.co2+=(Math.max(0,G)*.4+D*.8)*dh;
+ var idx=Math.floor(hour*4);DAYP[idx]={r:S+W,x:Math.max(0,G)+D,l:L};}
+function node(x,y,r,col){var g=ctx.createRadialGradient(x-r*.3,y-r*.3,2,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(1,col);ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;ctx.stroke();}
+var P={};
+function iDraw(){var w=cw,h=ch;
+ var night=clamp(.5-Math.cos((hour-12)/12*PI),0,1);var g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,rgb(mix([226,238,246],[10,20,40],night)));g.addColorStop(1,rgb(mix([205,225,236],[20,34,56],night)));ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle=night>.5?'rgba(255,255,255,.05)':'rgba(18,38,58,.05)';ctx.lineWidth=1;for(var i=0;i<w;i+=40){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,h);ctx.stroke();}for(i=0;i<h;i+=40){ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(w,i);ctx.stroke();}
+ P={bus:[w*.46,h*.47],sol:[w*.2,h*.22],win:[w*.13,h*.62],bat:[w*.4,h*.84],grid:[w*.64,h*.13],die:[w*.86,h*.82],load:[w*.86,h*.45]};
+ var dark=night>.5,txt=dark?'#EAF3F8':'#12263A';
+ var links=[['sol',F.s,'#F5A524'],['win',F.w,'#2A8BC4'],['bat',F.b,'#14A06A'],['grid',F.g,'#6B7C8A'],['die',F.d,'#8A5A44'],['load',-(F.l-F.lu),'#E2512F']];
+ links.forEach(function(l){var a=P[l[0]],b=P.bus,v=l[1],fl=Math.abs(v);
+  ctx.lineCap='round';ctx.strokeStyle=dark?'rgba(255,255,255,.12)':'rgba(18,38,58,.12)';ctx.lineWidth=10;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+  if(fl>.3){var wd=3+Math.min(7,fl/14);ctx.strokeStyle=l[2];ctx.lineWidth=wd;ctx.setLineDash([wd*2.4,wd*2.2]);ctx.lineDashOffset=-time*60*(v>0?1:-1);ctx.globalAlpha=.95;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.globalAlpha=1;ctx.setLineDash([]);}});
+ // barramento
+ var pb=P.bus;node(pb[0],pb[1],22,'#12263A');ctx.fillStyle='#fff';ctx.font='900 11px Nunito,system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('BARRA',pb[0],pb[1]+4);
+ function lab(n,x,y,sub,col){ctx.textAlign='center';ctx.fillStyle=txt;ctx.font='900 14px Nunito,system-ui,sans-serif';ctx.fillText(n,x,y);ctx.font='900 17px Nunito,system-ui,sans-serif';ctx.fillStyle=col;ctx.fillText(sub,x,y+20);}
+ // solar
+ var s=P.sol;ctx.save();ctx.translate(s[0],s[1]);ctx.fillStyle='#FFD24A';ctx.beginPath();ctx.arc(-6,-30,16,0,TAU);ctx.fill();ctx.fillStyle='#2F5FA8';ctx.transform(1,0,-.3,1,0,0);ctx.fillRect(-34,-8,62,34);ctx.strokeStyle='rgba(255,255,255,.5)';ctx.beginPath();for(i=1;i<4;i++){ctx.moveTo(-34+i*15.5,-8);ctx.lineTo(-34+i*15.5,26);}ctx.moveTo(-34,9);ctx.lineTo(28,9);ctx.stroke();ctx.restore();lab('Solar',s[0],s[1]+56,fmt(F.s,0)+' kW','#C98A0B');
+ // eolica
+ var wi=P.win;ctx.strokeStyle=dark?'#DDE8EF':'#8FA3B0';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(wi[0],wi[1]+34);ctx.lineTo(wi[0],wi[1]-12);ctx.stroke();ctx.save();ctx.translate(wi[0],wi[1]-12);ctx.rotate(time*(F.w/Math.max(Wsz,1))*6+1);for(i=0;i<3;i++){ctx.rotate(TAU/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-34);ctx.lineWidth=4;ctx.stroke();}ctx.restore();lab('Eólica',wi[0],wi[1]+62,fmt(F.w,0)+' kW','#2A8BC4');
+ // bateria
+ var b=P.bat;ctx.fillStyle=dark?'#26384C':'#fff';ctx.strokeStyle='#1D4F73';ctx.lineWidth=3;rr(ctx,b[0]-42,b[1]-24,84,48,10);ctx.fill();ctx.stroke();ctx.fillStyle='#1D4F73';ctx.fillRect(b[0]+42,b[1]-9,7,18);var sc=soc<.2?'#E2512F':soc<.5?'#F5A524':'#14A06A';ctx.fillStyle=sc;rr(ctx,b[0]-37,b[1]-19,74*soc,38,6);ctx.fill();ctx.fillStyle='#fff';ctx.font='900 15px Nunito,system-ui,sans-serif';ctx.textAlign='center';if(Bsz>0)ctx.fillText(fmtI(soc*100)+'%',b[0],b[1]+5);lab('Bateria '+Bsz+' kWh',b[0],b[1]+50,(F.b>.3?'descarrega ':F.b<-.3?'carrega ':'')+fmt(Math.abs(F.b),0)+' kW','#14A06A');
+ // rede
+ var gr=P.grid;ctx.globalAlpha=conn?1:.35;ctx.strokeStyle=dark?'#DDE8EF':'#6B7C8A';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(gr[0],gr[1]-30);ctx.lineTo(gr[0]-22,gr[1]+30);ctx.moveTo(gr[0],gr[1]-30);ctx.lineTo(gr[0]+22,gr[1]+30);ctx.moveTo(gr[0]-14,gr[1]);ctx.lineTo(gr[0]+14,gr[1]);ctx.moveTo(gr[0]-18,gr[1]+16);ctx.lineTo(gr[0]+18,gr[1]+16);ctx.moveTo(gr[0]-24,gr[1]-14);ctx.lineTo(gr[0]+24,gr[1]-14);ctx.stroke();ctx.globalAlpha=1;lab('Rede principal',gr[0],gr[1]+54,conn?(F.g>.3?'importa '+fmt(F.g,0)+' kW':F.g<-.3?'exporta '+fmt(-F.g,0)+' kW':'0 kW'):'DESCONECTADA',conn?'#6B7C8A':'#E2512F');
+ // diesel
+ var d=P.die;ctx.globalAlpha=dz?1:.35;ctx.fillStyle='#6B4A36';rr(ctx,d[0]-34,d[1]-20,68,40,8);ctx.fill();ctx.fillStyle='#8A5A44';ctx.fillRect(d[0]-26,d[1]-30,10,14);if(F.d>1){ctx.fillStyle='rgba(120,120,120,.5)';ctx.beginPath();ctx.arc(d[0]-21+sin(time*3)*3,d[1]-38-((time*30)%20),6,0,TAU);ctx.fill();}ctx.globalAlpha=1;lab('Gerador diesel',d[0],d[1]+44,dz?fmt(F.d,0)+' kW':'desligado','#8A5A44');
+ // carga
+ var ld=P.load,blk=F.lu>1;for(var k=0;k<3;k++){var hx=ld[0]-50+k*36,hy=ld[1];ctx.fillStyle=dark?'#26384C':'#fff';ctx.strokeStyle='#E2512F';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(hx-16,hy);ctx.lineTo(hx,hy-22);ctx.lineTo(hx+16,hy);ctx.lineTo(hx+16,hy+22);ctx.lineTo(hx-16,hy+22);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=(!blk&&(night>.3||F.l>40))?'#FFD24A':(dark?'#1A2A3C':'#D5E0E6');ctx.fillRect(hx-6,hy+2,12,12);}
+ lab('Carga (casas)',ld[0],ld[1]+52,fmt(F.l-F.lu,0)+' kW','#E2512F');
+ if(blk){ctx.fillStyle='rgba(180,20,30,'+(.08+.06*sin(time*8))+')';ctx.fillRect(0,0,w,h);}
+ // grafico do dia
+ var m=mctx,mw=mini.width,mh=mini.height;m.clearRect(0,0,mw,mh);var maxP=Math.max(60,Ssz+Wsz,150*Lm);function XX(t){return 4+t/96*(mw-8)}function YY(v){return mh-26-v/maxP*(mh-36)}
+ m.font='700 20px Nunito,system-ui,sans-serif';m.fillStyle='#8AA0AE';[0,6,12,18,24].forEach(function(t){m.fillText(t+'h',XX(t*4)-(t==24?28:t?8:0),mh-4)});
+ function ln(key,col,wd,fill){m.beginPath();var st=false;for(var i=0;i<96;i++){var p=DAYP[i];if(!p)continue;var y=YY(p[key]);if(!st){m.moveTo(XX(i),y);st=true}else m.lineTo(XX(i),y);}m.strokeStyle=col;m.lineWidth=wd;m.lineJoin='round';m.stroke();}
+ ln('r','#14A06A',4);ln('x','#E2512F',4);ln('l','#12263A',4);m.strokeStyle='#12263A';m.setLineDash([6,6]);m.lineWidth=2;m.beginPath();m.moveTo(XX(hour*4),6);m.lineTo(XX(hour*4),mh-24);m.stroke();m.setLineDash([]);
+}
+function iUi(){var hh=Math.floor(hour),mm=Math.floor((hour%1)*60);$('clk').textContent=('0'+hh).slice(-2)+':'+('0'+mm).slice(-2);$('alert').style.display=F.lu>1?'block':'none';
+ var ren=acc.load>1?acc.ren/acc.load*100:0;setStrip(1,fmtI(ren)+' %',ren);setStrip(2,Bsz>0?fmtI(soc*100)+' %':'sem bateria',soc*100);setStrip(3,fmtI(acc.imp+acc.die)+' kWh',Math.min(100,(acc.imp+acc.die)/2500*100));setStrip(4,fmtI(acc.co2)+' kg',Math.min(100,acc.co2/800*100));}
+cv.addEventListener('pointermove',function(e){var p=pos(e),best=null;var T={sol:['Painéis solares','Geram só de dia. A potência depende do ângulo do Sol e das nuvens.'],win:['Turbina eólica','A potência varia com o cubo da velocidade do vento e pode ser nula em calmaria.'],bat:['Bateria','Guarda o excedente e o devolve quando falta geração. Seu estado de carga (SOC) fica entre 10% e 98%.'],grid:['Rede principal','Quando conectada, fornece o que falta e recebe o excedente. Se cair, a microrrede pode operar ilhada.'],die:['Gerador diesel','Reserva de emergência. Resolve a falta de energia, mas emite 0,8 kg CO₂ por kWh.'],load:['Cargas','Casas e pequenos comércios. O consumo tem pico de manhã e ao anoitecer.'],bus:['Barramento','Ponto de encontro de tudo: a energia gerada tem de ser igual à consumida a cada instante.']};
+ for(var k in P){if(Math.hypot(p[0]-P[k][0],p[1]-P[k][1])<56)best=k;}if(best)showTip(T[best][0],T[best][1],p[0],p[1]);else hideTip();});
+cv.addEventListener('pointerleave',hideTip);
+
+
+sizeCanvas();
+if(typeof iInit==='function')iInit();
+$('bPlay').onclick=function(){paused=!paused;$('tPlay').textContent=paused?'Retomar':'Pausar';$('icPlay').innerHTML=paused?'<path d="M5 3l12 7-12 7z"/>':'<rect x="4" y="3" width="4" height="14" rx="1.2"/><rect x="12" y="3" width="4" height="14" rx="1.2"/>';};
+$('bSpd').onclick=function(){speed=speed===1?2:speed===2?4:1;$('tSpd').textContent='Vel. '+speed+'×';};
+$('bRst').onclick=function(){speed=1;$('tSpd').textContent='Vel. 1×';if(typeof iReset==='function')iReset();};
+$('bHow').onclick=function(){$('modal').className='show';};
+$('mClose').onclick=function(){$('modal').className='';};
+$('modal').onclick=function(e){if(e.target===this)this.className='';};
+window.addEventListener('resize',function(){center();sizeCanvas();});
+var last=performance.now(),uiT=0;
+if(typeof iUpdate==='function'){for(var w0=0;w0<(window.__WARM||0);w0++)iUpdate(.05);}
+function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!paused){var d2=dt*speed,n=Math.ceil(d2/.034),h2=d2/n;for(var s=0;s<n;s++){time+=h2;if(typeof iUpdate==='function')iUpdate(h2);}}
+ if(typeof iDraw==='function')iDraw();
+ uiT-=dt;if(uiT<=0){uiT=.05;if(typeof iUi==='function')iUi(dt);}
+ requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+window.__dbg=window.__dbg||{};window.__step=function(n){for(var i=0;i<n;i++){time+=.05;if(typeof iUpdate==='function')iUpdate(.05);}};
+})();
+</script></body></html>
